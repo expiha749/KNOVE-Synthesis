@@ -1,0 +1,66 @@
+{
+	"name": "dvdPlayer",
+	"plugin-id": "Sprite",
+	"sid": 380352447272602,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 306501105862111
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 350,
+						"height": 261,
+						"originX": 0.5,
+						"originY": 0.8735632183908046,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 8854373,
+						"collisionPoly": {
+							"points": [
+								0.8542857142857143,
+								0,
+								1,
+								0,
+								1,
+								0.789272030651341,
+								0.6342857142857142,
+								1,
+								0.3485714285714286,
+								0.946360153256705,
+								0.014285714285714285,
+								0.7279693486590039,
+								0.002857142857142857,
+								0.5555555555555556,
+								0.6857142857142857,
+								0
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 812338766642164,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

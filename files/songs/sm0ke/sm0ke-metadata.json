@@ -1,0 +1,14 @@
+{
+  "songName": "Sm0ke (BF Mix)",
+  "artist": "Felx Lamp",
+  "playData": {
+    "characters": {
+      "player": "BOYFRIEND",
+      "companion": "NENE",
+      "opponent": "PICO"
+    },
+    "stage": "phillyTrainErect"
+  },
+  "bpm": 140,
+  "zoomPercentage": 0.5
+}

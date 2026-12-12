@@ -1,0 +1,442 @@
+{
+	"name": "GLOBAL",
+	"events": [
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "FPS counter",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 549983448370469
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "FPScounter",
+							"sid": 343224381469402,
+							"parameters": {
+								"text": "\"FPS: \" & fps"
+							}
+						}
+					],
+					"sid": 865943582065809
+				}
+			],
+			"sid": 349082776001817
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "soundTray",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-code-pressed",
+							"objectClass": "Teclado",
+							"sid": 128294847143778,
+							"parameters": {
+								"keycode": "optionsDictionary.Get(\"inputVolUp\")"
+							}
+						}
+					],
+					"actions": [
+						{
+							"customAction": "showUp",
+							"objectClass": "volumetray",
+							"sid": 185878858098969
+						},
+						{
+							"id": "play-by-name",
+							"objectClass": "Áudio",
+							"sid": 416082937409807,
+							"parameters": {
+								"folder": "sounds",
+								"audio-file-name": "volumeBarCount = 0 ?\n\"sounds/volumeTray/volumeMax\" :\n\"sounds/volumeTray/volumeUp\"\n",
+								"loop": "not-looping",
+								"volume": "0",
+								"stereo-pan": "0",
+								"tag-optional": "\"\""
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 895357225708911,
+							"parameters": {
+								"variable": "volumeBarCount",
+								"value": "volumeBarCount = 0 ? 0 : volumeBarCount - 1"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "volumetray",
+							"sid": 748943373423595,
+							"parameters": {
+								"frame-number": "volumeBarCount"
+							}
+						},
+						{
+							"id": "signal",
+							"objectClass": "System",
+							"sid": 525606813435860,
+							"parameters": {
+								"tag": "\"changeVolume\""
+							}
+						}
+					],
+					"sid": 856618199476107,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-y",
+									"objectClass": "volumetray",
+									"sid": 212904416126734,
+									"parameters": {
+										"comparison": 5,
+										"y-co-ordinate": "40"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "stop-tweens",
+									"objectClass": "volumetray",
+									"sid": 100912343193859,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"c\""
+									}
+								},
+								{
+									"id": "set-y",
+									"objectClass": "volumetray",
+									"sid": 852582027665190,
+									"parameters": {
+										"y": "59"
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "volumetray",
+									"sid": 571114846002339,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"c\"",
+										"property": "offsetY",
+										"end-value": "52",
+										"time": "0.3",
+										"ease": "easeoutback",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 742678881532478
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-code-pressed",
+							"objectClass": "Teclado",
+							"sid": 285006011780974,
+							"parameters": {
+								"keycode": "optionsDictionary.Get(\"inputVolDown\")"
+							}
+						}
+					],
+					"actions": [
+						{
+							"customAction": "showUp",
+							"objectClass": "volumetray",
+							"sid": 513000655712551
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 334960575724857,
+							"parameters": {
+								"variable": "volumeBarCount",
+								"value": "volumeBarCount = 6 ? 6 : volumeBarCount + 1"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "volumetray",
+							"sid": 463480852573973,
+							"parameters": {
+								"frame-number": "volumeBarCount"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Áudio",
+							"sid": 887755716634144,
+							"parameters": {
+								"audio-file": {
+									"path": "sounds/volumeTray/volumeDown"
+								},
+								"loop": "not-looping",
+								"volume": "0",
+								"stereo-pan": "0",
+								"tag-optional": "\"vol\""
+							}
+						},
+						{
+							"id": "signal",
+							"objectClass": "System",
+							"sid": 975353017243724,
+							"parameters": {
+								"tag": "\"changeVolume\""
+							}
+						}
+					],
+					"sid": 842617044478732,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-y",
+									"objectClass": "volumetray",
+									"sid": 611808512687941,
+									"parameters": {
+										"comparison": 5,
+										"y-co-ordinate": "40"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "stop-tweens",
+									"objectClass": "volumetray",
+									"sid": 776793897260491,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"c\""
+									}
+								},
+								{
+									"id": "set-y",
+									"objectClass": "volumetray",
+									"sid": 713604960097761,
+									"parameters": {
+										"y": "59"
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "volumetray",
+									"sid": 229223401129838,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"c\"",
+										"property": "offsetY",
+										"end-value": "52",
+										"time": "0.3",
+										"ease": "easeoutback",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 404917042408450
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-signal",
+							"objectClass": "System",
+							"sid": 141714652090759,
+							"parameters": {
+								"tag": "\"changeVolume\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-master-volume",
+							"objectClass": "Áudio",
+							"sid": 924551605840800,
+							"parameters": {
+								"db": "volumeBarCount * (volumeBarCount = 6 ? -100 : -5)"
+							}
+						}
+					],
+					"sid": 547660687975800,
+					"isOrBlock": true
+				},
+				{
+					"aceType": "action",
+					"aceName": "showUp",
+					"objectClass": "volumetray",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "custom-ace-block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "stop-timer",
+							"objectClass": "volumetray",
+							"sid": 881815760823517,
+							"behaviorType": "Timer",
+							"parameters": {
+								"tag": "\"goBack\""
+							}
+						},
+						{
+							"id": "start-timer",
+							"objectClass": "volumetray",
+							"sid": 838157145793626,
+							"behaviorType": "Timer",
+							"parameters": {
+								"duration": "1.0",
+								"type": "once",
+								"tag": "\"goBack\""
+							}
+						},
+						{
+							"id": "stop",
+							"objectClass": "Áudio",
+							"sid": 853316488033396,
+							"parameters": {
+								"tag": "\"vol\""
+							}
+						}
+					],
+					"sid": 395274549516650,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-playing",
+									"objectClass": "volumetray",
+									"sid": 275254768064040,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"a\""
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "tween-one-property",
+									"objectClass": "volumetray",
+									"sid": 602838903160462,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"a\"",
+										"property": "offsetY",
+										"end-value": "52",
+										"time": "0.3",
+										"ease": "noease",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 308691154154328
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-timer",
+							"objectClass": "volumetray",
+							"sid": 782780192142457,
+							"behaviorType": "Timer",
+							"parameters": {
+								"tag": "\"goBack\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "stop-tweens",
+							"objectClass": "volumetray",
+							"sid": 279768638308705,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"b\""
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "volumetray",
+							"sid": 637310965797262,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"b\"",
+								"property": "offsetY",
+								"end-value": "-49",
+								"time": "0.3",
+								"ease": "noease",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						}
+					],
+					"sid": 353083961604455
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 210893888594852
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation-frame",
+							"objectClass": "volumetray",
+							"sid": 481385095879724,
+							"parameters": {
+								"frame-number": "volumeBarCount"
+							}
+						}
+					],
+					"sid": 234386258726894
+				}
+			],
+			"sid": 753548559920746
+		}
+	],
+	"sid": 349020071626366
+}

@@ -1,0 +1,2014 @@
+{
+	"projectFormatVersion": 1,
+	"savedWithRelease": 50604,
+	"name": "KNOVE SYNTHESIS",
+	"runtime": "c3",
+	"useWorker": "auto",
+	"bundleAddons": true,
+	"usedAddons": [
+		{
+			"type": "plugin",
+			"id": "AJAX",
+			"name": "AJAX",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Arr",
+			"name": "Matriz",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Audio",
+			"name": "Áudio",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Browser",
+			"name": "Navegador",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Button",
+			"name": "Botão",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Dictionary",
+			"name": "Dicionário",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Json",
+			"name": "JSON",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Keyboard",
+			"name": "Teclado",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "List",
+			"name": "Lista",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Mouse",
+			"name": "Mouse",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "NinePatch",
+			"name": "9-secções",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Particles",
+			"name": "Partículas",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Sprite",
+			"name": "Sprite",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Spritefont2",
+			"name": "Fonte de sprites",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Text",
+			"name": "Texto",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "TextBox",
+			"name": "Entrada de texto",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "TiledBg",
+			"name": "Plano de Fundo em Blocos",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "gamepad",
+			"name": "Gamepad",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "sliderbar",
+			"name": "Barra deslizante",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "video",
+			"name": "Vídeo",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "Bullet",
+			"name": "Projétil",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "DragnDrop",
+			"name": "Arrastar & Soltar",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "Fade",
+			"name": "Esmaecer",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "Sin",
+			"name": "Senóide",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "Timer",
+			"name": "Cronômetro",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "Tween",
+			"name": "Interpolação",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "scrollto",
+			"name": "Centrar em",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "effect",
+			"id": "blacknwhite",
+			"name": "Preto & branco",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "effect",
+			"id": "brightness",
+			"name": "Brilho",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "effect",
+			"id": "bulge",
+			"name": "Bojo",
+			"author": "Brad Larson",
+			"bundled": false
+		},
+		{
+			"type": "effect",
+			"id": "hsladjust",
+			"name": "Ajustar HSL",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "effect",
+			"id": "skymen_BetterOutline",
+			"name": "[Better Outline]",
+			"author": "skymen",
+			"bundled": true,
+			"version": "2.1.0.1"
+		},
+		{
+			"type": "effect",
+			"id": "warpobject",
+			"name": "Deformar objeto",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "effect",
+			"id": "water",
+			"name": "Água",
+			"author": "Viktor Korsun",
+			"bundled": false
+		}
+	],
+	"uniqueId": "1c89hh35dcq",
+	"objectTypes": {
+		"items": [],
+		"subfolders": [
+			{
+				"items": [
+					"Teclado",
+					"Mouse",
+					"Gamepad",
+					"Áudio",
+					"AJAX",
+					"debugText",
+					"debugText2",
+					"debugText3",
+					"Browser",
+					"Video",
+					"ms"
+				],
+				"subfolders": [],
+				"name": "Plugins"
+			},
+			{
+				"items": [],
+				"subfolders": [
+					{
+						"items": [
+							"mousePointer",
+							"FPScounter",
+							"volumetray"
+						],
+						"subfolders": [
+							{
+								"items": [
+									"window",
+									"Cursor",
+									"checkerboard",
+									"positionBar",
+									"windowSelectBox",
+									"selectionBox",
+									"editorDialog"
+								],
+								"subfolders": [
+									{
+										"items": [
+											"Button",
+											"Textbox",
+											"volumeSlider",
+											"Text",
+											"TextJSON",
+											"List"
+										],
+										"subfolders": [],
+										"name": "buttonsNStuff"
+									},
+									{
+										"items": [
+											"chartEditorBg",
+											"chartEditorHold",
+											"chartEditorNoteMask",
+											"chartEditorNotes",
+											"chartEditorNotesGhost"
+										],
+										"subfolders": [],
+										"name": "chartEditor"
+									}
+								],
+								"name": "editor"
+							},
+							{
+								"items": [
+									"player_lvselect",
+									"beam",
+									"charNames",
+									"light",
+									"levelName",
+									"levelsArray",
+									"bg_lvselect",
+									"scoreBox",
+									"scoreLvlSelect",
+									"rank",
+									"selectArrow",
+									"levelNameShadow"
+								],
+								"subfolders": [],
+								"name": "level select"
+							},
+							{
+								"items": [
+									"KNOVESynthesisLogo",
+									"sticker",
+									"botabotalogo",
+									"munchMunch",
+									"squareSpr"
+								],
+								"subfolders": [],
+								"name": "images"
+							},
+							{
+								"items": [
+									"estrelas"
+								],
+								"subfolders": [],
+								"name": "particles"
+							},
+							{
+								"items": [
+									"loadBf",
+									"infoTextLoad"
+								],
+								"subfolders": [],
+								"name": "loading"
+							},
+							{
+								"items": [
+									"puddle",
+									"redline",
+									"setasResults",
+									"textResults",
+									"scoreResults",
+									"gradesResults",
+									"percentage",
+									"resultsChar",
+									"quantResults"
+								],
+								"subfolders": [],
+								"name": "results"
+							}
+						],
+						"name": "UI"
+					},
+					{
+						"items": [
+							"camera",
+							"FADE",
+							"GENERALTWEEN",
+							"Flash"
+						],
+						"subfolders": [
+							{
+								"items": [
+									"SINGER"
+								],
+								"subfolders": [
+									{
+										"items": [],
+										"subfolders": [
+											{
+												"items": [
+													"GIRLFRIEND_BODY",
+													"GIRLFRIEND_HAIR",
+													"GIRLFRIEND_HEAD",
+													"djTable",
+													"laptop",
+													"boomboxes",
+													"djTableLights",
+													"wave"
+												],
+												"subfolders": [],
+												"name": "GIRLFRIEND"
+											},
+											{
+												"items": [
+													"NENE_BODY",
+													"NENE_HEAD",
+													"NENE_HAND",
+													"dvdPlayer",
+													"neneTv",
+													"neneTvScreen"
+												],
+												"subfolders": [],
+												"name": "NENE"
+											}
+										],
+										"name": "COMPANION"
+									},
+									{
+										"items": [
+											"BOYFRIEND_deathSticker1",
+											"BOYFRIEND_deathSticker2",
+											"BOYFRIEND_deathSticker3",
+											"BOYFRIEND_deathSticker4",
+											"retry"
+										],
+										"subfolders": [],
+										"name": "gameOver"
+									}
+								],
+								"name": "characters"
+							},
+							{
+								"items": [
+									"countdown",
+									"combo"
+								],
+								"subfolders": [
+									{
+										"items": [
+											"comboNums",
+											"scoreText"
+										],
+										"subfolders": [
+											{
+												"items": [
+													"great",
+													"okay",
+													"bad",
+													"perfect",
+													"terrible",
+													"neat"
+												],
+												"subfolders": [],
+												"name": "ratings"
+											}
+										],
+										"name": "scoring"
+									},
+									{
+										"items": [
+											"healthBarFill",
+											"healthBarEmpty2",
+											"icon"
+										],
+										"subfolders": [],
+										"name": "health"
+									},
+									{
+										"items": [],
+										"subfolders": [
+											{
+												"items": [
+													"flame"
+												],
+												"subfolders": [
+													{
+														"items": [
+															"note_0",
+															"note_1",
+															"note_2",
+															"note_3",
+															"hold_0",
+															"hold_1",
+															"hold_2",
+															"hold_3"
+														],
+														"subfolders": [],
+														"name": "player"
+													},
+													{
+														"items": [
+															"note_7",
+															"note_6",
+															"note_5",
+															"note_4",
+															"hold_4",
+															"hold_5",
+															"hold_6",
+															"hold_7"
+														],
+														"subfolders": [],
+														"name": "opponent"
+													},
+													{
+														"items": [
+															"event_FocusCamera",
+															"event_ZoomCamera"
+														],
+														"subfolders": [],
+														"name": "events"
+													}
+												],
+												"name": "note"
+											},
+											{
+												"items": [
+													"noteSplash_0",
+													"noteSplash_1",
+													"noteSplash_2",
+													"noteSplash_3",
+													"noteSplash_rainbow"
+												],
+												"subfolders": [],
+												"name": "noteSplash"
+											},
+											{
+												"items": [],
+												"subfolders": [
+													{
+														"items": [
+															"eventStrum"
+														],
+														"subfolders": [],
+														"name": "events"
+													},
+													{
+														"items": [],
+														"subfolders": [
+															{
+																"items": [
+																	"strum_4_mask",
+																	"strum_5_mask",
+																	"strum_6_mask",
+																	"strum_7_mask"
+																],
+																"subfolders": [],
+																"name": "opponent"
+															},
+															{
+																"items": [
+																	"strum_0_mask",
+																	"strum_1_mask",
+																	"strum_2_mask",
+																	"strum_3_mask"
+																],
+																"subfolders": [],
+																"name": "player"
+															}
+														],
+														"name": "mask"
+													},
+													{
+														"items": [],
+														"subfolders": [
+															{
+																"items": [
+																	"strum_0_sprite",
+																	"strum_1_sprite",
+																	"strum_2_sprite",
+																	"strum_3_sprite"
+																],
+																"subfolders": [],
+																"name": "player"
+															},
+															{
+																"items": [
+																	"strum_4_sprite",
+																	"strum_5_sprite",
+																	"strum_6_sprite",
+																	"strum_7_sprite"
+																],
+																"subfolders": [],
+																"name": "opponent"
+															}
+														],
+														"name": "sprite"
+													}
+												],
+												"name": "strum"
+											}
+										],
+										"name": "strumNNotes"
+									}
+								],
+								"name": "HUD"
+							}
+						],
+						"name": "gameplay"
+					}
+				],
+				"name": "assets"
+			},
+			{
+				"items": [
+					"stickerArray",
+					"optionsDictionary",
+					"JSON_chart",
+					"JSON_metadata",
+					"clipboard"
+				],
+				"subfolders": [],
+				"name": "data"
+			}
+		]
+	},
+	"functionsName": "Funções",
+	"autosaveData": null,
+	"containers": [
+		{
+			"members": [
+				"chartEditorHold",
+				"chartEditorNoteMask",
+				"chartEditorNotes"
+			]
+		}
+	],
+	"families": {
+		"items": [
+			"events",
+			"companionBody",
+			"characters",
+			"SCROLLABLE"
+		],
+		"subfolders": [
+			{
+				"items": [
+					"allStrumNNotes",
+					"allNotes",
+					"allHolds",
+					"noteSplash"
+				],
+				"subfolders": [
+					{
+						"items": [
+							"opponentNotes",
+							"opponentStrums",
+							"opponentHold"
+						],
+						"subfolders": [],
+						"name": "opponent"
+					},
+					{
+						"items": [
+							"playerNotes",
+							"playerStrumsMask",
+							"playerHold",
+							"playerStrumsSprite",
+							"playerStrums"
+						],
+						"subfolders": [],
+						"name": "player"
+					}
+				],
+				"name": "strumN'Notes"
+			}
+		]
+	},
+	"layouts": {
+		"items": [
+			"LOADING",
+			"BOTABOTA_LOGO",
+			"LEVEL_SELECT",
+			"STATE_GAME_LAYOUT",
+			"STATE_RESULTS"
+		],
+		"subfolders": [
+			{
+				"items": [
+					"CHART_EDITOR_LAYOUT",
+					"ALPHA_MENU",
+					"OBJECT_PRELOAD",
+					"EVENT_EDITOR_LAYOUT"
+				],
+				"subfolders": [],
+				"name": "Debug"
+			}
+		]
+	},
+	"eventSheets": {
+		"items": [],
+		"subfolders": [
+			{
+				"items": [
+					"MOUSE",
+					"STICKER_TRANSITION",
+					"GLOBAL_VARIABLES",
+					"LOAD_VARS",
+					"SCROLLABLE_IMAGE"
+				],
+				"subfolders": [],
+				"name": "GENERAL"
+			},
+			{
+				"items": [
+					"GLOBAL"
+				],
+				"subfolders": [
+					{
+						"items": [
+							"STATE_GAME_MAIN",
+							"STATE_REULTS_CODE"
+						],
+						"subfolders": [
+							{
+								"items": [
+									"COMPOSER_AND_NOTES_AND_INPUT_AND_EVENTS",
+									"HEALTHBAR_AND_ICONS_CODE",
+									"METRONOME",
+									"MUSIC_PLAYER",
+									"PLAYER_INPUT_AND_NOTES_AND_CHARACTER_AND_RATING",
+									"SCORE",
+									"OPTIMIZATION",
+									"VIDEO-BG"
+								],
+								"subfolders": [],
+								"name": "COMPONENTS"
+							}
+						],
+						"name": "STATE_GAME"
+					},
+					{
+						"items": [
+							"CHART_EDITOR_CODE",
+							"EDITOR",
+							"EVENT_EDITOR_CODE"
+						],
+						"subfolders": [],
+						"name": "EDITOR"
+					},
+					{
+						"items": [
+							"LEVEL_SELECT",
+							"LOADING",
+							"ALPHA_MENU_CODE",
+							"BOTABOTA_LOGO"
+						],
+						"subfolders": [],
+						"name": "MENU"
+					}
+				],
+				"name": "STATES"
+			}
+		]
+	},
+	"rootFileFolders": {
+		"script": {
+			"items": [],
+			"subfolders": []
+		},
+		"sound": {
+			"items": [],
+			"subfolders": [
+				{
+					"items": [
+						{
+							"name": "beatClick.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 800313019337550,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "stepClick.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 497337685986812,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "ClickDown.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 756754834344040,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "ClickUp.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 177205764846467,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "CS_confirm.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 916905112277749,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "CS_select.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 139906269348355,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "roleta.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 922549896231101,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "confirmMenu.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 161276969199655,
+							"file-info": {
+								"purpose": "none"
+							}
+						}
+					],
+					"subfolders": [
+						{
+							"items": [
+								{
+									"name": "exitWindow.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 706307113853585,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "hitNoteOpponent.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 531041181238015,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "hitNotePlayer.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 922910666432926,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "keyboard1.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 215627154746327,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "keyboard2.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 141099815112803,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "keyboard3.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 317963763561849,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "metronome1.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 367301242394911,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "metronome2.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 109651411897723,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "openWindow.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 452172345822298,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "stretch1_UI.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 763718011094903,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "stretch2_UI.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 101367509212390,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "stretchSNAP_UI.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 961529932158183,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "undo.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 484086022581683,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "copy.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 552531156151534,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "paste.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 172428604275201,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "noteErase.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 516274240765285,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "noteLay.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 448962452269735,
+									"file-info": {
+										"purpose": "none"
+									}
+								}
+							],
+							"subfolders": [],
+							"name": "chartEditor"
+						},
+						{
+							"items": [
+								{
+									"name": "sticker.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 544559188136112,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "ripsticker.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 218099820442063,
+									"file-info": {
+										"purpose": "none"
+									}
+								}
+							],
+							"subfolders": [],
+							"name": "stickers"
+						},
+						{
+							"items": [
+								{
+									"name": "uprating.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 287337521152428,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "downrating.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 185133520268678,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "rainbow.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 800650777140238,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "gameoverexplosion.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 667889458044365,
+									"file-info": {
+										"purpose": "none"
+									}
+								}
+							],
+							"subfolders": [],
+							"name": "gameplay"
+						},
+						{
+							"items": [
+								{
+									"name": "volumeDown.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 191402377522753,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "volumeMax.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 645442159412836,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "volumeUp.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 706511658890648,
+									"file-info": {
+										"purpose": "none"
+									}
+								}
+							],
+							"subfolders": [],
+							"name": "volumeTray"
+						}
+					],
+					"name": "sounds"
+				},
+				{
+					"items": [],
+					"subfolders": [
+						{
+							"items": [
+								{
+									"name": "Voices-dad.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 241934262546131,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "Inst.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 683007919264628,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "Voices-bf.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 157327915384814,
+									"file-info": {
+										"purpose": "none"
+									}
+								}
+							],
+							"subfolders": [],
+							"name": "bopeebo"
+						},
+						{
+							"items": [
+								{
+									"name": "Voices-bf.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 945244438378690,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "Voices-dad.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 404289059381509,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "Inst.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 138089793885470,
+									"file-info": {
+										"purpose": "none"
+									}
+								}
+							],
+							"subfolders": [],
+							"name": "lit-up-bf"
+						},
+						{
+							"items": [
+								{
+									"name": "Inst.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 602763076408109,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "Voices-bf.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 849787539178824,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "Voices-dad.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 723413256992749,
+									"file-info": {
+										"purpose": "none"
+									}
+								}
+							],
+							"subfolders": [],
+							"name": "pico-erect"
+						},
+						{
+							"items": [
+								{
+									"name": "Voices-bf.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 280056178947972,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "Inst.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 339905240079453,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "Voices-dad.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 726815314355276,
+									"file-info": {
+										"purpose": "none"
+									}
+								}
+							],
+							"subfolders": [],
+							"name": "2hot"
+						},
+						{
+							"items": [
+								{
+									"name": "Inst.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 592908378272678,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "Voices-bf.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 864163345215104,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "Voices-dad.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 551106277683704,
+									"file-info": {
+										"purpose": "none"
+									}
+								}
+							],
+							"subfolders": [],
+							"name": "test"
+						},
+						{
+							"items": [
+								{
+									"name": "Inst.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 200319336957446,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "Voices-bf.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 958600749482137,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "Voices-dad.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 286719925398928,
+									"file-info": {
+										"purpose": "none"
+									}
+								}
+							],
+							"subfolders": [],
+							"name": "bloodshed"
+						},
+						{
+							"items": [
+								{
+									"name": "Inst.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 191739515719557,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "Voices-dad.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 786542717790100,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "Voices-bf.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 581695911241621,
+									"file-info": {
+										"purpose": "none"
+									}
+								}
+							],
+							"subfolders": [],
+							"name": "witz"
+						},
+						{
+							"items": [
+								{
+									"name": "Voices-dad.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 828415876452496,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "Inst.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 692518436112482,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "Voices-bf.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 758211536390282,
+									"file-info": {
+										"purpose": "none"
+									}
+								}
+							],
+							"subfolders": [],
+							"name": "sm0ke"
+						},
+						{
+							"items": [
+								{
+									"name": "Inst.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 398753418070051,
+									"file-info": {
+										"purpose": "none"
+									}
+								}
+							],
+							"subfolders": [],
+							"name": "all-the-time"
+						},
+						{
+							"items": [
+								{
+									"name": "Voices-bf.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 242550494688536,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "Voices-dad.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 774525386685804,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "Inst.webm",
+									"type": "audio/webm; codecs=opus",
+									"sid": 671959424122335,
+									"file-info": {
+										"purpose": "none"
+									}
+								}
+							],
+							"subfolders": [],
+							"name": "doublestest"
+						},
+						{
+							"items": [
+								{
+									"name": "Inst.ogg",
+									"type": "audio/ogg; codecs=vorbis",
+									"sid": 766855697404596,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "Voices-dad.ogg",
+									"type": "audio/ogg; codecs=vorbis",
+									"sid": 104913020963548,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "Voices-bf.ogg",
+									"type": "audio/ogg; codecs=vorbis",
+									"sid": 764060972079573,
+									"file-info": {
+										"purpose": "none"
+									}
+								}
+							],
+							"subfolders": [],
+							"name": "faceshoppe"
+						},
+						{
+							"items": [
+								{
+									"name": "Inst.mp3",
+									"type": "audio/mpeg",
+									"sid": 509567248605488,
+									"file-info": {
+										"purpose": "none"
+									}
+								}
+							],
+							"subfolders": [],
+							"name": "duvido"
+						}
+					],
+					"name": "songs"
+				}
+			]
+		},
+		"music": {
+			"items": [
+				{
+					"name": "knove synthesis menu theme.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 980798609693444,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "botabota intro.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 250072390290768,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "knove synthesis level select.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 369482472004802,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "placeholderResults.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 612976489496831,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "placeholderResultsIntro.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 882968857634913,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "resultsNormal.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 767235849402009,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "resultsNormal-intro.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 361709039103369,
+					"file-info": {
+						"purpose": "none"
+					}
+				}
+			],
+			"subfolders": [
+				{
+					"items": [
+						{
+							"name": "gameOver.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 977630595697799,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "gameOverEnd.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 551659293781875,
+							"file-info": {
+								"purpose": "none"
+							}
+						}
+					],
+					"subfolders": [],
+					"name": "gameplay"
+				}
+			]
+		},
+		"video": {
+			"items": [
+				{
+					"name": "all-the-time.mp4",
+					"type": "video/mp4",
+					"sid": 389633428506610,
+					"file-info": {
+						"purpose": "none"
+					}
+				}
+			],
+			"subfolders": []
+		},
+		"font": {
+			"items": [
+				{
+					"name": "VCR_OSD_MONO_1.001.ttf",
+					"type": "application/font-sfnt",
+					"sid": 358945984820154,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "Minicomputer Lt.otf",
+					"type": "application/font-sfnt",
+					"sid": 739239012122226,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "Good Old DOS.ttf",
+					"type": "application/font-sfnt",
+					"sid": 953454650629796,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "HigherPixels.ttf",
+					"type": "application/font-sfnt",
+					"sid": 285281647006692,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "Snasm Lt.otf",
+					"type": "application/font-sfnt",
+					"sid": 566582671257513,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "square_sans_serif_7.ttf",
+					"type": "application/font-sfnt",
+					"sid": 419442430897464,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "Kunstraub.ttf",
+					"type": "application/font-sfnt",
+					"sid": 335773384114506,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "KnoveNumbers.ttf",
+					"type": "application/font-sfnt",
+					"sid": 378588606067070,
+					"file-info": {
+						"purpose": "none"
+					}
+				}
+			],
+			"subfolders": []
+		},
+		"icon": {
+			"items": [
+				{
+					"name": "icon-16.png",
+					"type": "image/png",
+					"sid": 558710527470505,
+					"icon-info": {
+						"purpose": "app-icon"
+					}
+				},
+				{
+					"name": "icon-32.png",
+					"type": "image/png",
+					"sid": 320084611639679,
+					"icon-info": {
+						"purpose": "app-icon"
+					}
+				},
+				{
+					"name": "icon-64.png",
+					"type": "image/png",
+					"sid": 650203018445279,
+					"icon-info": {
+						"purpose": "app-icon"
+					}
+				},
+				{
+					"name": "icon-128.png",
+					"type": "image/png",
+					"sid": 754689031239622,
+					"icon-info": {
+						"purpose": "app-icon"
+					}
+				},
+				{
+					"name": "icon-256.png",
+					"type": "image/png",
+					"sid": 745756176332785,
+					"icon-info": {
+						"purpose": "app-icon"
+					}
+				},
+				{
+					"name": "icon-512.png",
+					"type": "image/png",
+					"sid": 566725047444187,
+					"icon-info": {
+						"purpose": "app-icon"
+					}
+				},
+				{
+					"name": "loading-logo.png",
+					"type": "image/png",
+					"sid": 987813794708623,
+					"icon-info": {
+						"purpose": "loading-logo"
+					}
+				}
+			],
+			"subfolders": []
+		},
+		"general": {
+			"items": [
+				{
+					"name": "options.json",
+					"type": "application/json",
+					"sid": 332998997720193,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "editorstyle.css",
+					"type": "text/css",
+					"sid": 964822217373513,
+					"file-info": {
+						"purpose": "stylesheet"
+					}
+				},
+				{
+					"name": "levelSelectArray.json",
+					"type": "application/json",
+					"sid": 700888348678696,
+					"file-info": {
+						"purpose": "none"
+					}
+				}
+			],
+			"subfolders": [
+				{
+					"items": [],
+					"subfolders": [
+						{
+							"items": [
+								{
+									"name": "pico-erect-chart.json",
+									"type": "application/json",
+									"sid": 139853801788698,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "pico-erect-metadata.json",
+									"type": "application/json",
+									"sid": 149120372738808,
+									"file-info": {
+										"purpose": "none"
+									}
+								}
+							],
+							"subfolders": [],
+							"name": "pico-erect"
+						},
+						{
+							"items": [
+								{
+									"name": "2hot-chart.json",
+									"type": "application/json",
+									"sid": 714493077028226,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "2hot-metadata.json",
+									"type": "application/json",
+									"sid": 864209010873480,
+									"file-info": {
+										"purpose": "none"
+									}
+								}
+							],
+							"subfolders": [],
+							"name": "2hot"
+						},
+						{
+							"items": [
+								{
+									"name": "bopeebo-chart.json",
+									"type": "application/json",
+									"sid": 997062258584885,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "bopeebo-metadata.json",
+									"type": "application/json",
+									"sid": 297701363466468,
+									"file-info": {
+										"purpose": "none"
+									}
+								}
+							],
+							"subfolders": [],
+							"name": "bopeebo"
+						},
+						{
+							"items": [
+								{
+									"name": "lit-up-bf-chart.json",
+									"type": "application/json",
+									"sid": 202931643738241,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "lit-up-bf-metadata.json",
+									"type": "application/json",
+									"sid": 738524302610149,
+									"file-info": {
+										"purpose": "none"
+									}
+								}
+							],
+							"subfolders": [],
+							"name": "lit-up-bf"
+						},
+						{
+							"items": [
+								{
+									"name": "test-metadata.json",
+									"type": "application/json",
+									"sid": 749247381301331,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "test-chart.json",
+									"type": "application/json",
+									"sid": 985090361978775,
+									"file-info": {
+										"purpose": "none"
+									}
+								}
+							],
+							"subfolders": [],
+							"name": "test"
+						},
+						{
+							"items": [
+								{
+									"name": "bloodshed-chart.json",
+									"type": "application/json",
+									"sid": 563451617927564,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "bloodshed-metadata.json",
+									"type": "application/json",
+									"sid": 274564781194144,
+									"file-info": {
+										"purpose": "none"
+									}
+								}
+							],
+							"subfolders": [],
+							"name": "bloodshed"
+						},
+						{
+							"items": [
+								{
+									"name": "witz-metadata.json",
+									"type": "application/json",
+									"sid": 661880794999868,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "witz-chart.json",
+									"type": "application/json",
+									"sid": 213316454725552,
+									"file-info": {
+										"purpose": "none"
+									}
+								}
+							],
+							"subfolders": [],
+							"name": "witz"
+						},
+						{
+							"items": [
+								{
+									"name": "sm0ke-metadata.json",
+									"type": "application/json",
+									"sid": 134024743203500,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "sm0ke-chart.json",
+									"type": "application/json",
+									"sid": 199918358462610,
+									"file-info": {
+										"purpose": "none"
+									}
+								}
+							],
+							"subfolders": [],
+							"name": "sm0ke"
+						},
+						{
+							"items": [
+								{
+									"name": "all-the-time-metadata.json",
+									"type": "application/json",
+									"sid": 785666857819486,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "all-the-time-chart.json",
+									"type": "application/json",
+									"sid": 861450682183363,
+									"file-info": {
+										"purpose": "none"
+									}
+								}
+							],
+							"subfolders": [],
+							"name": "all-the-time"
+						},
+						{
+							"items": [
+								{
+									"name": "doublestest-chart.json",
+									"type": "application/json",
+									"sid": 142244404554197,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "doublestest-metadata.json",
+									"type": "application/json",
+									"sid": 912082134961358,
+									"file-info": {
+										"purpose": "none"
+									}
+								}
+							],
+							"subfolders": [],
+							"name": "doublestest"
+						},
+						{
+							"items": [
+								{
+									"name": "faceshoppe-chart.json",
+									"type": "application/json",
+									"sid": 531571551766137,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "faceshoppe-metadata.json",
+									"type": "application/json",
+									"sid": 828955004530084,
+									"file-info": {
+										"purpose": "none"
+									}
+								}
+							],
+							"subfolders": [],
+							"name": "faceshoppe"
+						},
+						{
+							"items": [
+								{
+									"name": "duvido-chart.json",
+									"type": "application/json",
+									"sid": 534817861746652,
+									"file-info": {
+										"purpose": "none"
+									}
+								},
+								{
+									"name": "duvido-metadata.json",
+									"type": "application/json",
+									"sid": 443556948080685,
+									"file-info": {
+										"purpose": "none"
+									}
+								}
+							],
+							"subfolders": [],
+							"name": "duvido"
+						}
+					],
+					"name": "songs"
+				}
+			]
+		}
+	},
+	"timelines": {
+		"items": [],
+		"subfolders": [
+			{
+				"items": [],
+				"subfolders": []
+			}
+		]
+	},
+	"flowcharts": {
+		"items": [
+			"Fluxograma 1"
+		],
+		"subfolders": []
+	},
+	"models3d": {
+		"items": [],
+		"subfolders": []
+	},
+	"properties": {
+		"description": "Friday Night Funkin' Fangame about old technology I think",
+		"version": "1.0.0.0",
+		"autoIncrementVersion": false,
+		"author": "Bota-Bota",
+		"authorEmail": "",
+		"authorWebsite": "https://knove.straw.page/",
+		"appId": "com.botabota.knove",
+		"saveLLMContextFile": true,
+		"pixelRounding": false,
+		"fov": 0.7853981633974483,
+		"useLoaderLayout": true,
+		"fullscreenMode": "letterbox-scale",
+		"fullscreenQuality": "high",
+		"viewportFit": "auto",
+		"backgroundColor": [
+			0,
+			0,
+			0,
+			0
+		],
+		"splashColor": [
+			1,
+			1,
+			1,
+			0
+		],
+		"useThemeColor": true,
+		"themeColor": [
+			0.6039215686274509,
+			0.28627450980392155,
+			0.8156862745098039,
+			0
+		],
+		"orientations": "landscape",
+		"webgpu": "auto",
+		"multitexturing": "auto",
+		"gpuPreference": "high-performance",
+		"framerateMode": "vsync",
+		"fixedFramerate": 30,
+		"sampling": "nearest",
+		"downscaling": "low",
+		"renderingMode": "auto",
+		"anisotropicFiltering": "auto",
+		"zNear": 1,
+		"zFar": 10000,
+		"maxSpriteSheetSize": 4096,
+		"loaderStyle": "progress-logo",
+		"preloadSounds": true,
+		"uidAllocationMode": "increment",
+		"zAxisScale": "regular",
+		"cordovaiOSScheme": "app",
+		"cordovaAndroidScheme": "https",
+		"exportFileStructure": "folders",
+		"scriptsType": "module"
+	},
+	"viewportWidth": 1280,
+	"viewportHeight": 720,
+	"firstLayout": "LOADING"
+}

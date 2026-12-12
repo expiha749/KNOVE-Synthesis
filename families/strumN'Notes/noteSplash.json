@@ -1,0 +1,15 @@
+{
+	"name": "noteSplash",
+	"plugin-id": "Particles",
+	"sid": 479722636040866,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"members": [
+		"noteSplash_3",
+		"noteSplash_2",
+		"noteSplash_1",
+		"noteSplash_0",
+		"noteSplash_rainbow"
+	]
+}

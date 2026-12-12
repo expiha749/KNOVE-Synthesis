@@ -1,0 +1,14 @@
+{
+  "songName": "Bopeebo",
+  "artist": "Kawai Sprite",
+  "playData": {
+    "characters": {
+      "player": "BOYFRIEND",
+      "companion": "GIRLFRIEND",
+      "opponent": "PICO"
+    },
+    "stage": "phillyTrainErect"
+  },
+  "bpm": 100,
+  "zoomPercentage": 0.7
+}

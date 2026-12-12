@@ -1,0 +1,23 @@
+{
+	"name": "BOYFRIEND_deathSticker2",
+	"plugin-id": "Particles",
+	"sid": 600897316985530,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"image": {
+		"width": 245,
+		"height": 245,
+		"originX": 0.5,
+		"originY": 0.5,
+		"originalSource": "",
+		"exportFormat": "lossless",
+		"exportQuality": 0.8,
+		"fileType": "image/png",
+		"imageSpriteId": 6670138,
+		"useCollisionPoly": true,
+		"tag": ""
+	}
+}

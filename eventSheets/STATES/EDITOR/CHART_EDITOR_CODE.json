@@ -1,0 +1,4280 @@
+{
+	"name": "CHART_EDITOR_CODE",
+	"events": [
+		{
+			"eventType": "include",
+			"includeSheet": "EDITOR"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-key-pressed",
+					"objectClass": "Teclado",
+					"sid": 420464022521495,
+					"parameters": {
+						"key": 55
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 918943952445468,
+					"parameters": {
+						"variable": "canChangeLayout"
+					}
+				}
+			],
+			"actions": [
+				{
+					"callFunction": "stickerTransition",
+					"sid": 175794010645527
+				},
+				{
+					"callFunction": "stopSongChartEd",
+					"sid": 968386310868689
+				},
+				{
+					"callFunction": "resetMetronome",
+					"sid": 833987275549004
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 817314010354709,
+					"parameters": {
+						"seconds": "1.0",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "go-to-layout",
+					"objectClass": "System",
+					"sid": 243205269117660,
+					"parameters": {
+						"layout": "LEVEL_SELECT"
+					}
+				}
+			],
+			"sid": 535468507625797
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "loadDataCharteditor",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-signal",
+							"objectClass": "System",
+							"sid": 543914468106977,
+							"parameters": {
+								"tag": "\"setUpChartEd\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "request-url",
+							"objectClass": "AJAX",
+							"sid": 952009336558843,
+							"parameters": {
+								"tag": "\"songChart\"",
+								"url": "\"songs/\" & songName & \"/\" & songName & \"-chart.json\""
+							}
+						},
+						{
+							"id": "request-url",
+							"objectClass": "AJAX",
+							"sid": 702937149075433,
+							"parameters": {
+								"tag": "\"metadata\"",
+								"url": "\"songs/\" & songName & \"/\" & songName & \"-metadata.json\""
+							}
+						}
+					],
+					"sid": 440820123450964
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-completed",
+							"objectClass": "AJAX",
+							"sid": 984943460924820,
+							"parameters": {
+								"tag": "\"songChart\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "parse",
+							"objectClass": "JSON_chart",
+							"sid": 170446893451665,
+							"parameters": {
+								"data": "AJAX.lastdata"
+							}
+						},
+						{
+							"id": "preload-by-name",
+							"objectClass": "Áudio",
+							"sid": 874513544611661,
+							"parameters": {
+								"folder": "sounds",
+								"audio-file-name": "\"songs/\" & songName & \"/Inst\""
+							}
+						}
+					],
+					"sid": 371643662493200
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-completed",
+							"objectClass": "AJAX",
+							"sid": 482747676096832,
+							"parameters": {
+								"tag": "\"metadata\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "parse",
+							"objectClass": "JSON_metadata",
+							"sid": 226047041538402,
+							"parameters": {
+								"data": "AJAX.lastdata"
+							}
+						}
+					],
+					"sid": 404301460379245
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-parse-success",
+							"objectClass": "JSON_metadata",
+							"sid": 230817080447030
+						}
+					],
+					"actions": [
+						{
+							"id": "signal",
+							"objectClass": "System",
+							"sid": 346346669762284,
+							"parameters": {
+								"tag": "\"setUpSong\""
+							}
+						},
+						{
+							"callFunction": "LoadSongMetadata",
+							"sid": 587747540526365
+						}
+					],
+					"sid": 520536592794407
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-parse-error",
+							"objectClass": "JSON_metadata",
+							"sid": 791704609592504
+						}
+					],
+					"actions": [
+						{
+							"id": "alert",
+							"objectClass": "Browser",
+							"sid": 663261073263659,
+							"parameters": {
+								"message": "\"Error while parsing \" & songName & \"-metadata.json!\""
+							}
+						}
+					],
+					"sid": 761011277327843,
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-parse-success",
+							"objectClass": "JSON_chart",
+							"sid": 686478626024018
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "LoadSongChart",
+							"sid": 907448336309880
+						}
+					],
+					"sid": 510055882224609
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-parse-error",
+							"objectClass": "JSON_chart",
+							"sid": 544013703379148
+						}
+					],
+					"actions": [
+						{
+							"id": "alert",
+							"objectClass": "Browser",
+							"sid": 161259337722744,
+							"parameters": {
+								"message": "\"Error while parsing \" & songName & \"-chart.json!\""
+							}
+						}
+					],
+					"sid": 598478550159725,
+					"isOrBlock": true
+				}
+			],
+			"sid": 844592409650077
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "cameraChartEd",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 614919882374061,
+							"parameters": {
+								"variable": "previewingSongChartEd"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [],
+					"sid": 684526639276559,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-mouse-wheel",
+									"objectClass": "Mouse",
+									"sid": 872924304396308,
+									"parameters": {
+										"direction": "down"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "move-at-angle",
+									"objectClass": "camera",
+									"sid": 722753696214859,
+									"parameters": {
+										"angle": "90",
+										"distance": "mouseScrollFactor"
+									}
+								},
+								{
+									"id": "move-at-angle",
+									"objectClass": "positionBar",
+									"sid": 236932632764187,
+									"parameters": {
+										"angle": "90",
+										"distance": "mouseScrollFactor"
+									}
+								}
+							],
+							"sid": 286491668211187
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-mouse-wheel",
+									"objectClass": "Mouse",
+									"sid": 555274011603101,
+									"parameters": {
+										"direction": "up"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "move-at-angle",
+									"objectClass": "camera",
+									"sid": 364273678851417,
+									"parameters": {
+										"angle": "270",
+										"distance": "mouseScrollFactor"
+									}
+								},
+								{
+									"id": "move-at-angle",
+									"objectClass": "positionBar",
+									"sid": 685483973416750,
+									"parameters": {
+										"angle": "270",
+										"distance": "mouseScrollFactor"
+									}
+								}
+							],
+							"sid": 596979062073590
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-y",
+							"objectClass": "camera",
+							"sid": 902867667875218,
+							"parameters": {
+								"comparison": 2,
+								"y-co-ordinate": "checkerboard.Y + 300"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-y",
+							"objectClass": "camera",
+							"sid": 386249547913218,
+							"parameters": {
+								"y": "checkerboard.Y + 300"
+							}
+						}
+					],
+					"sid": 361648384344993
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-y",
+							"objectClass": "camera",
+							"sid": 509068391124295,
+							"parameters": {
+								"comparison": 4,
+								"y-co-ordinate": "checkerboard.Y + checkerboard.Height - 300"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-y",
+							"objectClass": "camera",
+							"sid": 462534912940494,
+							"parameters": {
+								"y": "checkerboard.Y + checkerboard.Height - 300"
+							}
+						}
+					],
+					"sid": 315748445845799
+				}
+			],
+			"sid": 695962262565690
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "LoadAndExportChartEd",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"functionName": "LoadSongMetadata",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "play-by-name",
+							"objectClass": "Áudio",
+							"sid": 959068605569529,
+							"parameters": {
+								"folder": "sounds",
+								"audio-file-name": "\"songs/\" & songName & \"/Inst\"",
+								"loop": "not-looping",
+								"volume": "0",
+								"stereo-pan": "0",
+								"tag-optional": "\"Inst\""
+							}
+						},
+						{
+							"id": "set-height",
+							"objectClass": "checkerboard",
+							"sid": 460327920783702,
+							"parameters": {
+								"height": "int(Áudio.Duration(\"Inst\") / stepDurationMs * 1000) * 48"
+							}
+						},
+						{
+							"id": "stop-all",
+							"objectClass": "Áudio",
+							"sid": 685429025659780
+						}
+					],
+					"sid": 307257525733067,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "Textbox",
+									"sid": 746585230686603,
+									"parameters": {
+										"instance-variable": "control",
+										"comparison": 0,
+										"value": "\"bpm\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "Textbox",
+									"sid": 907047207461238,
+									"parameters": {
+										"text": "JSON_metadata.Get(\"bpm\")"
+									}
+								}
+							],
+							"sid": 491584647392128
+						}
+					]
+				},
+				{
+					"functionName": "LoadSongChart",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [],
+					"sid": 255593364850879,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "for",
+									"objectClass": "System",
+									"sid": 864310729186732,
+									"parameters": {
+										"name": "\"i\"",
+										"start-index": "0",
+										"end-index": "JSON_chart.ArraySize(\"notes.\" & difficulty) - 1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 225506501508538,
+									"parameters": {
+										"object-to-create": "chartEditorNotes",
+										"layer": "\"L_NOTES\"",
+										"x": "JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopindex(\"i\") & \".d\") * 48",
+										"y": "(JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopindex(\"i\")  & \".t\") / 1000 * JSON_metadata.get(\"bpm\")) * 3.2",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "chartEditorNotes",
+									"sid": 598720480693646,
+									"parameters": {
+										"instance-variable": "length",
+										"value": "JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopindex(\"i\") & \".l\")"
+									}
+								},
+								{
+									"id": "set-height",
+									"objectClass": "chartEditorHold",
+									"sid": 283122428858079,
+									"parameters": {
+										"height": "(chartEditorNotes.length / stepDurationMs) * 48"
+									}
+								}
+							],
+							"sid": 344646875822359
+						}
+					]
+				},
+				{
+					"functionName": "exportChart",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [],
+					"sid": 548168427358199,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "TextJSON",
+									"sid": 625567161481379,
+									"parameters": {
+										"text": "\"{\" & newline &\n\"  \" & q & \"scrollSpeed\" & q & \": {\" & q & \"easy\" & q & \":\" & scrollEasy & \",\" & q & \"normal\" & q & \":\" &  scrollNormal & \",\" & q & \"hard\" & q & \":\" & scrollHard & \"},\" & newline &\n\"  \" & q & \"notes\" & q & \": {\" & newline &\n\"      \" & q & difficulty & q & \": [\" & newline"
+									}
+								}
+							],
+							"sid": 153612579759866
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "for-each",
+									"objectClass": "System",
+									"sid": 115304581530635,
+									"parameters": {
+										"object": "chartEditorNotes"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "append-text",
+									"objectClass": "TextJSON",
+									"sid": 294780567903702,
+									"parameters": {
+										"text": "\"          {\" & q & \"d\" & q & \": \" & chartEditorNotes.AnimationFrame & \",\" & q & \"t\" & q & \": \" & chartEditorNotes.strumTime & \",\" & q & \"l\" & q & \": \" & chartEditorNotes.length & \"},\" & newline"
+									}
+								}
+							],
+							"sid": 863469019894256
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "TextJSON",
+									"sid": 167429184025474,
+									"parameters": {
+										"text": "left(Self.Text,len(Self.Text) - 2)"
+									}
+								},
+								{
+									"id": "append-text",
+									"objectClass": "TextJSON",
+									"sid": 505977758846519,
+									"parameters": {
+										"text": "newline & \"      ]\" & newline & \"  },\" & newline & \"  \" & q & \"generatedBy\" & q & \": \" & q & \"KNOVE Synthesis Chart Editor\" & q & newline & \"}\""
+									}
+								},
+								{
+									"id": "invoke-download",
+									"objectClass": "Browser",
+									"sid": 537979279058324,
+									"parameters": {
+										"url": "\"data:application/json;charset=utf-8,\" & TextJSON.Text",
+										"filename": "songName & \"-chart.json\""
+									}
+								}
+							],
+							"sid": 170557351809181
+						}
+					]
+				},
+				{
+					"functionName": "exportMetadata",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [],
+					"sid": 505431546724473,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "TextJSON",
+									"sid": 135418161555329,
+									"parameters": {
+										"text": "\"{\" & newline &\n\"  \" & q & \"songName\" & q & \": \" & q & songNameMeta & q & \",\" & newline &\n\"  \" & q & \"artist\" & q & \": \" & q & artistMeta & q & \",\" & newline &\n\"  \" & q & \"playData\" & q & \": {\" & newline &\n\"      \" & q & \"characters\" & q & \": {\" & newline &\n\"          \" & q & \"player\" & q & \": \" & q & playerMeta & q & \",\" & newline &\n\"          \" & q & \"companion\" & q & \": \" & q & companionMeta & q & \",\" & newline &\n\"          \" & q & \"opponent\" & q & \": \" & q & opponentMeta & q & newline &\n\"       },\" & newline &\n\"      \" & q & \"stage\" & q & \": \" & q & stageMeta & q & newline &\n\"  },\" & newline &\n\"  \" & q & \"bpm\" & q & \": \" & BPM & \",\" & newline &\n\"  \" & q & \"zoomPercentage\" & q & \": \" & zoomPercentageMeta & newline &\n\"}\""
+									}
+								},
+								{
+									"id": "invoke-download",
+									"objectClass": "Browser",
+									"sid": 312004872709622,
+									"parameters": {
+										"url": "\"data:application/json;charset=utf-8,\" & TextJSON.Text",
+										"filename": "songName & \"-metadata.json\""
+									}
+								}
+							],
+							"sid": 815894100266340
+						}
+					]
+				}
+			],
+			"sid": 364103796881344
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "songChartEd",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Teclado",
+							"sid": 131322981782597,
+							"parameters": {
+								"key": 32
+							}
+						}
+					],
+					"actions": [],
+					"sid": 736516912827232,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-tag-playing",
+									"objectClass": "Áudio",
+									"sid": 665460834029918,
+									"parameters": {
+										"tag": "\"Inst\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "stopSongChartEd",
+									"sid": 390878101889699
+								}
+							],
+							"sid": 495980316003492
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-tag-playing",
+									"objectClass": "Áudio",
+									"sid": 625793968164980,
+									"parameters": {
+										"tag": "\"Inst\""
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [],
+							"sid": 480830537164669,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 744453286108099,
+											"parameters": {
+												"seconds": "dt",
+												"use-timescale": true
+											}
+										}
+									],
+									"sid": 769999233044885
+								},
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 714528541654253,
+											"parameters": {
+												"variable": "previewingSongChartEd",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 865978912705193
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "volumeSlider",
+											"sid": 903603702018238,
+											"parameters": {
+												"instance-variable": "control",
+												"comparison": 0,
+												"value": "\"inst\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "play-by-name",
+											"objectClass": "Áudio",
+											"sid": 215962421915848,
+											"parameters": {
+												"folder": "sounds",
+												"audio-file-name": "\"songs/\" & songName & \"/Inst\"",
+												"loop": "not-looping",
+												"volume": "volumeSlider.Value",
+												"stereo-pan": "0",
+												"tag-optional": "\"Inst\""
+											}
+										},
+										{
+											"id": "seek-to",
+											"objectClass": "Áudio",
+											"sid": 437698281379006,
+											"parameters": {
+												"tag": "\"Inst\"",
+												"position": "round(positionBar.Y/48) * (stepDurationMs / 1000)"
+											}
+										}
+									],
+									"sid": 515250413352336
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "volumeSlider",
+											"sid": 554423717104708,
+											"parameters": {
+												"instance-variable": "control",
+												"comparison": 0,
+												"value": "\"player\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "play-by-name",
+											"objectClass": "Áudio",
+											"sid": 512564079374050,
+											"parameters": {
+												"folder": "sounds",
+												"audio-file-name": "\"songs/\" & songName & \"/Voices-bf\"",
+												"loop": "not-looping",
+												"volume": "volumeSlider.Value",
+												"stereo-pan": "0",
+												"tag-optional": "\"Voices-bf\""
+											}
+										},
+										{
+											"id": "seek-to",
+											"objectClass": "Áudio",
+											"sid": 737571027912275,
+											"parameters": {
+												"tag": "\"Voices-bf\"",
+												"position": "round(positionBar.Y/48) * (stepDurationMs / 1000)"
+											}
+										}
+									],
+									"sid": 886060289484967
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "volumeSlider",
+											"sid": 812357364811795,
+											"parameters": {
+												"instance-variable": "control",
+												"comparison": 0,
+												"value": "\"opponent\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "play-by-name",
+											"objectClass": "Áudio",
+											"sid": 560638220071744,
+											"parameters": {
+												"folder": "sounds",
+												"audio-file-name": "\"songs/\" & songName & \"/Voices-dad\"",
+												"loop": "not-looping",
+												"volume": "volumeSlider.Value",
+												"stereo-pan": "0",
+												"tag-optional": "\"Voices-dad\""
+											}
+										},
+										{
+											"id": "seek-to",
+											"objectClass": "Áudio",
+											"sid": 964558985735875,
+											"parameters": {
+												"tag": "\"Voices-dad\"",
+												"position": "round(positionBar.Y/48) * (stepDurationMs / 1000)"
+											}
+										}
+									],
+									"sid": 136045660877919
+								}
+							]
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 864751854519878,
+							"parameters": {
+								"variable": "previewingSongChartEd"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-enabled",
+							"objectClass": "positionBar",
+							"sid": 603206392474263,
+							"behaviorType": "DragDrop",
+							"parameters": {
+								"state": "disabled"
+							}
+						}
+					],
+					"sid": 616232406718464,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "every-x-seconds",
+									"objectClass": "System",
+									"sid": 387528336394131,
+									"parameters": {
+										"interval-seconds": "stepDurationMs / 1000"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "move-at-angle",
+									"objectClass": "positionBar",
+									"sid": 994636781562959,
+									"parameters": {
+										"angle": "90",
+										"distance": "48"
+									}
+								}
+							],
+							"sid": 580390476046077
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "every-tick",
+									"objectClass": "System",
+									"sid": 801060759667608
+								}
+							],
+							"actions": [
+								{
+									"id": "set-y",
+									"objectClass": "camera",
+									"sid": 327312818883486,
+									"parameters": {
+										"y": "lerp(positionBar.Y,Self.Y,0.3)"
+									}
+								}
+							],
+							"sid": 859311592733789
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "chartEditorNotes",
+									"sid": 869448418559938,
+									"parameters": {
+										"instance-variable": "hit"
+									},
+									"isInverted": true
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "chartEditorNotes",
+									"sid": 539960722197733,
+									"parameters": {
+										"instance-variable": "strumTime",
+										"comparison": 3,
+										"value": "position * 1000"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "play",
+									"objectClass": "Áudio",
+									"sid": 460518984003758,
+									"parameters": {
+										"audio-file": {
+											"path": "sounds/beatClick"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"click\""
+									}
+								},
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "chartEditorNotes",
+									"sid": 108027855031587,
+									"parameters": {
+										"instance-variable": "hit",
+										"value": "true"
+									}
+								}
+							],
+							"sid": 600906631488135
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 724756455941702,
+							"parameters": {
+								"variable": "previewingSongChartEd"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-enabled",
+							"objectClass": "positionBar",
+							"sid": 563184121326910,
+							"behaviorType": "DragDrop",
+							"parameters": {
+								"state": "enabled"
+							}
+						}
+					],
+					"sid": 261570604986150,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-key-pressed",
+									"objectClass": "Teclado",
+									"sid": 873574384994355,
+									"parameters": {
+										"key": 33
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-y",
+									"objectClass": "camera",
+									"sid": 849434129231430,
+									"parameters": {
+										"y": "checkerboard.Y + 300"
+									}
+								},
+								{
+									"id": "set-y",
+									"objectClass": "positionBar",
+									"sid": 340613350045784,
+									"parameters": {
+										"y": "0"
+									}
+								}
+							],
+							"sid": 776012841270458,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "pick-all",
+											"objectClass": "System",
+											"sid": 972111110760950,
+											"parameters": {
+												"object": "chartEditorNotes"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "chartEditorNotes",
+											"sid": 441900439133343,
+											"parameters": {
+												"instance-variable": "hit",
+												"value": "false"
+											}
+										}
+									],
+									"sid": 533558131693227
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-key-pressed",
+									"objectClass": "Teclado",
+									"sid": 970518850429661,
+									"parameters": {
+										"key": 34
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-y",
+									"objectClass": "camera",
+									"sid": 759663402725038,
+									"parameters": {
+										"y": "checkerboard.Y + checkerboard.Height - 300"
+									}
+								},
+								{
+									"id": "set-y",
+									"objectClass": "positionBar",
+									"sid": 721453910504606,
+									"parameters": {
+										"y": "checkerboard.Height"
+									}
+								}
+							],
+							"sid": 522678939689737,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "pick-all",
+											"objectClass": "System",
+											"sid": 355052671524775,
+											"parameters": {
+												"object": "chartEditorNotes"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "chartEditorNotes",
+											"sid": 367801208392341,
+											"parameters": {
+												"instance-variable": "hit",
+												"value": "false"
+											}
+										}
+									],
+									"sid": 233030505236619
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "every-tick",
+									"objectClass": "System",
+									"sid": 289252042312743
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 547444811653342,
+									"parameters": {
+										"variable": "position",
+										"value": "positionBar.Y / 48 * stepDurationMs / 1000"
+									}
+								}
+							],
+							"sid": 756436809245638
+						}
+					]
+				},
+				{
+					"functionName": "stopSongChartEd",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 734993934396357,
+							"parameters": {
+								"seconds": "dt",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 567140461048540,
+							"parameters": {
+								"variable": "previewingSongChartEd",
+								"value": "false"
+							}
+						},
+						{
+							"id": "stop",
+							"objectClass": "Áudio",
+							"sid": 406945130626237,
+							"parameters": {
+								"tag": "\"Inst\""
+							}
+						},
+						{
+							"id": "stop",
+							"objectClass": "Áudio",
+							"sid": 143360618363708,
+							"parameters": {
+								"tag": "\"Voices-bf\""
+							}
+						},
+						{
+							"id": "stop",
+							"objectClass": "Áudio",
+							"sid": 797731899894786,
+							"parameters": {
+								"tag": "\"Voices-dad\""
+							}
+						}
+					],
+					"sid": 563479259445484,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-all",
+									"objectClass": "System",
+									"sid": 750534718538979,
+									"parameters": {
+										"object": "chartEditorNotes"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "chartEditorNotes",
+									"sid": 292514055299710,
+									"parameters": {
+										"instance-variable": "hit",
+										"value": "false"
+									}
+								}
+							],
+							"sid": 278165736844651
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-y",
+							"objectClass": "positionBar",
+							"sid": 328438174897516,
+							"parameters": {
+								"comparison": 2,
+								"y-co-ordinate": "-10"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-y",
+							"objectClass": "positionBar",
+							"sid": 413864329608710,
+							"parameters": {
+								"y": "0"
+							}
+						}
+					],
+					"sid": 346167899792232
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-y",
+							"objectClass": "positionBar",
+							"sid": 959316978969662,
+							"parameters": {
+								"comparison": 4,
+								"y-co-ordinate": "checkerboard.Height + 10"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-y",
+							"objectClass": "positionBar",
+							"sid": 234135466262305,
+							"parameters": {
+								"y": "checkerboard.Height"
+							}
+						}
+					],
+					"sid": 427871894404615
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-ended",
+							"objectClass": "Áudio",
+							"sid": 825081671747687,
+							"parameters": {
+								"tag": "\"Inst\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 576711237486845,
+							"parameters": {
+								"variable": "previewingSongChartEd",
+								"value": "false"
+							}
+						}
+					],
+					"sid": 876191123890769
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 940895335316473
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 209411386039120,
+							"parameters": {
+								"variable": "curStep",
+								"value": "int(positionBar.Y / 48)"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 212085654594407,
+							"parameters": {
+								"variable": "curBeat",
+								"value": "int(int(positionBar.Y / 48) / 4)"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 544476548428877,
+							"parameters": {
+								"variable": "curSection",
+								"value": "int(int(positionBar.Y / 48) / 16)"
+							}
+						},
+						{
+							"id": "set-y",
+							"objectClass": "positionBar",
+							"sid": 934266600545140,
+							"parameters": {
+								"y": "round(Self.Y/48)*48"
+							}
+						}
+					],
+					"sid": 183316774204498
+				}
+			],
+			"sid": 776339490193511
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "windows",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "windowSelector",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-clicked",
+									"objectClass": "Button",
+									"sid": 918906537679898
+								}
+							],
+							"actions": [],
+							"sid": 413346780828001,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "layer-is-visible",
+											"objectClass": "System",
+											"sid": 106589674887445,
+											"parameters": {
+												"layer": "Button.control"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-layer-visible",
+											"objectClass": "System",
+											"sid": 306139444755171,
+											"parameters": {
+												"layer": "Button.control",
+												"visibility": "invisible"
+											}
+										},
+										{
+											"id": "set-layer-interactive",
+											"objectClass": "System",
+											"sid": 563518023368200,
+											"parameters": {
+												"layer": "Button.control",
+												"interactive": false
+											}
+										},
+										{
+											"id": "stop",
+											"objectClass": "Áudio",
+											"sid": 549314212355447,
+											"parameters": {
+												"tag": "\"window\""
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Áudio",
+											"sid": 782317869601004,
+											"parameters": {
+												"audio-file": {
+													"path": "sounds/chartEditor/exitWindow"
+												},
+												"loop": "not-looping",
+												"volume": "0",
+												"stereo-pan": "0",
+												"tag-optional": "\"window\""
+											}
+										}
+									],
+									"sid": 911120946255350
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 605425974367584
+										}
+									],
+									"actions": [
+										{
+											"id": "set-layer-visible",
+											"objectClass": "System",
+											"sid": 830937683219064,
+											"parameters": {
+												"layer": "Button.control",
+												"visibility": "visible"
+											}
+										},
+										{
+											"id": "set-layer-interactive",
+											"objectClass": "System",
+											"sid": 998852699533471,
+											"parameters": {
+												"layer": "Button.control",
+												"interactive": true
+											}
+										},
+										{
+											"id": "stop",
+											"objectClass": "Áudio",
+											"sid": 524302067251895,
+											"parameters": {
+												"tag": "\"window\""
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Áudio",
+											"sid": 258495601961770,
+											"parameters": {
+												"audio-file": {
+													"path": "sounds/chartEditor/openWindow"
+												},
+												"loop": "not-looping",
+												"volume": "0",
+												"stereo-pan": "0",
+												"tag-optional": "\"window\""
+											}
+										}
+									],
+									"sid": 156779836339021
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-object-clicked",
+									"objectClass": "Mouse",
+									"sid": 304500355726694,
+									"parameters": {
+										"mouse-button": "left",
+										"click-type": "clicked",
+										"object-clicked": "windowSelectBox"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "toggle-boolean-instvar",
+									"objectClass": "windowSelectBox",
+									"sid": 570619251525861,
+									"parameters": {
+										"instance-variable": "open"
+									}
+								}
+							],
+							"sid": 484989274524800
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "windowSelectBox",
+									"sid": 532058653998716,
+									"parameters": {
+										"instance-variable": "open"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 647110412413368
+								}
+							],
+							"actions": [
+								{
+									"id": "stop-all-tweens",
+									"objectClass": "windowSelectBox",
+									"sid": 474156059112366,
+									"behaviorType": "Interpolação"
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "windowSelectBox",
+									"sid": 955710812879163,
+									"behaviorType": "Interpolação",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetY",
+										"end-value": "544",
+										"time": "0.1",
+										"ease": "easeoutback",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 917906475669529
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "windowSelectBox",
+									"sid": 658526535033457,
+									"parameters": {
+										"instance-variable": "open"
+									},
+									"isInverted": true
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 576801471989815
+								}
+							],
+							"actions": [
+								{
+									"id": "stop-all-tweens",
+									"objectClass": "windowSelectBox",
+									"sid": 724952312788202,
+									"behaviorType": "Interpolação"
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "windowSelectBox",
+									"sid": 493609234056368,
+									"behaviorType": "Interpolação",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetY",
+										"end-value": "680",
+										"time": "0.1",
+										"ease": "easeoutcubic",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 467128297375334
+						}
+					],
+					"sid": 978138555354116
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "windowSongproperties",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-clicked",
+									"objectClass": "Button",
+									"sid": 430223759421962
+								}
+							],
+							"actions": [],
+							"sid": 563057326145783,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "Button",
+											"sid": 815427021137245,
+											"parameters": {
+												"instance-variable": "control",
+												"comparison": 0,
+												"value": "\"loadSong\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"callFunction": "stopSongChartEd",
+											"sid": 213742212337954
+										},
+										{
+											"id": "set-y",
+											"objectClass": "positionBar",
+											"sid": 866548866411218,
+											"parameters": {
+												"y": "0"
+											}
+										}
+									],
+									"sid": 406722548653298,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "List",
+													"sid": 918346372548507,
+													"parameters": {
+														"instance-variable": "control",
+														"comparison": 0,
+														"value": "\"difficulty\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 444022354848526,
+													"parameters": {
+														"variable": "difficulty",
+														"value": "List.SelectedText"
+													}
+												}
+											],
+											"sid": 921936059905409
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "Textbox",
+													"sid": 600768623896769,
+													"parameters": {
+														"instance-variable": "control",
+														"comparison": 0,
+														"value": "\"songName\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 321534788194491,
+													"parameters": {
+														"variable": "songName",
+														"value": "Textbox.Text"
+													}
+												}
+											],
+											"sid": 615280609958402
+										},
+										{
+											"eventType": "block",
+											"conditions": [],
+											"actions": [
+												{
+													"id": "destroy",
+													"objectClass": "chartEditorNotes",
+													"sid": 996860382439511
+												},
+												{
+													"id": "wait-for-previous-actions",
+													"objectClass": "System",
+													"sid": 276807412494839
+												},
+												{
+													"id": "signal",
+													"objectClass": "System",
+													"sid": 560612701851519,
+													"parameters": {
+														"tag": "\"setUpChartEd\""
+													}
+												}
+											],
+											"sid": 633605490067055
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "Button",
+											"sid": 126743587267158,
+											"parameters": {
+												"instance-variable": "control",
+												"comparison": 0,
+												"value": "\"exportChart\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"callFunction": "stopSongChartEd",
+											"sid": 713740616877212
+										},
+										{
+											"id": "set-y",
+											"objectClass": "positionBar",
+											"sid": 685994364605362,
+											"parameters": {
+												"y": "0"
+											}
+										},
+										{
+											"callFunction": "exportChart",
+											"sid": 264492311341758
+										}
+									],
+									"sid": 744587384550943
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "Button",
+											"sid": 101589908857957,
+											"parameters": {
+												"instance-variable": "control",
+												"comparison": 0,
+												"value": "\"clear\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"callFunction": "stopSongChartEd",
+											"sid": 821487669812342
+										},
+										{
+											"id": "set-y",
+											"objectClass": "positionBar",
+											"sid": 282228817519953,
+											"parameters": {
+												"y": "0"
+											}
+										},
+										{
+											"id": "destroy",
+											"objectClass": "chartEditorNotes",
+											"sid": 281058040721852
+										}
+									],
+									"sid": 624123861771138
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-text-changed",
+									"objectClass": "Textbox",
+									"sid": 292172064489477
+								}
+							],
+							"actions": [],
+							"sid": 550624299485238,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "Textbox",
+											"sid": 223463395354255,
+											"parameters": {
+												"instance-variable": "control",
+												"comparison": 0,
+												"value": "\"difficulty\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 534365992373497,
+											"parameters": {
+												"variable": "difficulty",
+												"value": "Textbox.Text"
+											}
+										}
+									],
+									"sid": 739777936691036
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "Textbox",
+											"sid": 346959237420081,
+											"parameters": {
+												"instance-variable": "control",
+												"comparison": 0,
+												"value": "\"bpm\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 177348798785873,
+											"parameters": {
+												"variable": "BPM",
+												"value": "Textbox.Text"
+											}
+										}
+									],
+									"sid": 789377392820786
+								}
+							]
+						}
+					],
+					"sid": 372651594055604
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "windowVolume",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-changed",
+									"objectClass": "volumeSlider",
+									"sid": 561997536078488
+								},
+								{
+									"id": "on-start-of-layout",
+									"objectClass": "System",
+									"sid": 938567956830014
+								}
+							],
+							"actions": [],
+							"sid": 270062432581647,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "volumeSlider",
+											"sid": 905140085764741,
+											"parameters": {
+												"instance-variable": "control",
+												"comparison": 0,
+												"value": "\"inst\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-volume",
+											"objectClass": "Áudio",
+											"sid": 153174134706020,
+											"parameters": {
+												"tag": "\"Inst\"",
+												"db": "volumeSlider.Value"
+											}
+										}
+									],
+									"sid": 431982783119624
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "volumeSlider",
+											"sid": 271448839251875,
+											"parameters": {
+												"instance-variable": "control",
+												"comparison": 0,
+												"value": "\"player\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-volume",
+											"objectClass": "Áudio",
+											"sid": 474148931201499,
+											"parameters": {
+												"tag": "\"Voices-bf\"",
+												"db": "volumeSlider.Value"
+											}
+										}
+									],
+									"sid": 744354344039578
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "volumeSlider",
+											"sid": 662806143825094,
+											"parameters": {
+												"instance-variable": "control",
+												"comparison": 0,
+												"value": "\"opponent\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-volume",
+											"objectClass": "Áudio",
+											"sid": 422044975132450,
+											"parameters": {
+												"tag": "\"Voices-dad\"",
+												"db": "volumeSlider.Value"
+											}
+										}
+									],
+									"sid": 177176126208730
+								}
+							],
+							"isOrBlock": true
+						}
+					],
+					"sid": 884260923614643
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "windowScrollspeed",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-start-of-layout",
+									"objectClass": "System",
+									"sid": 451023666165042
+								},
+								{
+									"id": "on-text-changed",
+									"objectClass": "Textbox",
+									"sid": 153466854564212
+								}
+							],
+							"actions": [],
+							"sid": 235293740867034,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "Textbox",
+											"sid": 308432220013697,
+											"parameters": {
+												"instance-variable": "control",
+												"comparison": 0,
+												"value": "\"scrollEasy\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 111188449787902,
+											"parameters": {
+												"variable": "scrollEasy",
+												"value": "Textbox.Text"
+											}
+										}
+									],
+									"sid": 738140374262142
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "Textbox",
+											"sid": 712458227090359,
+											"parameters": {
+												"instance-variable": "control",
+												"comparison": 0,
+												"value": "\"scrollNormal\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 847576937343802,
+											"parameters": {
+												"variable": "scrollNormal",
+												"value": "Textbox.Text"
+											}
+										}
+									],
+									"sid": 835969952489600
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "Textbox",
+											"sid": 416687599681531,
+											"parameters": {
+												"instance-variable": "control",
+												"comparison": 0,
+												"value": "\"scrollHard\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 759464154696681,
+											"parameters": {
+												"variable": "scrollHard",
+												"value": "Textbox.Text"
+											}
+										}
+									],
+									"sid": 805792097595359
+								}
+							],
+							"isOrBlock": true
+						}
+					],
+					"sid": 310795498126795
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "windowMetadata",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-start-of-layout",
+									"objectClass": "System",
+									"sid": 919693872145850
+								},
+								{
+									"id": "on-text-changed",
+									"objectClass": "Textbox",
+									"sid": 808404492316948
+								}
+							],
+							"actions": [],
+							"sid": 179110972097693,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "Textbox",
+											"sid": 321260119942648,
+											"parameters": {
+												"instance-variable": "control",
+												"comparison": 0,
+												"value": "\"songNameMeta\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 790709282279266,
+											"parameters": {
+												"variable": "songNameMeta",
+												"value": "Textbox.Text"
+											}
+										}
+									],
+									"sid": 588899810189092
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "Textbox",
+											"sid": 866905155528629,
+											"parameters": {
+												"instance-variable": "control",
+												"comparison": 0,
+												"value": "\"artist\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 197600860079928,
+											"parameters": {
+												"variable": "artistMeta",
+												"value": "Textbox.Text"
+											}
+										}
+									],
+									"sid": 921292128523144
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "Textbox",
+											"sid": 839769647313679,
+											"parameters": {
+												"instance-variable": "control",
+												"comparison": 0,
+												"value": "\"player\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 820852854173034,
+											"parameters": {
+												"variable": "playerMeta",
+												"value": "Textbox.Text"
+											}
+										}
+									],
+									"sid": 867216503718835
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "Textbox",
+											"sid": 191383317410558,
+											"parameters": {
+												"instance-variable": "control",
+												"comparison": 0,
+												"value": "\"companion\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 631155293642223,
+											"parameters": {
+												"variable": "companionMeta",
+												"value": "Textbox.Text"
+											}
+										}
+									],
+									"sid": 918549947207722
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "Textbox",
+											"sid": 708513675559370,
+											"parameters": {
+												"instance-variable": "control",
+												"comparison": 0,
+												"value": "\"opponent\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 317223772003356,
+											"parameters": {
+												"variable": "opponentMeta",
+												"value": "Textbox.Text"
+											}
+										}
+									],
+									"sid": 157390984429118
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "Textbox",
+											"sid": 373232801275929,
+											"parameters": {
+												"instance-variable": "control",
+												"comparison": 0,
+												"value": "\"stage\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 620712849159084,
+											"parameters": {
+												"variable": "stageMeta",
+												"value": "Textbox.Text"
+											}
+										}
+									],
+									"sid": 183471752701192
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "Textbox",
+											"sid": 384490167042239,
+											"parameters": {
+												"instance-variable": "control",
+												"comparison": 0,
+												"value": "\"zoomPercentage\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 703058391354466,
+											"parameters": {
+												"variable": "zoomPercentageMeta",
+												"value": "Textbox.Text"
+											}
+										}
+									],
+									"sid": 119446268863872
+								}
+							],
+							"isOrBlock": true
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-clicked",
+									"objectClass": "Button",
+									"sid": 214962823991877
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "Button",
+									"sid": 954706655419204,
+									"parameters": {
+										"instance-variable": "control",
+										"comparison": 0,
+										"value": "\"exportMetadata\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "exportMetadata",
+									"sid": 725567391501596
+								}
+							],
+							"sid": 365266004873046
+						}
+					],
+					"sid": 567883348581195
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-created",
+							"objectClass": "window",
+							"sid": 678830282830526
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "window",
+							"sid": 830992117477665,
+							"parameters": {
+								"instance-variable": "initialX",
+								"value": "Self.X"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "window",
+							"sid": 830952229627348,
+							"parameters": {
+								"instance-variable": "initialY",
+								"value": "Self.Y"
+							}
+						}
+					],
+					"sid": 416675199169056
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-x",
+							"objectClass": "window",
+							"sid": 485302640996180,
+							"parameters": {
+								"comparison": 2,
+								"x-co-ordinate": "Self.width * -1 + 10"
+							}
+						},
+						{
+							"id": "compare-x",
+							"objectClass": "window",
+							"sid": 934913703050948,
+							"parameters": {
+								"comparison": 4,
+								"x-co-ordinate": "1270"
+							}
+						},
+						{
+							"id": "compare-y",
+							"objectClass": "window",
+							"sid": 868485201579004,
+							"parameters": {
+								"comparison": 2,
+								"y-co-ordinate": "Self.Height * -1 + 10"
+							}
+						},
+						{
+							"id": "compare-y",
+							"objectClass": "window",
+							"sid": 876054094615601,
+							"parameters": {
+								"comparison": 4,
+								"y-co-ordinate": "710"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-position",
+							"objectClass": "window",
+							"sid": 429287698370400,
+							"parameters": {
+								"x": "Self.initialX",
+								"y": "Self.initialY"
+							}
+						}
+					],
+					"sid": 332135333339032,
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-dragging",
+							"objectClass": "window",
+							"sid": 550830465823415,
+							"behaviorType": "DragDrop"
+						}
+					],
+					"actions": [
+						{
+							"id": "set-enabled",
+							"objectClass": "Button",
+							"sid": 567222326871048,
+							"parameters": {
+								"mode": "disabled"
+							}
+						},
+						{
+							"id": "set-enabled",
+							"objectClass": "Textbox",
+							"sid": 836279442195600,
+							"parameters": {
+								"mode": "disabled"
+							}
+						},
+						{
+							"id": "set-enabled",
+							"objectClass": "volumeSlider",
+							"sid": 435450552777197,
+							"parameters": {
+								"mode": "disabled"
+							}
+						}
+					],
+					"sid": 310744777781870
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 868721053046535
+						}
+					],
+					"actions": [
+						{
+							"id": "set-enabled",
+							"objectClass": "Button",
+							"sid": 357935757218020,
+							"parameters": {
+								"mode": "enabled"
+							}
+						},
+						{
+							"id": "set-enabled",
+							"objectClass": "Textbox",
+							"sid": 501093022721883,
+							"parameters": {
+								"mode": "enabled"
+							}
+						},
+						{
+							"id": "set-enabled",
+							"objectClass": "volumeSlider",
+							"sid": 527818654438587,
+							"parameters": {
+								"mode": "enabled"
+							}
+						}
+					],
+					"sid": 237788972403757
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "key-is-down",
+							"objectClass": "Teclado",
+							"sid": 548980251646601,
+							"parameters": {
+								"key": 17
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-enabled",
+							"objectClass": "window",
+							"sid": 660816263089143,
+							"behaviorType": "DragDrop",
+							"parameters": {
+								"state": "enabled"
+							}
+						}
+					],
+					"sid": 163565338177468
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 134868825490077
+						}
+					],
+					"actions": [
+						{
+							"id": "set-enabled",
+							"objectClass": "window",
+							"sid": 870257628630597,
+							"behaviorType": "DragDrop",
+							"parameters": {
+								"state": "disabled"
+							}
+						}
+					],
+					"sid": 617517493996611
+				}
+			],
+			"sid": 540020986530839
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "SelectAndFunctionsChartEd",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "key-is-down",
+							"objectClass": "Teclado",
+							"sid": 470472301903041,
+							"parameters": {
+								"key": 17
+							}
+						}
+					],
+					"actions": [],
+					"sid": 616358980351895,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-object-clicked",
+									"objectClass": "Mouse",
+									"sid": 828794356613661,
+									"parameters": {
+										"mouse-button": "left",
+										"click-type": "clicked",
+										"object-clicked": "checkerboard"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "selectionBox",
+									"sid": 504676661986483
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 105190580976819,
+									"parameters": {
+										"object-to-create": "selectionBox",
+										"layer": "\"L_CURSOR\"",
+										"x": "Mouse.X",
+										"y": "Mouse.Y",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								}
+							],
+							"sid": 239313287074794,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "key-is-down",
+											"objectClass": "Teclado",
+											"sid": 107897141493769,
+											"parameters": {
+												"key": 16
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "chartEditorNotes",
+											"sid": 763486969970036,
+											"parameters": {
+												"instance-variable": "selected",
+												"value": "false"
+											}
+										}
+									],
+									"sid": 373834822410115
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "every-tick",
+									"objectClass": "System",
+									"sid": 496618178031733
+								}
+							],
+							"actions": [
+								{
+									"id": "set-size",
+									"objectClass": "selectionBox",
+									"sid": 100773098298551,
+									"parameters": {
+										"width": "distance(Self.X,0,Mouse.X,0) * (Self.X < Mouse.X ? 1 : -1)",
+										"height": "distance(0,Self.Y,0,Mouse.Y) * (Self.Y < Mouse.Y ? 1 : -1)"
+									}
+								}
+							],
+							"sid": 453148042708139
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-key-pressed",
+									"objectClass": "Teclado",
+									"sid": 754347758323446,
+									"parameters": {
+										"key": 67
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "copyNotes",
+									"sid": 591537096241998,
+									"parameters": [
+										false
+									]
+								}
+							],
+							"sid": 590835132751303
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-key-pressed",
+									"objectClass": "Teclado",
+									"sid": 632107726435962,
+									"parameters": {
+										"key": 88
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "copyNotes",
+									"sid": 450246323119875,
+									"parameters": [
+										true
+									]
+								}
+							],
+							"sid": 572784016456838
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-key-pressed",
+									"objectClass": "Teclado",
+									"sid": 644710360159936,
+									"parameters": {
+										"key": 86
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "play",
+									"objectClass": "Áudio",
+									"sid": 498369051968044,
+									"parameters": {
+										"audio-file": {
+											"path": "sounds/chartEditor/paste"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"paste\""
+									}
+								}
+							],
+							"sid": 439164172783239,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "for",
+											"objectClass": "System",
+											"sid": 615588542693794,
+											"parameters": {
+												"name": "\"createNotes\"",
+												"start-index": "0",
+												"end-index": "clipboard.Height - 1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 111116851324396,
+											"parameters": {
+												"object-to-create": "chartEditorNotes",
+												"layer": "\"L_NOTES\"",
+												"x": "clipboard.At(0,loopindex) * 48",
+												"y": "clipboard.At(2,loopindex) + positionBar.Y",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										}
+									],
+									"sid": 712818659836517,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "pick-last-created",
+													"objectClass": "System",
+													"sid": 327341548240292,
+													"parameters": {
+														"object": "chartEditorNotes"
+													}
+												}
+											],
+											"actions": [
+												{
+													"customAction": "showText",
+													"objectClass": "editorDialog",
+													"sid": 698192889304057,
+													"parameters": [
+														"\"Pasted \" & clipboardHeight & \" notes from clipboard\""
+													]
+												},
+												{
+													"id": "set-boolean-instvar",
+													"objectClass": "chartEditorNotes",
+													"sid": 321685649286291,
+													"parameters": {
+														"instance-variable": "selected",
+														"value": "true"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "chartEditorNotes",
+													"sid": 340215439892494,
+													"parameters": {
+														"instance-variable": "length",
+														"value": "clipboard.At(1,loopindex(\"createNotes\"))"
+													}
+												},
+												{
+													"id": "set-height",
+													"objectClass": "chartEditorHold",
+													"sid": 671654650867556,
+													"parameters": {
+														"height": "(chartEditorNotes.length / stepDurationMs) * 48"
+													}
+												}
+											],
+											"sid": 979193349553372
+										}
+									]
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-key-pressed",
+									"objectClass": "Teclado",
+									"sid": 444535546176119,
+									"parameters": {
+										"key": 65
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "chartEditorNotes",
+									"sid": 995818317263829,
+									"parameters": {
+										"instance-variable": "selected",
+										"value": "true"
+									}
+								}
+							],
+							"sid": 527802538902999
+						}
+					]
+				},
+				{
+					"functionName": "copyNotes",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [
+						{
+							"name": "cut",
+							"type": "boolean",
+							"initialValue": "false",
+							"comment": "",
+							"sid": 458535555056636
+						}
+					],
+					"eventType": "function-block",
+					"conditions": [
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "chartEditorNotes",
+							"sid": 250264897516774,
+							"parameters": {
+								"instance-variable": "selected"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Áudio",
+							"sid": 686970956089245,
+							"parameters": {
+								"audio-file": {
+									"path": "sounds/chartEditor/copy"
+								},
+								"loop": "not-looping",
+								"volume": "0",
+								"stereo-pan": "0",
+								"tag-optional": "\"copy\""
+							}
+						}
+					],
+					"sid": 462038339807613,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 330071697630861,
+									"parameters": {
+										"variable": "clipboardHeight",
+										"value": "0"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 473877578060511,
+									"parameters": {
+										"seconds": "dt",
+										"use-timescale": true
+									}
+								}
+							],
+							"sid": 435210503437198
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "for-each",
+									"objectClass": "System",
+									"sid": 189650407415183,
+									"parameters": {
+										"object": "chartEditorNotes"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 186198233408938,
+									"parameters": {
+										"variable": "clipboardHeight",
+										"value": "1"
+									}
+								},
+								{
+									"id": "set-size",
+									"objectClass": "clipboard",
+									"sid": 761663217464349,
+									"parameters": {
+										"width": "3",
+										"height": "clipboardHeight",
+										"depth": "1"
+									}
+								},
+								{
+									"id": "set-at-xy",
+									"objectClass": "clipboard",
+									"sid": 269943654196120,
+									"parameters": {
+										"x": "0",
+										"y": "loopindex",
+										"value": "chartEditorNotes.dir"
+									}
+								},
+								{
+									"id": "set-at-xy",
+									"objectClass": "clipboard",
+									"sid": 869413293288557,
+									"parameters": {
+										"x": "1",
+										"y": "loopindex",
+										"value": "chartEditorNotes.length"
+									}
+								},
+								{
+									"id": "set-at-xy",
+									"objectClass": "clipboard",
+									"sid": 806557816317581,
+									"parameters": {
+										"x": "2",
+										"y": "loopindex",
+										"value": "chartEditorNotes.Y - positionBar.Y"
+									}
+								}
+							],
+							"sid": 852555210594254,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 365942741433719,
+											"parameters": {
+												"variable": "cut"
+											}
+										}
+									],
+									"actions": [
+										{
+											"customAction": "KILL HIM NOW!",
+											"objectClass": "chartEditorNotes",
+											"sid": 764450968282243
+										}
+									],
+									"sid": 371404940956809
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 768271975980842,
+											"parameters": {
+												"variable": "cut"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"customAction": "showText",
+											"objectClass": "editorDialog",
+											"sid": 719561894994150,
+											"parameters": [
+												"\"Copied \" & clipboardHeight & \" notes to clipboard\""
+											]
+										},
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "chartEditorNotes",
+											"sid": 375403846944852,
+											"parameters": {
+												"instance-variable": "selected",
+												"value": "false"
+											}
+										},
+										{
+											"id": "set-angle",
+											"objectClass": "chartEditorNotes",
+											"sid": 997670558183361,
+											"parameters": {
+												"angle": "choose(-40,40)"
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "chartEditorNotes",
+											"sid": 825312612398881,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetAngle",
+												"end-value": "0",
+												"time": "0.2",
+												"ease": "easeoutback",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 752058747719801
+								}
+							]
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-button-released",
+							"objectClass": "Mouse",
+							"sid": 697210784832136,
+							"parameters": {
+								"mouse-button": "left"
+							}
+						},
+						{
+							"id": "on-key-released",
+							"objectClass": "Teclado",
+							"sid": 223829409289480,
+							"parameters": {
+								"key": 17
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 338619731609461,
+							"parameters": {
+								"variable": "previewingSongChartEd"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "selectionBox",
+							"sid": 459555854591120
+						}
+					],
+					"sid": 259707689208189,
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "chartEditorNotes",
+							"sid": 848658335174055,
+							"parameters": {
+								"object": "selectionBox"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "chartEditorNotes",
+							"sid": 356512205651695,
+							"parameters": {
+								"instance-variable": "selected",
+								"value": "true"
+							}
+						}
+					],
+					"sid": 198982234319219
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "chartEditorNotes",
+							"sid": 482080453595305,
+							"parameters": {
+								"instance-variable": "selected"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-default-color",
+							"objectClass": "chartEditorNotes",
+							"sid": 838936183714625,
+							"parameters": {
+								"color": "rgbEx(20, 70, 100)"
+							}
+						}
+					],
+					"sid": 143658409235131,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 919094232149605,
+									"parameters": {
+										"variable": "previewingSongChartEd"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [],
+							"sid": 791321052418719,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-key-pressed",
+											"objectClass": "Teclado",
+											"sid": 872849234494643,
+											"parameters": {
+												"key": 81
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-x",
+											"objectClass": "chartEditorNotes",
+											"sid": 998305938789338,
+											"parameters": {
+												"x": "((Self.dir + 4) % 8) * 48"
+											}
+										},
+										{
+											"id": "set-x",
+											"objectClass": "chartEditorHold",
+											"sid": 960621877525203,
+											"parameters": {
+												"x": "chartEditorNotes.X"
+											}
+										},
+										{
+											"id": "set-x",
+											"objectClass": "chartEditorNoteMask",
+											"sid": 200250979027764,
+											"parameters": {
+												"x": "chartEditorNotes.X"
+											}
+										}
+									],
+									"sid": 277342639156057
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-key-pressed",
+											"objectClass": "Teclado",
+											"sid": 246146353678589,
+											"parameters": {
+												"key": 37
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-x",
+											"objectClass": "chartEditorNotes",
+											"sid": 974096642651417,
+											"parameters": {
+												"x": "Self.X - 48"
+											}
+										},
+										{
+											"id": "set-x",
+											"objectClass": "chartEditorHold",
+											"sid": 388855282515570,
+											"parameters": {
+												"x": "chartEditorNotes.X"
+											}
+										},
+										{
+											"id": "set-x",
+											"objectClass": "chartEditorNoteMask",
+											"sid": 748124038412241,
+											"parameters": {
+												"x": "chartEditorNotes.X"
+											}
+										}
+									],
+									"sid": 173810765961773
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-key-pressed",
+											"objectClass": "Teclado",
+											"sid": 803752829534838,
+											"parameters": {
+												"key": 39
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-x",
+											"objectClass": "chartEditorNotes",
+											"sid": 443233696879127,
+											"parameters": {
+												"x": "Self.X + 48"
+											}
+										},
+										{
+											"id": "set-x",
+											"objectClass": "chartEditorHold",
+											"sid": 329391831126619,
+											"parameters": {
+												"x": "chartEditorNotes.X"
+											}
+										},
+										{
+											"id": "set-x",
+											"objectClass": "chartEditorNoteMask",
+											"sid": 294511876652750,
+											"parameters": {
+												"x": "chartEditorNotes.X"
+											}
+										}
+									],
+									"sid": 191839165563786
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-key-pressed",
+											"objectClass": "Teclado",
+											"sid": 626780533559849,
+											"parameters": {
+												"key": 40
+											}
+										},
+										{
+											"id": "compare-y",
+											"objectClass": "chartEditorNotes",
+											"sid": 104414767914420,
+											"parameters": {
+												"comparison": 2,
+												"y-co-ordinate": "checkerboard.Height - 48"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-y",
+											"objectClass": "chartEditorNotes",
+											"sid": 974504650150847,
+											"parameters": {
+												"y": "Self.Y + 48"
+											}
+										},
+										{
+											"id": "set-y",
+											"objectClass": "chartEditorHold",
+											"sid": 372437092071116,
+											"parameters": {
+												"y": "chartEditorNotes.Y + 48"
+											}
+										},
+										{
+											"id": "set-y",
+											"objectClass": "chartEditorNoteMask",
+											"sid": 297096582083539,
+											"parameters": {
+												"y": "chartEditorNotes.Y + 48"
+											}
+										},
+										{
+											"id": "move-at-angle",
+											"objectClass": "camera",
+											"sid": 929833198221405,
+											"parameters": {
+												"angle": "90",
+												"distance": "48"
+											}
+										}
+									],
+									"sid": 531328719604220
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-key-pressed",
+											"objectClass": "Teclado",
+											"sid": 508906741205523,
+											"parameters": {
+												"key": 38
+											}
+										},
+										{
+											"id": "compare-y",
+											"objectClass": "chartEditorNotes",
+											"sid": 119862474351202,
+											"parameters": {
+												"comparison": 4,
+												"y-co-ordinate": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-y",
+											"objectClass": "chartEditorNotes",
+											"sid": 557689070519529,
+											"parameters": {
+												"y": "Self.Y - 48"
+											}
+										},
+										{
+											"id": "set-y",
+											"objectClass": "chartEditorHold",
+											"sid": 657078999715915,
+											"parameters": {
+												"y": "chartEditorNotes.Y + 48"
+											}
+										},
+										{
+											"id": "set-y",
+											"objectClass": "chartEditorNoteMask",
+											"sid": 717587307966644,
+											"parameters": {
+												"y": "chartEditorNotes.Y + 48"
+											}
+										},
+										{
+											"id": "move-at-angle",
+											"objectClass": "camera",
+											"sid": 777222850048487,
+											"parameters": {
+												"angle": "270",
+												"distance": "48"
+											}
+										}
+									],
+									"sid": 437337635087451
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-key-pressed",
+											"objectClass": "Teclado",
+											"sid": 520532807449674,
+											"parameters": {
+												"key": 46
+											}
+										}
+									],
+									"actions": [
+										{
+											"customAction": "showText",
+											"objectClass": "editorDialog",
+											"sid": 280813249021485,
+											"parameters": [
+												"\"Deleted \" & chartEditorNotes.pickedCount & \" notes\""
+											]
+										},
+										{
+											"customAction": "KILL HIM NOW!",
+											"objectClass": "chartEditorNotes",
+											"sid": 104361403133788
+										}
+									],
+									"sid": 854985077595252
+								}
+							]
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "chartEditorNotes",
+							"sid": 468016023197619,
+							"parameters": {
+								"instance-variable": "selected"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-default-color",
+							"objectClass": "chartEditorNotes",
+							"sid": 586989770174213,
+							"parameters": {
+								"color": "rgbEx(100, 100, 100)"
+							}
+						}
+					],
+					"sid": 804009075522773
+				}
+			],
+			"sid": 965331190682549
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "SustainChartEd",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 229933608777863
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation-frame",
+							"objectClass": "chartEditorHold",
+							"sid": 345352624195349,
+							"parameters": {
+								"frame-number": "Self.X / 48"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "chartEditorHold",
+							"sid": 741763491869134,
+							"parameters": {
+								"opacity": "Self.Height <= 0 ? 0 : 80"
+							}
+						}
+					],
+					"sid": 345559649225089
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "pick-last-created",
+							"objectClass": "System",
+							"sid": 707197040718879,
+							"parameters": {
+								"object": "chartEditorNotes"
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 979231584835592,
+							"parameters": {
+								"variable": "previewingSongChartEd"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [],
+					"sid": 667457100237492,
+					"children": [
+						{
+							"eventType": "variable",
+							"name": "lastLenght",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": true,
+							"isConstant": false,
+							"sid": 499162036889008
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-button-released",
+									"objectClass": "Mouse",
+									"sid": 426557308518290,
+									"parameters": {
+										"mouse-button": "left"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 188556803499860,
+									"parameters": {
+										"variable": "lastLenght",
+										"comparison": 4,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 707055324801320,
+									"parameters": {
+										"variable": "lastLenght",
+										"value": "0"
+									}
+								},
+								{
+									"id": "stop",
+									"objectClass": "Áudio",
+									"sid": 922569214966577,
+									"parameters": {
+										"tag": "\"stretch\""
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Áudio",
+									"sid": 336590337789774,
+									"parameters": {
+										"audio-file": {
+											"path": "sounds/chartEditor/stretchSNAP_UI"
+										},
+										"loop": "not-looping",
+										"volume": "-10",
+										"stereo-pan": "0",
+										"tag-optional": "\"stretch\""
+									}
+								}
+							],
+							"sid": 787753576630775
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "mouse-button-is-down",
+									"objectClass": "Mouse",
+									"sid": 748774604277162,
+									"parameters": {
+										"mouse-button": "left"
+									}
+								},
+								{
+									"id": "cursor-is-over-object",
+									"objectClass": "Mouse",
+									"sid": 117893862518232,
+									"parameters": {
+										"object": "checkerboard"
+									}
+								},
+								{
+									"id": "key-is-down",
+									"objectClass": "Teclado",
+									"sid": 187712491363163,
+									"parameters": {
+										"key": 17
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "chartEditorNotes",
+									"sid": 361697696014593,
+									"parameters": {
+										"instance-variable": "length",
+										"value": "chartEditorHold.Height <= 0 ? 0 : stepDurationMs * (chartEditorHold.Height / 48)"
+									}
+								},
+								{
+									"id": "set-height",
+									"objectClass": "chartEditorHold",
+									"sid": 542182507476935,
+									"parameters": {
+										"height": "Self.Height < 0 ? 0 : round((Mouse.Y - Self.Y) / 48) * 48"
+									}
+								}
+							],
+							"sid": 784007203282820,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 296404761597325,
+											"parameters": {
+												"variable": "lastLenght",
+												"comparison": 2,
+												"value": "chartEditorNotes.length"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 451628908836854,
+											"parameters": {
+												"variable": "lastLenght",
+												"value": "chartEditorNotes.length"
+											}
+										}
+									],
+									"sid": 287076444636462
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 184139062298458,
+											"parameters": {
+												"variable": "lastLenght",
+												"comparison": 4,
+												"value": "chartEditorNotes.length"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 814209686460773,
+											"parameters": {
+												"variable": "lastLenght",
+												"value": "chartEditorNotes.length"
+											}
+										}
+									],
+									"sid": 252963344282811
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-movement",
+											"objectClass": "Mouse",
+											"sid": 684558867333936
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 943031963358405,
+											"parameters": {
+												"first-value": "abs(Mouse.MovementY)",
+												"comparison": 4,
+												"second-value": "7"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "stop",
+											"objectClass": "Áudio",
+											"sid": 830102117960946,
+											"parameters": {
+												"tag": "\"stretch\""
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Áudio",
+											"sid": 904621055119591,
+											"parameters": {
+												"audio-file": {
+													"path": "sounds/chartEditor/stretch1_UI"
+												},
+												"loop": "not-looping",
+												"volume": "-10",
+												"stereo-pan": "0",
+												"tag-optional": "\"stretch\""
+											}
+										},
+										{
+											"id": "set-playback-rate",
+											"objectClass": "Áudio",
+											"sid": 461651944666374,
+											"parameters": {
+												"tag": "\"stretch\"",
+												"playback-rate": "abs(1.0 + Mouse.MovementY / 100)"
+											}
+										}
+									],
+									"sid": 368837250320460
+								}
+							]
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-created",
+							"objectClass": "chartEditorHold",
+							"sid": 111997821384498
+						}
+					],
+					"actions": [
+						{
+							"id": "set-y",
+							"objectClass": "chartEditorHold",
+							"sid": 344740290673041,
+							"parameters": {
+								"y": "Self.Y + 48"
+							}
+						}
+					],
+					"sid": 985942391312310
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "chartEditorHold",
+							"sid": 956708371540911,
+							"parameters": {
+								"object": "chartEditorHold"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-default-color",
+							"objectClass": "chartEditorHold",
+							"sid": 224007755762635,
+							"parameters": {
+								"color": "rgbEx(70, 0, 0)"
+							}
+						}
+					],
+					"sid": 564404606432327
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "chartEditorHold",
+							"sid": 564412105810941,
+							"parameters": {
+								"object": "chartEditorHold"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-default-color",
+							"objectClass": "chartEditorHold",
+							"sid": 948135049414778,
+							"parameters": {
+								"color": "rgbEx(100, 100, 100)"
+							}
+						}
+					],
+					"sid": 228593682799274
+				}
+			],
+			"sid": 888822444820244
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "NotesChartEd",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"aceType": "action",
+					"aceName": "KILL HIM NOW!",
+					"objectClass": "chartEditorNotes",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "custom-ace-block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "stop",
+							"objectClass": "Áudio",
+							"sid": 276116785289581,
+							"parameters": {
+								"tag": "\"lay\""
+							}
+						},
+						{
+							"id": "stop",
+							"objectClass": "Áudio",
+							"sid": 707016202923055,
+							"parameters": {
+								"tag": "\"erase\""
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Áudio",
+							"sid": 999931898639895,
+							"parameters": {
+								"audio-file": {
+									"path": "sounds/chartEditor/noteErase"
+								},
+								"loop": "not-looping",
+								"volume": "0",
+								"stereo-pan": "0",
+								"tag-optional": "\"erase\""
+							}
+						},
+						{
+							"id": "spawn-another-object",
+							"objectClass": "chartEditorNotes",
+							"sid": 535073601291820,
+							"parameters": {
+								"object": "chartEditorNotesGhost",
+								"layer": "\"L_NOTES\"",
+								"image-point": "1",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "destroy",
+							"objectClass": "chartEditorHold",
+							"sid": 193011206441342
+						},
+						{
+							"id": "destroy",
+							"objectClass": "chartEditorNoteMask",
+							"sid": 181369138383624
+						},
+						{
+							"id": "destroy",
+							"objectClass": "chartEditorNotes",
+							"sid": 102888482588386
+						}
+					],
+					"sid": 818853701876098
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 971126204147204
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "chartEditorNotes",
+							"sid": 621023299476273,
+							"parameters": {
+								"instance-variable": "dir",
+								"value": "round(Self.X / 48)"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "chartEditorNotes",
+							"sid": 139204255920323,
+							"parameters": {
+								"frame-number": "Self.dir"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "chartEditorNotes",
+							"sid": 764428589182485,
+							"parameters": {
+								"instance-variable": "strumTime",
+								"value": "Self.Y / 48 * stepDurationMs"
+							}
+						}
+					],
+					"sid": 418608144448017
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-playing",
+							"objectClass": "chartEditorNotes",
+							"sid": 234755012554241,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"place\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-effect-parameter",
+							"objectClass": "chartEditorNotes",
+							"sid": 454216528508135,
+							"parameters": {
+								"effect": "\"Bulge\"",
+								"parameter-index": "1",
+								"value": "Self.Tween.Value(\"place\")"
+							}
+						}
+					],
+					"sid": 396716898334988
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 592348395745907,
+							"parameters": {
+								"variable": "previewingSongChartEd"
+							},
+							"isInverted": true
+						},
+						{
+							"id": "key-is-down",
+							"objectClass": "Teclado",
+							"sid": 521265180823345,
+							"parameters": {
+								"key": 17
+							},
+							"isInverted": true
+						},
+						{
+							"id": "is-dragging",
+							"objectClass": "positionBar",
+							"sid": 323098487067265,
+							"behaviorType": "DragDrop",
+							"isInverted": true
+						},
+						{
+							"id": "is-dragging",
+							"objectClass": "window",
+							"sid": 593421728352094,
+							"behaviorType": "DragDrop",
+							"isInverted": true
+						},
+						{
+							"id": "cursor-is-over-object",
+							"objectClass": "Mouse",
+							"sid": 101826676297879,
+							"parameters": {
+								"object": "checkerboard"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 444500887159176,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-click",
+									"objectClass": "Mouse",
+									"sid": 452096524630287,
+									"parameters": {
+										"mouse-button": "left",
+										"click-type": "clicked"
+									}
+								},
+								{
+									"id": "cursor-is-over-object",
+									"objectClass": "Mouse",
+									"sid": 246625319626070,
+									"parameters": {
+										"object": "chartEditorNoteMask"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "stop",
+									"objectClass": "Áudio",
+									"sid": 766048832444742,
+									"parameters": {
+										"tag": "\"lay\""
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Áudio",
+									"sid": 241761393775239,
+									"parameters": {
+										"audio-file": {
+											"path": "sounds/chartEditor/noteLay"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"lay\""
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 905532410502855,
+									"parameters": {
+										"object-to-create": "chartEditorNotes",
+										"layer": "\"L_NOTES\"",
+										"x": "round((Mouse.X - 24)/48)*48",
+										"y": "round((Mouse.Y - 24)/snap)*snap",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "chartEditorNotes",
+									"sid": 997270382768839,
+									"parameters": {
+										"frame-number": "chartEditorNotes.X / 48"
+									}
+								},
+								{
+									"id": "tween-value",
+									"objectClass": "chartEditorNotes",
+									"sid": 182186523864194,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"place\"",
+										"start-value": "-40",
+										"end-value": "0",
+										"time": "0.6",
+										"ease": "easeoutelastic",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 518220077771167
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "cursor-is-over-object",
+									"objectClass": "Mouse",
+									"sid": 409460929854224,
+									"parameters": {
+										"object": "chartEditorNoteMask"
+									}
+								},
+								{
+									"id": "mouse-button-is-down",
+									"objectClass": "Mouse",
+									"sid": 979048909727646,
+									"parameters": {
+										"mouse-button": "right"
+									}
+								}
+							],
+							"actions": [
+								{
+									"customAction": "KILL HIM NOW!",
+									"objectClass": "chartEditorNotes",
+									"sid": 154801194524341
+								}
+							],
+							"sid": 796414997429997
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "chartEditorNotes",
+							"sid": 769414015829913,
+							"parameters": {
+								"object": "chartEditorNotes"
+							}
+						}
+					],
+					"actions": [
+						{
+							"customAction": "KILL HIM NOW!",
+							"objectClass": "chartEditorNotes",
+							"sid": 269092555337689
+						}
+					],
+					"sid": 496985493239952
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-created",
+							"objectClass": "chartEditorNotesGhost",
+							"sid": 531224891196026
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation-frame",
+							"objectClass": "chartEditorNotesGhost",
+							"sid": 985015605366878,
+							"parameters": {
+								"frame-number": "(Self.X - 24)/48"
+							}
+						},
+						{
+							"id": "tween-two-properties",
+							"objectClass": "chartEditorNotesGhost",
+							"sid": 602415354502763,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "scale",
+								"end-x": "1.4",
+								"end-y": "1.4",
+								"time": "0.2",
+								"ease": "easeoutcubic",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "chartEditorNotesGhost",
+							"sid": 796434994290156,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "0",
+								"time": "0.2",
+								"ease": "easeoutcubic",
+								"destroy-on-complete": "yes",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						}
+					],
+					"sid": 178356024831091
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-x",
+							"objectClass": "chartEditorNotes",
+							"sid": 507009770891903,
+							"parameters": {
+								"comparison": 2,
+								"x-co-ordinate": "0"
+							}
+						},
+						{
+							"id": "compare-x",
+							"objectClass": "chartEditorNotes",
+							"sid": 250437994974369,
+							"parameters": {
+								"comparison": 4,
+								"x-co-ordinate": "48 * 7"
+							}
+						}
+					],
+					"actions": [
+						{
+							"customAction": "KILL HIM NOW!",
+							"objectClass": "chartEditorNotes",
+							"sid": 994421494319891
+						}
+					],
+					"sid": 758523318362657,
+					"isOrBlock": true
+				}
+			],
+			"sid": 255566248709547
+		}
+	],
+	"sid": 699624764264349
+}

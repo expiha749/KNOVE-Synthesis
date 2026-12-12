@@ -1,0 +1,23 @@
+{
+	"name": "hold_1",
+	"plugin-id": "NinePatch",
+	"sid": 708060687618918,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"image": {
+		"width": 74,
+		"height": 92,
+		"originX": 0.5,
+		"originY": 0.5,
+		"originalSource": "",
+		"exportFormat": "lossless",
+		"exportQuality": 0.8,
+		"fileType": "image/png",
+		"imageSpriteId": 6721405,
+		"useCollisionPoly": true,
+		"tag": ""
+	}
+}

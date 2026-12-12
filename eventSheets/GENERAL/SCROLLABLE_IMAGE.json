@@ -1,0 +1,165 @@
+{
+	"name": "SCROLLABLE_IMAGE",
+	"events": [
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-x-seconds",
+					"objectClass": "System",
+					"sid": 925763210845137,
+					"parameters": {
+						"interval-seconds": "SCROLLABLE.scrollTime"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 318369142213499,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "SCROLLABLE",
+							"sid": 202171844995220,
+							"parameters": {
+								"instance-variable": "scrollDir",
+								"comparison": 0,
+								"value": "\"X\""
+							}
+						}
+					],
+					"actions": [],
+					"sid": 476894628299829,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 271800092126732,
+									"parameters": {
+										"first-value": "SCROLLABLE.ImageOffsetX",
+										"comparison": 3,
+										"second-value": "SCROLLABLE.Width"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-image-offset-x",
+									"objectClass": "SCROLLABLE",
+									"sid": 507786558445801,
+									"parameters": {
+										"offset-x": "SCROLLABLE.ImageOffsetX + SCROLLABLE.scrollFactor"
+									}
+								}
+							],
+							"sid": 793948333779150
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 111924935222385,
+									"parameters": {
+										"first-value": "light.ImageOffsetX",
+										"comparison": 4,
+										"second-value": "SCROLLABLE.ImageWidth"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-image-offset-x",
+									"objectClass": "SCROLLABLE",
+									"sid": 990293318620402,
+									"parameters": {
+										"offset-x": "0"
+									}
+								}
+							],
+							"sid": 855196414796401
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "SCROLLABLE",
+							"sid": 518549322713615,
+							"parameters": {
+								"instance-variable": "scrollDir",
+								"comparison": 0,
+								"value": "\"Y\""
+							}
+						}
+					],
+					"actions": [],
+					"sid": 628510766839999,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 244513847461055,
+									"parameters": {
+										"first-value": "SCROLLABLE.ImageOffsetY",
+										"comparison": 3,
+										"second-value": "SCROLLABLE.Height"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-image-offset-y",
+									"objectClass": "SCROLLABLE",
+									"sid": 407671845072671,
+									"parameters": {
+										"offset-y": "SCROLLABLE.ImageOffsetY + SCROLLABLE.scrollFactor"
+									}
+								}
+							],
+							"sid": 979656507051648
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 606741554111591,
+									"parameters": {
+										"first-value": "light.ImageOffsetY",
+										"comparison": 4,
+										"second-value": "SCROLLABLE.ImageHeight"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-image-offset-y",
+									"objectClass": "SCROLLABLE",
+									"sid": 729396723203808,
+									"parameters": {
+										"offset-y": "0"
+									}
+								}
+							],
+							"sid": 767279105282307
+						}
+					]
+				}
+			]
+		}
+	],
+	"sid": 473985924829534
+}

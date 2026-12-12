@@ -1,0 +1,6556 @@
+{
+	"name": "PLAYER_INPUT_AND_NOTES_AND_CHARACTER_AND_RATING",
+	"events": [
+		{
+			"eventType": "include",
+			"includeSheet": "LOAD_VARS"
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "newInput",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "timingFuncs",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"functionName": "doRating",
+							"functionDescription": "",
+							"functionCategory": "",
+							"functionReturnType": "none",
+							"functionCopyPicked": false,
+							"functionIsAsync": false,
+							"functionParameters": [
+								{
+									"name": "rating",
+									"type": "string",
+									"initialValue": "",
+									"comment": "",
+									"sid": 615192498130657
+								}
+							],
+							"eventType": "function-block",
+							"conditions": [],
+							"actions": [],
+							"sid": 344520468222058,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 984471031795237,
+											"parameters": {
+												"variable": "rating",
+												"comparison": 0,
+												"value": "\"perfect\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 842136653704918,
+											"parameters": {
+												"object-to-create": "perfect",
+												"layer": "\"L_HUD\"",
+												"x": "optionsDictionary.get(\"ratingPosX\")",
+												"y": "optionsDictionary.get(\"ratingPosY\")",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 428632214645734,
+											"parameters": {
+												"variable": "perfect",
+												"value": "1"
+											}
+										},
+										{
+											"id": "signal",
+											"objectClass": "System",
+											"sid": 788711381081597,
+											"parameters": {
+												"tag": "\"addToCombo\""
+											}
+										},
+										{
+											"id": "signal",
+											"objectClass": "System",
+											"sid": 500998485525845,
+											"parameters": {
+												"tag": "\"scorePerfect\""
+											}
+										},
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 624948288038794,
+											"parameters": {
+												"variable": "health",
+												"value": "HPgain"
+											}
+										}
+									],
+									"sid": 990362247730748
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 709861384221500,
+											"parameters": {
+												"variable": "rating",
+												"comparison": 0,
+												"value": "\"neat\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 527044824856348,
+											"parameters": {
+												"object-to-create": "neat",
+												"layer": "\"L_HUD\"",
+												"x": "optionsDictionary.get(\"ratingPosX\")",
+												"y": "optionsDictionary.get(\"ratingPosY\")",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 551165139679254,
+											"parameters": {
+												"variable": "neat",
+												"value": "1"
+											}
+										},
+										{
+											"id": "signal",
+											"objectClass": "System",
+											"sid": 860880506041742,
+											"parameters": {
+												"tag": "\"addToCombo\""
+											}
+										},
+										{
+											"id": "signal",
+											"objectClass": "System",
+											"sid": 856144119167913,
+											"parameters": {
+												"tag": "\"scoreNeat\""
+											}
+										},
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 573782849486896,
+											"parameters": {
+												"variable": "health",
+												"value": "HPgain"
+											}
+										}
+									],
+									"sid": 891323916647759
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 766665344804600,
+											"parameters": {
+												"variable": "rating",
+												"comparison": 0,
+												"value": "\"great\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 873789529422944,
+											"parameters": {
+												"object-to-create": "great",
+												"layer": "\"L_HUD\"",
+												"x": "optionsDictionary.get(\"ratingPosX\")",
+												"y": "optionsDictionary.get(\"ratingPosY\")",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 621613859891910,
+											"parameters": {
+												"variable": "great",
+												"value": "1"
+											}
+										},
+										{
+											"id": "signal",
+											"objectClass": "System",
+											"sid": 597365195722072,
+											"parameters": {
+												"tag": "\"addToCombo\""
+											}
+										},
+										{
+											"id": "signal",
+											"objectClass": "System",
+											"sid": 275758967502825,
+											"parameters": {
+												"tag": "\"scoreGreat\""
+											}
+										},
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 804477339483843,
+											"parameters": {
+												"variable": "health",
+												"value": "HPgain"
+											}
+										}
+									],
+									"sid": 159735512378817
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 206442650924232,
+											"parameters": {
+												"variable": "rating",
+												"comparison": 0,
+												"value": "\"okay\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 636962882333359,
+											"parameters": {
+												"object-to-create": "okay",
+												"layer": "\"L_HUD\"",
+												"x": "optionsDictionary.get(\"ratingPosX\")",
+												"y": "optionsDictionary.get(\"ratingPosY\")",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 325903478035387,
+											"parameters": {
+												"variable": "okay",
+												"value": "1"
+											}
+										},
+										{
+											"id": "signal",
+											"objectClass": "System",
+											"sid": 658448477624027,
+											"parameters": {
+												"tag": "\"addToCombo\""
+											}
+										},
+										{
+											"id": "signal",
+											"objectClass": "System",
+											"sid": 149379813741978,
+											"parameters": {
+												"tag": "\"scoreOkay\""
+											}
+										},
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 290110143395228,
+											"parameters": {
+												"variable": "health",
+												"value": "HPgain"
+											}
+										}
+									],
+									"sid": 638891433042973
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 859699754012532,
+											"parameters": {
+												"variable": "rating",
+												"comparison": 0,
+												"value": "\"bad\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 348732997163708,
+											"parameters": {
+												"object-to-create": "bad",
+												"layer": "\"L_HUD\"",
+												"x": "optionsDictionary.get(\"ratingPosX\")",
+												"y": "optionsDictionary.get(\"ratingPosY\")",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 427623534437486,
+											"parameters": {
+												"variable": "bad",
+												"value": "1"
+											}
+										},
+										{
+											"id": "signal",
+											"objectClass": "System",
+											"sid": 966273889591174,
+											"parameters": {
+												"tag": "\"resetCombo\""
+											}
+										},
+										{
+											"id": "signal",
+											"objectClass": "System",
+											"sid": 679811606804577,
+											"parameters": {
+												"tag": "\"scoreBad\""
+											}
+										},
+										{
+											"id": "subtract-from-eventvar",
+											"objectClass": "System",
+											"sid": 557605567592334,
+											"parameters": {
+												"variable": "health",
+												"value": "HPloss"
+											}
+										}
+									],
+									"sid": 937469227517245
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 620987208064607,
+											"parameters": {
+												"variable": "rating",
+												"comparison": 0,
+												"value": "\"terrible\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 223383621162230,
+											"parameters": {
+												"object-to-create": "terrible",
+												"layer": "\"L_HUD\"",
+												"x": "optionsDictionary.get(\"ratingPosX\")",
+												"y": "optionsDictionary.get(\"ratingPosY\")",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 137856066136047,
+											"parameters": {
+												"variable": "terrible",
+												"value": "1"
+											}
+										},
+										{
+											"id": "signal",
+											"objectClass": "System",
+											"sid": 250644407520624,
+											"parameters": {
+												"tag": "\"resetCombo\""
+											}
+										},
+										{
+											"id": "signal",
+											"objectClass": "System",
+											"sid": 511276949947495,
+											"parameters": {
+												"tag": "\"scoreTerrible\""
+											}
+										},
+										{
+											"id": "subtract-from-eventvar",
+											"objectClass": "System",
+											"sid": 990978335973322,
+											"parameters": {
+												"variable": "health",
+												"value": "HPloss"
+											}
+										}
+									],
+									"sid": 859844912755153
+								}
+							]
+						}
+					],
+					"sid": 142044042541320
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "inputBools",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "keyboardInputs",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-key-code-pressed",
+											"objectClass": "Teclado",
+											"sid": 899557300651235,
+											"parameters": {
+												"keycode": "optionsDictionary.Get(\"inputLeft\")"
+											}
+										},
+										{
+											"id": "on-key-code-pressed",
+											"objectClass": "Teclado",
+											"sid": 479787941977198,
+											"parameters": {
+												"keycode": "optionsDictionary.Get(\"inputLeft2\")"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 926271328981904,
+											"parameters": {
+												"variable": "inputingLeft",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 673495314046008,
+									"isOrBlock": true
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-key-code-pressed",
+											"objectClass": "Teclado",
+											"sid": 632584998935130,
+											"parameters": {
+												"keycode": "optionsDictionary.Get(\"inputDown\")"
+											}
+										},
+										{
+											"id": "on-key-code-pressed",
+											"objectClass": "Teclado",
+											"sid": 738729017233231,
+											"parameters": {
+												"keycode": "optionsDictionary.Get(\"inputDown2\")"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 787347813770695,
+											"parameters": {
+												"variable": "inputingDown",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 997251036692111,
+									"isOrBlock": true
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-key-code-pressed",
+											"objectClass": "Teclado",
+											"sid": 185313201635295,
+											"parameters": {
+												"keycode": "optionsDictionary.Get(\"inputUp\")"
+											}
+										},
+										{
+											"id": "on-key-code-pressed",
+											"objectClass": "Teclado",
+											"sid": 265244233429605,
+											"parameters": {
+												"keycode": "optionsDictionary.Get(\"inputUp2\")"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 605671107635924,
+											"parameters": {
+												"variable": "inputingUp",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 408698429603800,
+									"isOrBlock": true
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-key-code-pressed",
+											"objectClass": "Teclado",
+											"sid": 629613050891509,
+											"parameters": {
+												"keycode": "optionsDictionary.Get(\"inputRight\")"
+											}
+										},
+										{
+											"id": "on-key-code-pressed",
+											"objectClass": "Teclado",
+											"sid": 601141558761928,
+											"parameters": {
+												"keycode": "optionsDictionary.Get(\"inputRight2\")"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 170693280775073,
+											"parameters": {
+												"variable": "inputingRight",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 438417419545035,
+									"isOrBlock": true
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-key-code-released",
+											"objectClass": "Teclado",
+											"sid": 905621040232765,
+											"parameters": {
+												"keycode": "optionsDictionary.Get(\"inputLeft\")"
+											}
+										},
+										{
+											"id": "on-key-code-released",
+											"objectClass": "Teclado",
+											"sid": 220959839021423,
+											"parameters": {
+												"keycode": "optionsDictionary.Get(\"inputLeft2\")"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 603693096662345,
+											"parameters": {
+												"variable": "inputingLeft",
+												"value": "false"
+											}
+										}
+									],
+									"sid": 614423703642914,
+									"isOrBlock": true
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-key-code-released",
+											"objectClass": "Teclado",
+											"sid": 299592428718467,
+											"parameters": {
+												"keycode": "optionsDictionary.Get(\"inputDown\")"
+											}
+										},
+										{
+											"id": "on-key-code-released",
+											"objectClass": "Teclado",
+											"sid": 869158298735213,
+											"parameters": {
+												"keycode": "optionsDictionary.Get(\"inputDown2\")"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 397327164191599,
+											"parameters": {
+												"variable": "inputingDown",
+												"value": "false"
+											}
+										}
+									],
+									"sid": 216612677861934,
+									"isOrBlock": true
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-key-code-released",
+											"objectClass": "Teclado",
+											"sid": 173431876461685,
+											"parameters": {
+												"keycode": "optionsDictionary.Get(\"inputUp\")"
+											}
+										},
+										{
+											"id": "on-key-code-released",
+											"objectClass": "Teclado",
+											"sid": 640628513029984,
+											"parameters": {
+												"keycode": "optionsDictionary.Get(\"inputUp2\")"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 376176862323119,
+											"parameters": {
+												"variable": "inputingUp",
+												"value": "false"
+											}
+										}
+									],
+									"sid": 172494291573426,
+									"isOrBlock": true
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-key-code-released",
+											"objectClass": "Teclado",
+											"sid": 124874434799049,
+											"parameters": {
+												"keycode": "optionsDictionary.Get(\"inputRight\")"
+											}
+										},
+										{
+											"id": "on-key-code-released",
+											"objectClass": "Teclado",
+											"sid": 180981782443670,
+											"parameters": {
+												"keycode": "optionsDictionary.Get(\"inputRight2\")"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 612402688910892,
+											"parameters": {
+												"variable": "inputingRight",
+												"value": "false"
+											}
+										}
+									],
+									"sid": 589284270295745,
+									"isOrBlock": true
+								}
+							],
+							"sid": 449732814911478
+						}
+					],
+					"sid": 113910995698554
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-signal",
+							"objectClass": "System",
+							"sid": 517837217944332,
+							"parameters": {
+								"tag": "\"missed\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "signal",
+							"objectClass": "System",
+							"sid": 273070798733944,
+							"parameters": {
+								"tag": "\"resetCombo\""
+							}
+						},
+						{
+							"id": "signal",
+							"objectClass": "System",
+							"sid": 744655350080776,
+							"parameters": {
+								"tag": "\"scoreMiss\""
+							}
+						}
+					],
+					"sid": 961445138608934
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-height",
+							"objectClass": "flame",
+							"sid": 864574307011924,
+							"parameters": {
+								"comparison": 1,
+								"height": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-height",
+							"objectClass": "flame",
+							"sid": 785495517643606,
+							"parameters": {
+								"height": "lerp(Self.Height,0,0.1)"
+							}
+						},
+						{
+							"id": "set-animation-speed",
+							"objectClass": "flame",
+							"sid": 814231051401467,
+							"parameters": {
+								"speed": "Self.Height / 4"
+							}
+						}
+					],
+					"sid": 344006154685298
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 400610078747805
+						}
+					],
+					"actions": [],
+					"sid": 831666382281890,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "playerStrums",
+									"sid": 213806645230746,
+									"parameters": {
+										"instance-variable": "dir",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "playerStrums",
+									"sid": 775054962625202,
+									"parameters": {
+										"instance-variable": "pressin",
+										"value": "inputingLeft"
+									}
+								}
+							],
+							"sid": 951029180317938
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "playerStrums",
+									"sid": 181370102346927,
+									"parameters": {
+										"instance-variable": "dir",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "playerStrums",
+									"sid": 255064885309446,
+									"parameters": {
+										"instance-variable": "pressin",
+										"value": "inputingDown"
+									}
+								}
+							],
+							"sid": 641323441838439
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "playerStrums",
+									"sid": 353812781055326,
+									"parameters": {
+										"instance-variable": "dir",
+										"comparison": 0,
+										"value": "2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "playerStrums",
+									"sid": 170235601118389,
+									"parameters": {
+										"instance-variable": "pressin",
+										"value": "inputingUp"
+									}
+								}
+							],
+							"sid": 503144212408516
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "playerStrums",
+									"sid": 827444600461058,
+									"parameters": {
+										"instance-variable": "dir",
+										"comparison": 0,
+										"value": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "playerStrums",
+									"sid": 696057002306144,
+									"parameters": {
+										"instance-variable": "pressin",
+										"value": "inputingRight"
+									}
+								}
+							],
+							"sid": 312716122102753
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 681526285824923,
+							"parameters": {
+								"variable": "songHasStarted"
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 387783969709174,
+							"parameters": {
+								"variable": "isOnDeathScreen"
+							},
+							"isInverted": true
+						},
+						{
+							"id": "is-tag-playing",
+							"objectClass": "Áudio",
+							"sid": 545066063282306,
+							"parameters": {
+								"tag": "\"Inst\""
+							}
+						}
+					],
+					"actions": [],
+					"sid": 518551124503358,
+					"children": [
+						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "inputs",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [
+								{
+									"eventType": "group",
+									"disabled": false,
+									"title": "Normal",
+									"description": "",
+									"isActiveOnStart": true,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "on-key-code-pressed",
+													"objectClass": "Teclado",
+													"sid": 676214574465536,
+													"parameters": {
+														"keycode": "optionsDictionary.Get(\"inputLeft\")"
+													}
+												},
+												{
+													"id": "on-key-code-pressed",
+													"objectClass": "Teclado",
+													"sid": 606065434510000,
+													"parameters": {
+														"keycode": "optionsDictionary.Get(\"inputLeft2\")"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 641714985644392,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "pick-by-highest-lowest-value",
+															"objectClass": "System",
+															"sid": 661726636025821,
+															"parameters": {
+																"object": "note_0",
+																"which": "highest",
+																"expression": "position * 1000 - note_0.strumTime",
+																"pick-all-tied": true
+															}
+														},
+														{
+															"id": "is-boolean-instance-variable-set",
+															"objectClass": "note_0",
+															"sid": 591950016162975,
+															"parameters": {
+																"instance-variable": "canPress"
+															}
+														}
+													],
+													"actions": [
+														{
+															"callFunction": "hitNote",
+															"sid": 197908168531651,
+															"parameters": [
+																"position * 1000 - note_0.strumTime",
+																"0"
+															]
+														},
+														{
+															"id": "destroy",
+															"objectClass": "note_0",
+															"sid": 564209964779501
+														}
+													],
+													"sid": 587773577412404
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "pick-by-highest-lowest-value",
+															"objectClass": "System",
+															"sid": 831514636881781,
+															"parameters": {
+																"object": "hold_0",
+																"which": "highest",
+																"expression": "position * 1000 - hold_0.strumTime",
+																"pick-all-tied": true
+															}
+														}
+													],
+													"actions": [],
+													"sid": 321250950536625,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "is-boolean-instance-variable-set",
+																	"objectClass": "hold_0",
+																	"sid": 307031980624038,
+																	"parameters": {
+																		"instance-variable": "canPress"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"id": "set-boolean-instvar",
+																	"objectClass": "hold_0",
+																	"sid": 915579110818792,
+																	"parameters": {
+																		"instance-variable": "isPressing",
+																		"value": "true"
+																	}
+																},
+																{
+																	"id": "set-boolean-instvar",
+																	"objectClass": "strum_0_mask",
+																	"sid": 377286826742921,
+																	"parameters": {
+																		"instance-variable": "sustainin",
+																		"value": "true"
+																	}
+																},
+																{
+																	"id": "set-animation-frame",
+																	"objectClass": "strum_0_sprite",
+																	"sid": 396420675755396,
+																	"parameters": {
+																		"frame-number": "0"
+																	}
+																}
+															],
+															"sid": 296234772757641
+														}
+													]
+												}
+											],
+											"isOrBlock": true
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "on-key-code-pressed",
+													"objectClass": "Teclado",
+													"sid": 939266617106461,
+													"parameters": {
+														"keycode": "optionsDictionary.Get(\"inputDown\")"
+													}
+												},
+												{
+													"id": "on-key-code-pressed",
+													"objectClass": "Teclado",
+													"sid": 117174690353933,
+													"parameters": {
+														"keycode": "optionsDictionary.Get(\"inputDown2\")"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 220730422829365,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "pick-by-highest-lowest-value",
+															"objectClass": "System",
+															"sid": 370747125383511,
+															"parameters": {
+																"object": "note_1",
+																"which": "highest",
+																"expression": "position * 1000 - note_1.strumTime",
+																"pick-all-tied": true
+															}
+														},
+														{
+															"id": "is-boolean-instance-variable-set",
+															"objectClass": "note_1",
+															"sid": 405791463531554,
+															"parameters": {
+																"instance-variable": "canPress"
+															}
+														}
+													],
+													"actions": [
+														{
+															"callFunction": "hitNote",
+															"sid": 686693931187184,
+															"parameters": [
+																"position * 1000 - note_1.strumTime",
+																"1"
+															]
+														},
+														{
+															"id": "destroy",
+															"objectClass": "note_1",
+															"sid": 295724454569233
+														}
+													],
+													"sid": 977997216790546
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "pick-by-highest-lowest-value",
+															"objectClass": "System",
+															"sid": 567065999625066,
+															"parameters": {
+																"object": "hold_1",
+																"which": "highest",
+																"expression": "position * 1000 - hold_1.strumTime",
+																"pick-all-tied": true
+															}
+														}
+													],
+													"actions": [],
+													"sid": 619440502141342,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "is-boolean-instance-variable-set",
+																	"objectClass": "hold_1",
+																	"sid": 212945303276865,
+																	"parameters": {
+																		"instance-variable": "canPress"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"id": "set-boolean-instvar",
+																	"objectClass": "hold_1",
+																	"sid": 975114619458558,
+																	"parameters": {
+																		"instance-variable": "isPressing",
+																		"value": "true"
+																	}
+																},
+																{
+																	"id": "set-boolean-instvar",
+																	"objectClass": "strum_1_mask",
+																	"sid": 776612539399375,
+																	"parameters": {
+																		"instance-variable": "sustainin",
+																		"value": "true"
+																	}
+																},
+																{
+																	"id": "set-animation-frame",
+																	"objectClass": "strum_1_sprite",
+																	"sid": 690104565171777,
+																	"parameters": {
+																		"frame-number": "0"
+																	}
+																}
+															],
+															"sid": 733505207017138
+														}
+													]
+												}
+											],
+											"isOrBlock": true
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "on-key-code-pressed",
+													"objectClass": "Teclado",
+													"sid": 973122146634446,
+													"parameters": {
+														"keycode": "optionsDictionary.Get(\"inputUp\")"
+													}
+												},
+												{
+													"id": "on-key-code-pressed",
+													"objectClass": "Teclado",
+													"sid": 497887158432966,
+													"parameters": {
+														"keycode": "optionsDictionary.Get(\"inputUp2\")"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 541996017826251,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "pick-by-highest-lowest-value",
+															"objectClass": "System",
+															"sid": 529054523039811,
+															"parameters": {
+																"object": "note_2",
+																"which": "highest",
+																"expression": "position * 1000 - note_2.strumTime",
+																"pick-all-tied": true
+															}
+														},
+														{
+															"id": "is-boolean-instance-variable-set",
+															"objectClass": "note_2",
+															"sid": 757206383383519,
+															"parameters": {
+																"instance-variable": "canPress"
+															}
+														}
+													],
+													"actions": [
+														{
+															"callFunction": "hitNote",
+															"sid": 721536898257213,
+															"parameters": [
+																"position * 1000 - note_2.strumTime",
+																"2"
+															]
+														},
+														{
+															"id": "destroy",
+															"objectClass": "note_2",
+															"sid": 254002157564280
+														}
+													],
+													"sid": 894748937823620
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "pick-by-highest-lowest-value",
+															"objectClass": "System",
+															"sid": 385874726097091,
+															"parameters": {
+																"object": "hold_2",
+																"which": "highest",
+																"expression": "position * 1000 - hold_2.strumTime",
+																"pick-all-tied": true
+															}
+														}
+													],
+													"actions": [],
+													"sid": 767759567642492,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "is-boolean-instance-variable-set",
+																	"objectClass": "hold_2",
+																	"sid": 823027391263156,
+																	"parameters": {
+																		"instance-variable": "canPress"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"id": "set-boolean-instvar",
+																	"objectClass": "hold_2",
+																	"sid": 424048992971542,
+																	"parameters": {
+																		"instance-variable": "isPressing",
+																		"value": "true"
+																	}
+																},
+																{
+																	"id": "set-boolean-instvar",
+																	"objectClass": "strum_2_mask",
+																	"sid": 690634956477265,
+																	"parameters": {
+																		"instance-variable": "sustainin",
+																		"value": "true"
+																	}
+																},
+																{
+																	"id": "set-animation-frame",
+																	"objectClass": "strum_2_sprite",
+																	"sid": 184196099267832,
+																	"parameters": {
+																		"frame-number": "0"
+																	}
+																}
+															],
+															"sid": 764155840711645
+														}
+													]
+												}
+											],
+											"isOrBlock": true
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "on-key-code-pressed",
+													"objectClass": "Teclado",
+													"sid": 463581077220097,
+													"parameters": {
+														"keycode": "optionsDictionary.Get(\"inputRight\")"
+													}
+												},
+												{
+													"id": "on-key-code-pressed",
+													"objectClass": "Teclado",
+													"sid": 842304616695712,
+													"parameters": {
+														"keycode": "optionsDictionary.Get(\"inputRight2\")"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 341093911155607,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "pick-by-highest-lowest-value",
+															"objectClass": "System",
+															"sid": 525533914474408,
+															"parameters": {
+																"object": "note_3",
+																"which": "highest",
+																"expression": "position * 1000 - note_3.strumTime",
+																"pick-all-tied": true
+															}
+														},
+														{
+															"id": "is-boolean-instance-variable-set",
+															"objectClass": "note_3",
+															"sid": 551563136300796,
+															"parameters": {
+																"instance-variable": "canPress"
+															}
+														}
+													],
+													"actions": [
+														{
+															"callFunction": "hitNote",
+															"sid": 899762254660674,
+															"parameters": [
+																"position * 1000 - note_3.strumTime",
+																"3"
+															]
+														},
+														{
+															"id": "destroy",
+															"objectClass": "note_3",
+															"sid": 293370306779240
+														}
+													],
+													"sid": 184299097161472
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "pick-by-highest-lowest-value",
+															"objectClass": "System",
+															"sid": 184478844960961,
+															"parameters": {
+																"object": "hold_3",
+																"which": "highest",
+																"expression": "position * 1000 - hold_3.strumTime",
+																"pick-all-tied": true
+															}
+														}
+													],
+													"actions": [],
+													"sid": 394815869368497,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "is-boolean-instance-variable-set",
+																	"objectClass": "hold_3",
+																	"sid": 677746778626175,
+																	"parameters": {
+																		"instance-variable": "canPress"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"id": "set-boolean-instvar",
+																	"objectClass": "hold_3",
+																	"sid": 289720680082376,
+																	"parameters": {
+																		"instance-variable": "isPressing",
+																		"value": "true"
+																	}
+																},
+																{
+																	"id": "set-boolean-instvar",
+																	"objectClass": "strum_3_mask",
+																	"sid": 342352638501910,
+																	"parameters": {
+																		"instance-variable": "sustainin",
+																		"value": "true"
+																	}
+																},
+																{
+																	"id": "set-animation-frame",
+																	"objectClass": "strum_3_sprite",
+																	"sid": 431579040561639,
+																	"parameters": {
+																		"frame-number": "0"
+																	}
+																}
+															],
+															"sid": 470686056781152
+														}
+													]
+												}
+											],
+											"isOrBlock": true
+										}
+									],
+									"sid": 817277337559840
+								},
+								{
+									"eventType": "group",
+									"disabled": false,
+									"title": "Sustain",
+									"description": "",
+									"isActiveOnStart": true,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-boolean-instance-variable-set",
+													"objectClass": "hold_0",
+													"sid": 863298532147036,
+													"parameters": {
+														"instance-variable": "isPressing"
+													}
+												},
+												{
+													"id": "pick-by-highest-lowest-value",
+													"objectClass": "System",
+													"sid": 255725211168956,
+													"parameters": {
+														"object": "hold_0",
+														"which": "highest",
+														"expression": "position * 1000 - hold_0.strumTime",
+														"pick-all-tied": false
+													}
+												},
+												{
+													"id": "is-boolean-instance-variable-set",
+													"objectClass": "strum_0_mask",
+													"sid": 502736889202123,
+													"parameters": {
+														"instance-variable": "sustainin"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 571682756166426,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "every-tick",
+															"objectClass": "System",
+															"sid": 477835536692595
+														}
+													],
+													"actions": [
+														{
+															"id": "set-y",
+															"objectClass": "hold_0",
+															"sid": 385467303135849,
+															"parameters": {
+																"y": "96"
+															}
+														},
+														{
+															"id": "set-height",
+															"objectClass": "hold_0",
+															"sid": 364650352718841,
+															"parameters": {
+																"height": "Self.Height - scrollSpeedPPS * dt"
+															}
+														},
+														{
+															"customAction": "Pose",
+															"objectClass": "SINGER",
+															"sid": 547324656692142,
+															"parameters": [
+																"\"left\"",
+																true
+															]
+														}
+													],
+													"sid": 789685600585731,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "compare-instance-variable",
+																	"objectClass": "flame",
+																	"sid": 923944685197844,
+																	"parameters": {
+																		"instance-variable": "dir",
+																		"comparison": 0,
+																		"value": "0"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"id": "set-height",
+																	"objectClass": "flame",
+																	"sid": 238167227560240,
+																	"parameters": {
+																		"height": "lerp(Self.Height,Self.targetHeight,Self.Height > 150 ? 0.04 : 0.6)"
+																	}
+																}
+															],
+															"sid": 695010826558066
+														}
+													]
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "every-x-seconds",
+															"objectClass": "System",
+															"sid": 523068569709768,
+															"parameters": {
+																"interval-seconds": "0.1"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "add-to-eventvar",
+															"objectClass": "System",
+															"sid": 299471550803477,
+															"parameters": {
+																"variable": "health",
+																"value": "sustainHPgain"
+															}
+														}
+													],
+													"sid": 953390921457322
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "on-destroyed",
+															"objectClass": "hold_0",
+															"sid": 441806765338659
+														}
+													],
+													"actions": [
+														{
+															"id": "set-boolean-instvar",
+															"objectClass": "strum_0_mask",
+															"sid": 558783200525338,
+															"parameters": {
+																"instance-variable": "sustainin",
+																"value": "false"
+															}
+														}
+													],
+													"sid": 665397409107072
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-boolean-instance-variable-set",
+													"objectClass": "hold_1",
+													"sid": 382876996604242,
+													"parameters": {
+														"instance-variable": "isPressing"
+													}
+												},
+												{
+													"id": "pick-by-highest-lowest-value",
+													"objectClass": "System",
+													"sid": 222450932965877,
+													"parameters": {
+														"object": "hold_1",
+														"which": "highest",
+														"expression": "position * 1000 - hold_1.strumTime",
+														"pick-all-tied": false
+													}
+												},
+												{
+													"id": "is-boolean-instance-variable-set",
+													"objectClass": "strum_1_mask",
+													"sid": 298430906962692,
+													"parameters": {
+														"instance-variable": "sustainin"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 337348728511341,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "every-tick",
+															"objectClass": "System",
+															"sid": 986003549778243
+														}
+													],
+													"actions": [
+														{
+															"id": "set-y",
+															"objectClass": "hold_1",
+															"sid": 407750262325200,
+															"parameters": {
+																"y": "96"
+															}
+														},
+														{
+															"id": "set-height",
+															"objectClass": "hold_1",
+															"sid": 517521913244171,
+															"parameters": {
+																"height": "Self.Height - scrollSpeedPPS * dt"
+															}
+														},
+														{
+															"customAction": "Pose",
+															"objectClass": "SINGER",
+															"sid": 184346864173073,
+															"parameters": [
+																"\"down\"",
+																true
+															]
+														}
+													],
+													"sid": 829742501457207,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "compare-instance-variable",
+																	"objectClass": "flame",
+																	"sid": 146698816499915,
+																	"parameters": {
+																		"instance-variable": "dir",
+																		"comparison": 0,
+																		"value": "1"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"id": "set-height",
+																	"objectClass": "flame",
+																	"sid": 358713304511398,
+																	"parameters": {
+																		"height": "lerp(Self.Height,Self.targetHeight,Self.Height > 150 ? 0.04 : 0.6)"
+																	}
+																}
+															],
+															"sid": 123262896325997
+														}
+													]
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "every-x-seconds",
+															"objectClass": "System",
+															"sid": 165321792844003,
+															"parameters": {
+																"interval-seconds": "0.1"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "add-to-eventvar",
+															"objectClass": "System",
+															"sid": 839600996699801,
+															"parameters": {
+																"variable": "health",
+																"value": "sustainHPgain"
+															}
+														}
+													],
+													"sid": 159068962798114
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "on-destroyed",
+															"objectClass": "hold_1",
+															"sid": 934216937435944
+														}
+													],
+													"actions": [
+														{
+															"id": "set-boolean-instvar",
+															"objectClass": "strum_1_mask",
+															"sid": 156213336424719,
+															"parameters": {
+																"instance-variable": "sustainin",
+																"value": "false"
+															}
+														}
+													],
+													"sid": 375797555644831
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-boolean-instance-variable-set",
+													"objectClass": "hold_2",
+													"sid": 326476315515032,
+													"parameters": {
+														"instance-variable": "isPressing"
+													}
+												},
+												{
+													"id": "pick-by-highest-lowest-value",
+													"objectClass": "System",
+													"sid": 933691426918642,
+													"parameters": {
+														"object": "hold_2",
+														"which": "highest",
+														"expression": "position * 1000 - hold_2.strumTime",
+														"pick-all-tied": false
+													}
+												},
+												{
+													"id": "is-boolean-instance-variable-set",
+													"objectClass": "strum_2_mask",
+													"sid": 772663307253593,
+													"parameters": {
+														"instance-variable": "sustainin"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 205468490986456,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "every-tick",
+															"objectClass": "System",
+															"sid": 897946419339154
+														}
+													],
+													"actions": [
+														{
+															"id": "set-y",
+															"objectClass": "hold_2",
+															"sid": 772474176079488,
+															"parameters": {
+																"y": "96"
+															}
+														},
+														{
+															"id": "set-height",
+															"objectClass": "hold_2",
+															"sid": 506813686798073,
+															"parameters": {
+																"height": "Self.Height - scrollSpeedPPS * dt"
+															}
+														},
+														{
+															"customAction": "Pose",
+															"objectClass": "SINGER",
+															"sid": 247446541902504,
+															"parameters": [
+																"\"up\"",
+																true
+															]
+														}
+													],
+													"sid": 868247423533776,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "compare-instance-variable",
+																	"objectClass": "flame",
+																	"sid": 423234931492302,
+																	"parameters": {
+																		"instance-variable": "dir",
+																		"comparison": 0,
+																		"value": "2"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"id": "set-height",
+																	"objectClass": "flame",
+																	"sid": 515213569992987,
+																	"parameters": {
+																		"height": "lerp(Self.Height,Self.targetHeight,Self.Height > 150 ? 0.04 : 0.6)"
+																	}
+																}
+															],
+															"sid": 962225332090681
+														}
+													]
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "every-x-seconds",
+															"objectClass": "System",
+															"sid": 585787692775184,
+															"parameters": {
+																"interval-seconds": "0.1"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "add-to-eventvar",
+															"objectClass": "System",
+															"sid": 298012308585740,
+															"parameters": {
+																"variable": "health",
+																"value": "sustainHPgain"
+															}
+														}
+													],
+													"sid": 735761638308000
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "on-destroyed",
+															"objectClass": "hold_2",
+															"sid": 125037405604591
+														}
+													],
+													"actions": [
+														{
+															"id": "set-boolean-instvar",
+															"objectClass": "strum_2_mask",
+															"sid": 975730017277411,
+															"parameters": {
+																"instance-variable": "sustainin",
+																"value": "false"
+															}
+														}
+													],
+													"sid": 207847478886308
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-boolean-instance-variable-set",
+													"objectClass": "hold_3",
+													"sid": 917148702907263,
+													"parameters": {
+														"instance-variable": "isPressing"
+													}
+												},
+												{
+													"id": "pick-by-highest-lowest-value",
+													"objectClass": "System",
+													"sid": 514734283140635,
+													"parameters": {
+														"object": "hold_3",
+														"which": "highest",
+														"expression": "position * 1000 - hold_3.strumTime",
+														"pick-all-tied": false
+													}
+												},
+												{
+													"id": "is-boolean-instance-variable-set",
+													"objectClass": "strum_3_mask",
+													"sid": 101376950168756,
+													"parameters": {
+														"instance-variable": "sustainin"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 456100773944504,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "every-tick",
+															"objectClass": "System",
+															"sid": 516192460297902
+														}
+													],
+													"actions": [
+														{
+															"id": "set-y",
+															"objectClass": "hold_3",
+															"sid": 580197832810604,
+															"parameters": {
+																"y": "96"
+															}
+														},
+														{
+															"id": "set-height",
+															"objectClass": "hold_3",
+															"sid": 736643067803783,
+															"parameters": {
+																"height": "Self.Height - scrollSpeedPPS * dt"
+															}
+														},
+														{
+															"customAction": "Pose",
+															"objectClass": "SINGER",
+															"sid": 742413577863928,
+															"parameters": [
+																"\"right\"",
+																true
+															]
+														}
+													],
+													"sid": 920099425327625,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "compare-instance-variable",
+																	"objectClass": "flame",
+																	"sid": 134154885016159,
+																	"parameters": {
+																		"instance-variable": "dir",
+																		"comparison": 0,
+																		"value": "3"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"id": "set-height",
+																	"objectClass": "flame",
+																	"sid": 221820365397032,
+																	"parameters": {
+																		"height": "lerp(Self.Height,Self.targetHeight,Self.Height > 150 ? 0.04 : 0.6)"
+																	}
+																}
+															],
+															"sid": 266311880798894
+														}
+													]
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "every-x-seconds",
+															"objectClass": "System",
+															"sid": 110168177496686,
+															"parameters": {
+																"interval-seconds": "0.1"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "add-to-eventvar",
+															"objectClass": "System",
+															"sid": 819463330653655,
+															"parameters": {
+																"variable": "health",
+																"value": "sustainHPgain"
+															}
+														}
+													],
+													"sid": 927040670687052
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "on-destroyed",
+															"objectClass": "hold_3",
+															"sid": 666909763664901
+														}
+													],
+													"actions": [
+														{
+															"id": "set-boolean-instvar",
+															"objectClass": "strum_3_mask",
+															"sid": 359690944828236,
+															"parameters": {
+																"instance-variable": "sustainin",
+																"value": "false"
+															}
+														}
+													],
+													"sid": 194651003177143
+												}
+											]
+										}
+									],
+									"sid": 116999200555431
+								}
+							],
+							"sid": 213143559402655
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "playerStrums",
+									"sid": 697721774161395,
+									"parameters": {
+										"instance-variable": "pressin",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "tween-two-properties",
+									"objectClass": "playerStrums",
+									"sid": 943326686404629,
+									"behaviorType": "Tween2",
+									"parameters": {
+										"tags": "\"StrumTween\"",
+										"property": "size",
+										"end-x": "105",
+										"end-y": "105",
+										"time": "0.3",
+										"ease": "easeoutelastic",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 266284279952200,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "playerStrums",
+											"sid": 123966425218931,
+											"parameters": {
+												"instance-variable": "sustainin"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 254263175676887,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "flame",
+													"sid": 405141275372721,
+													"parameters": {
+														"instance-variable": "dir",
+														"comparison": 0,
+														"value": "playerStrums.dir"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-height",
+													"objectClass": "flame",
+													"sid": 125884039445328,
+													"parameters": {
+														"height": "lerp(Self.Height,Self.targetHeight,Self.Height > 150 ? 0.04 : 0.6)"
+													}
+												}
+											],
+											"sid": 232589610045850
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-animation-frame",
+											"objectClass": "playerStrums",
+											"sid": 556985303212947,
+											"parameters": {
+												"comparison": 1,
+												"number": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation-frame",
+											"objectClass": "playerStrums",
+											"sid": 704347136408968,
+											"parameters": {
+												"frame-number": "1"
+											}
+										}
+									],
+									"sid": 365397144487452
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "playerStrums",
+									"sid": 940795284696931,
+									"parameters": {
+										"instance-variable": "pressin",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "tween-two-properties",
+									"objectClass": "playerStrums",
+									"sid": 582191110172839,
+									"behaviorType": "Tween2",
+									"parameters": {
+										"tags": "\"StrumTween\"",
+										"property": "size",
+										"end-x": "118",
+										"end-y": "118",
+										"time": "0.1",
+										"ease": "easeoutelastic",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "playerStrums",
+									"sid": 965103173976191,
+									"parameters": {
+										"frame-number": "2"
+									}
+								},
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "playerStrums",
+									"sid": 221474368903645,
+									"parameters": {
+										"instance-variable": "sustainin",
+										"value": "false"
+									}
+								}
+							],
+							"sid": 247543903531990
+						},
+						{
+							"functionName": "inputNote",
+							"functionDescription": "",
+							"functionCategory": "",
+							"functionReturnType": "none",
+							"functionCopyPicked": false,
+							"functionIsAsync": true,
+							"functionParameters": [
+								{
+									"name": "noteDir",
+									"type": "number",
+									"initialValue": "0",
+									"comment": "",
+									"sid": 504059386253788
+								}
+							],
+							"eventType": "function-block",
+							"conditions": [],
+							"actions": [],
+							"sid": 157613670891098,
+							"disabled": true,
+							"children": [
+								{
+									"eventType": "group",
+									"disabled": true,
+									"title": "sustains",
+									"description": "",
+									"isActiveOnStart": true,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "playerHold",
+													"sid": 295649486289686,
+													"parameters": {
+														"instance-variable": "dir",
+														"comparison": 0,
+														"value": "noteDir"
+													}
+												},
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "playerStrums",
+													"sid": 242864641831952,
+													"parameters": {
+														"instance-variable": "dir",
+														"comparison": 0,
+														"value": "noteDir"
+													}
+												},
+												{
+													"id": "pick-by-highest-lowest-value",
+													"objectClass": "System",
+													"sid": 125521504658760,
+													"parameters": {
+														"object": "playerHold",
+														"which": "highest",
+														"expression": "position * 1000 - playerHold.strumTime",
+														"pick-all-tied": true
+													}
+												}
+											],
+											"actions": [],
+											"sid": 270406700105414,
+											"disabled": true,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "is-boolean-instance-variable-set",
+															"objectClass": "playerHold",
+															"sid": 126635864224371,
+															"parameters": {
+																"instance-variable": "canPress"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-boolean-instvar",
+															"objectClass": "playerStrums",
+															"sid": 232843817784971,
+															"parameters": {
+																"instance-variable": "sustainin",
+																"value": "true"
+															}
+														},
+														{
+															"id": "set-boolean-instvar",
+															"objectClass": "playerHold",
+															"sid": 870239335485277,
+															"parameters": {
+																"instance-variable": "isPressing",
+																"value": "true"
+															}
+														}
+													],
+													"sid": 273930152463090,
+													"disabled": true
+												}
+											]
+										}
+									],
+									"sid": 282125387020115
+								},
+								{
+									"eventType": "group",
+									"disabled": true,
+									"title": "normalNote",
+									"description": "",
+									"isActiveOnStart": true,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "playerStrums",
+													"sid": 503335764670842,
+													"parameters": {
+														"instance-variable": "dir",
+														"comparison": 0,
+														"value": "noteDir"
+													}
+												},
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "playerNotes",
+													"sid": 280305123385922,
+													"parameters": {
+														"instance-variable": "dir",
+														"comparison": 0,
+														"value": "noteDir"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 760775238153205,
+											"disabled": true,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "is-boolean-instance-variable-set",
+															"objectClass": "playerNotes",
+															"sid": 684724794543955,
+															"parameters": {
+																"instance-variable": "canPress"
+															}
+														}
+													],
+													"actions": [
+														{
+															"customAction": "Hit",
+															"objectClass": "playerNotes",
+															"sid": 598431750747101,
+															"parameters": [
+																"noteDir"
+															]
+														}
+													],
+													"sid": 176578045757672,
+													"disabled": true
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "is-boolean-instance-variable-set",
+															"objectClass": "playerNotes",
+															"sid": 213585425164714,
+															"parameters": {
+																"instance-variable": "canPress"
+															},
+															"isInverted": true
+														}
+													],
+													"actions": [
+														{
+															"id": "set-animation-frame",
+															"objectClass": "playerStrums",
+															"sid": 181666697693975,
+															"parameters": {
+																"frame-number": "1"
+															}
+														}
+													],
+													"sid": 737618420471269,
+													"disabled": true
+												}
+											]
+										}
+									],
+									"sid": 834640054095341
+								}
+							]
+						}
+					]
+				},
+				{
+					"aceType": "action",
+					"aceName": "Hit",
+					"objectClass": "playerNotes",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": true,
+					"functionParameters": [
+						{
+							"name": "dir",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"sid": 901904385736999
+						}
+					],
+					"eventType": "custom-ace-block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 981923199376112,
+							"parameters": {
+								"variable": "health",
+								"value": "HPgain"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "ms",
+							"sid": 992659463060544,
+							"parameters": {
+								"text": "int(position * 1000 - playerNotes.strumTime)"
+							}
+						},
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "SINGER",
+							"sid": 274821771632391,
+							"parameters": {
+								"instance-variable": "canIdle",
+								"value": "false"
+							}
+						},
+						{
+							"customAction": "Pose",
+							"objectClass": "SINGER",
+							"sid": 355103963860031,
+							"parameters": [
+								"playerNotes.dir = 0 ? \"left\" :\nplayerNotes.dir = 1 ? \"down\" :\nplayerNotes.dir = 2 ? \"up\" :\nplayerNotes.dir = 3 ? \"right\" :\n\"idle\"",
+								false
+							]
+						},
+						{
+							"id": "destroy",
+							"objectClass": "playerNotes",
+							"sid": 492703328581397
+						}
+					],
+					"sid": 444151810587796,
+					"disabled": true,
+					"children": [
+						{
+							"eventType": "comment",
+							"text": "perfect"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-between-values",
+									"objectClass": "System",
+									"sid": 245823871328226,
+									"parameters": {
+										"value": "position * 1000 - playerNotes.strumTime",
+										"lower-bound": "msMargin * perfectMargin * -1",
+										"upper-bound": "msMargin * perfectMargin"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "doRating",
+									"sid": 699841044021343,
+									"parameters": [
+										"\"perfect\""
+									]
+								}
+							],
+							"sid": 778743220911838,
+							"disabled": true,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 387609662226108,
+											"parameters": {
+												"variable": "rainbowNotes"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object-by-name",
+											"objectClass": "System",
+											"sid": 627638262056175,
+											"parameters": {
+												"object-name": "\"noteSplash_\" & dir",
+												"layer": "\"L_NOTE_\" & dir",
+												"x": "0",
+												"y": "118",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										}
+									],
+									"sid": 869330289410059,
+									"disabled": true
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 534444191468131,
+											"parameters": {
+												"variable": "rainbowNotes"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 550507918445108,
+											"parameters": {
+												"object-to-create": "noteSplash_rainbow",
+												"layer": "\"L_NOTE_\" & dir",
+												"x": "0",
+												"y": "118",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										}
+									],
+									"sid": 842751305874822,
+									"disabled": true
+								}
+							]
+						},
+						{
+							"eventType": "comment",
+							"text": "great"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-between-values",
+									"objectClass": "System",
+									"sid": 444815363247844,
+									"parameters": {
+										"value": "position * 1000 - playerNotes.strumTime",
+										"lower-bound": "msMargin * neatMargin * -1",
+										"upper-bound": "msMargin * perfectMargin * -1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "doRating",
+									"sid": 632374339715219,
+									"parameters": [
+										"\"great\""
+									]
+								}
+							],
+							"sid": 130352074919535,
+							"disabled": true
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 375289151452741,
+									"parameters": {
+										"first-value": "position * 1000 - playerNotes.strumTime",
+										"comparison": 4,
+										"second-value": "msMargin * perfectMargin"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "doRating",
+									"sid": 285517129293399,
+									"parameters": [
+										"\"great\""
+									]
+								}
+							],
+							"sid": 409560351646541,
+							"disabled": true
+						},
+						{
+							"eventType": "comment",
+							"text": "kk"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-between-values",
+									"objectClass": "System",
+									"sid": 566094610007493,
+									"parameters": {
+										"value": "position * 1000 - playerNotes.strumTime",
+										"lower-bound": "msMargin * okayMargin * -1",
+										"upper-bound": "msMargin * neatMargin * -1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "doRating",
+									"sid": 962556395479463,
+									"parameters": [
+										"\"kk\""
+									]
+								}
+							],
+							"sid": 691091839730338,
+							"disabled": true
+						},
+						{
+							"eventType": "comment",
+							"text": "nonono"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 293687710184370,
+									"parameters": {
+										"first-value": "position * 1000 - playerNotes.strumTime",
+										"comparison": 3,
+										"second-value": "msMargin * badMargin * -1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "doRating",
+									"sid": 572203020011533,
+									"parameters": [
+										"\"nonono\""
+									]
+								}
+							],
+							"sid": 511756111672508,
+							"disabled": true
+						}
+					]
+				},
+				{
+					"functionName": "hitNote",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": true,
+					"functionParameters": [
+						{
+							"name": "timing",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"sid": 746534064145599
+						},
+						{
+							"name": "dir",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"sid": 142766602800890
+						}
+					],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 655855153933352,
+							"parameters": {
+								"variable": "health",
+								"value": "HPgain"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "ms",
+							"sid": 655435064627014,
+							"parameters": {
+								"text": "int(timing)"
+							}
+						},
+						{
+							"customAction": "Pose",
+							"objectClass": "SINGER",
+							"sid": 255330101867081,
+							"parameters": [
+								"dir = 0 ? \"left\" :\ndir  = 1 ? \"down\" :\ndir  = 2 ? \"up\" :\ndir = 3 ? \"right\" :\n\"idle\"",
+								true
+							]
+						},
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 951959824987667,
+							"parameters": {
+								"variable": "totalNotes",
+								"value": "1"
+							}
+						}
+					],
+					"sid": 946532891517293,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "playerStrums",
+									"sid": 598673423025523,
+									"parameters": {
+										"instance-variable": "dir",
+										"comparison": 0,
+										"value": "dir"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "playerStrums",
+									"sid": 601401085001826,
+									"parameters": {
+										"frame-number": "0"
+									}
+								}
+							],
+							"sid": 522368655241327
+						},
+						{
+							"eventType": "comment",
+							"text": "perfect"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-between-values",
+									"objectClass": "System",
+									"sid": 824822590235817,
+									"parameters": {
+										"value": "timing",
+										"lower-bound": "msMargin * perfectMargin * -1",
+										"upper-bound": "msMargin * perfectMargin"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "doRating",
+									"sid": 574753921468760,
+									"parameters": [
+										"\"perfect\""
+									]
+								}
+							],
+							"sid": 815088011466562,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 137824029952914,
+											"parameters": {
+												"variable": "rainbowNotes"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object-by-name",
+											"objectClass": "System",
+											"sid": 591221954329475,
+											"parameters": {
+												"object-name": "\"noteSplash_\" & dir",
+												"layer": "\"L_NOTE_\" & dir",
+												"x": "0",
+												"y": "118",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										}
+									],
+									"sid": 920315739733435
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 995804814846370,
+											"parameters": {
+												"variable": "rainbowNotes"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 703214425295675,
+											"parameters": {
+												"object-to-create": "noteSplash_rainbow",
+												"layer": "\"L_NOTE_\" & dir",
+												"x": "0",
+												"y": "118",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										}
+									],
+									"sid": 794285604233803
+								}
+							]
+						},
+						{
+							"eventType": "comment",
+							"text": "neat"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-between-values",
+									"objectClass": "System",
+									"sid": 309793644319073,
+									"parameters": {
+										"value": "timing",
+										"lower-bound": "msMargin * neatMargin * -1",
+										"upper-bound": "msMargin * perfectMargin * -1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "doRating",
+									"sid": 485167250129792,
+									"parameters": [
+										"\"neat\""
+									]
+								}
+							],
+							"sid": 209098650350969,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 526020999348950,
+											"parameters": {
+												"variable": "rainbowNotes"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object-by-name",
+											"objectClass": "System",
+											"sid": 512868839506972,
+											"parameters": {
+												"object-name": "\"noteSplash_\" & dir",
+												"layer": "\"L_NOTE_\" & dir",
+												"x": "0",
+												"y": "118",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										}
+									],
+									"sid": 731352303982639
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 604314194140600,
+											"parameters": {
+												"variable": "rainbowNotes"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 589323595417661,
+											"parameters": {
+												"object-to-create": "noteSplash_rainbow",
+												"layer": "\"L_NOTE_\" & dir",
+												"x": "0",
+												"y": "118",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										}
+									],
+									"sid": 774175926200899
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-between-values",
+									"objectClass": "System",
+									"sid": 146086794925325,
+									"parameters": {
+										"value": "timing",
+										"lower-bound": "msMargin * perfectMargin",
+										"upper-bound": "msMargin * neatMargin / lateDivider"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "doRating",
+									"sid": 376328971489025,
+									"parameters": [
+										"\"neat\""
+									]
+								}
+							],
+							"sid": 805902923970662,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 271811143634935,
+											"parameters": {
+												"variable": "rainbowNotes"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object-by-name",
+											"objectClass": "System",
+											"sid": 686824950807947,
+											"parameters": {
+												"object-name": "\"noteSplash_\" & dir",
+												"layer": "\"L_NOTE_\" & dir",
+												"x": "0",
+												"y": "118",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										}
+									],
+									"sid": 304242397345360
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 459356471948825,
+											"parameters": {
+												"variable": "rainbowNotes"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 664688488868124,
+											"parameters": {
+												"object-to-create": "noteSplash_rainbow",
+												"layer": "\"L_NOTE_\" & dir",
+												"x": "0",
+												"y": "118",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										}
+									],
+									"sid": 817625662197626
+								}
+							]
+						},
+						{
+							"eventType": "comment",
+							"text": "great"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-between-values",
+									"objectClass": "System",
+									"sid": 989664186466831,
+									"parameters": {
+										"value": "timing",
+										"lower-bound": "msMargin * greatMargin * -1",
+										"upper-bound": "msMargin * neatMargin * -1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "doRating",
+									"sid": 185313617260534,
+									"parameters": [
+										"\"great\""
+									]
+								}
+							],
+							"sid": 246187038143766
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-between-values",
+									"objectClass": "System",
+									"sid": 540311227264738,
+									"parameters": {
+										"value": "timing",
+										"lower-bound": "msMargin * neatMargin / lateDivider",
+										"upper-bound": "msMargin * greatMargin / lateDivider"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "doRating",
+									"sid": 687582007609905,
+									"parameters": [
+										"\"great\""
+									]
+								}
+							],
+							"sid": 680599945866610
+						},
+						{
+							"eventType": "comment",
+							"text": "okay"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-between-values",
+									"objectClass": "System",
+									"sid": 798192731115093,
+									"parameters": {
+										"value": "timing",
+										"lower-bound": "msMargin * okayMargin * -1",
+										"upper-bound": "msMargin * greatMargin * -1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "doRating",
+									"sid": 396585093680288,
+									"parameters": [
+										"\"okay\""
+									]
+								}
+							],
+							"sid": 141791878720084
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-between-values",
+									"objectClass": "System",
+									"sid": 122564028229963,
+									"parameters": {
+										"value": "timing",
+										"lower-bound": "msMargin * greatMargin / lateDivider",
+										"upper-bound": "msMargin * okayMargin / lateDivider"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "doRating",
+									"sid": 976842241912829,
+									"parameters": [
+										"\"okay\""
+									]
+								}
+							],
+							"sid": 522575716360046
+						},
+						{
+							"eventType": "comment",
+							"text": "bad"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-between-values",
+									"objectClass": "System",
+									"sid": 476958395194178,
+									"parameters": {
+										"value": "timing",
+										"lower-bound": "msMargin * badMargin * -1",
+										"upper-bound": "msMargin * okayMargin * -1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "doRating",
+									"sid": 434296192687065,
+									"parameters": [
+										"\"bad\""
+									]
+								}
+							],
+							"sid": 694600579465898
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-between-values",
+									"objectClass": "System",
+									"sid": 920628313113322,
+									"parameters": {
+										"value": "timing",
+										"lower-bound": "msMargin * okayMargin / lateDivider",
+										"upper-bound": "msMargin * badMargin / lateDivider"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "doRating",
+									"sid": 965322717845207,
+									"parameters": [
+										"\"bad\""
+									]
+								}
+							],
+							"sid": 360241010347287
+						},
+						{
+							"eventType": "comment",
+							"text": "terrible"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-between-values",
+									"objectClass": "System",
+									"sid": 962152486684074,
+									"parameters": {
+										"value": "timing",
+										"lower-bound": "msMargin * terribleMargin * -1",
+										"upper-bound": "msMargin * badMargin * -1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "doRating",
+									"sid": 458325021933906,
+									"parameters": [
+										"\"terrible\""
+									]
+								}
+							],
+							"sid": 375536340364695
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-between-values",
+									"objectClass": "System",
+									"sid": 792189755766367,
+									"parameters": {
+										"value": "timing",
+										"lower-bound": "msMargin * badMargin / lateDivider",
+										"upper-bound": "msMargin * terribleMargin / lateDivider"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "doRating",
+									"sid": 903740052751885,
+									"parameters": [
+										"\"terrible\""
+									]
+								}
+							],
+							"sid": 489929158123413
+						}
+					]
+				}
+			],
+			"sid": 553451550520289
+		},
+		{
+			"eventType": "group",
+			"disabled": true,
+			"title": "inputSystem2",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "group",
+					"disabled": true,
+					"title": "sustainNote",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 108425416795706,
+									"parameters": {
+										"variable": "songHasStarted"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 570994576854956,
+							"disabled": true,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 757655681748418,
+											"parameters": {
+												"variable": "isOnDeathScreen"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [],
+									"sid": 382513152154261,
+									"disabled": true,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "on-destroyed",
+													"objectClass": "playerHold",
+													"sid": 849038114881215
+												}
+											],
+											"actions": [],
+											"sid": 988637877948863,
+											"disabled": true,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-boolean-eventvar",
+															"objectClass": "System",
+															"sid": 542337449376778,
+															"parameters": {
+																"variable": "rainbowNotes"
+															},
+															"isInverted": true
+														}
+													],
+													"actions": [
+														{
+															"id": "create-object-by-name",
+															"objectClass": "System",
+															"sid": 411994807315969,
+															"parameters": {
+																"object-name": "\"noteSplash_\" & playerHold.dir",
+																"layer": "\"L_NOTE_\" & playerHold.dir",
+																"x": "0",
+																"y": "118",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														}
+													],
+													"sid": 185273927935370,
+													"disabled": true
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-boolean-eventvar",
+															"objectClass": "System",
+															"sid": 342707048408706,
+															"parameters": {
+																"variable": "rainbowNotes"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "create-object",
+															"objectClass": "System",
+															"sid": 940745801090612,
+															"parameters": {
+																"object-to-create": "noteSplash_rainbow",
+																"layer": "\"L_NOTE_\" & playerHold.dir",
+																"x": "0",
+																"y": "118",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														}
+													],
+													"sid": 243363843824317,
+													"disabled": true
+												}
+											]
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "key-code-is-down",
+											"objectClass": "Teclado",
+											"sid": 871683754447572,
+											"parameters": {
+												"keycode": "optionsDictionary.Get(\"inputLeft\")"
+											}
+										},
+										{
+											"id": "key-code-is-down",
+											"objectClass": "Teclado",
+											"sid": 946684667323733,
+											"parameters": {
+												"keycode": "optionsDictionary.Get(\"inputLeft2\")"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 444693491362546,
+									"disabled": true,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-y",
+													"objectClass": "hold_0",
+													"sid": 761845986340078,
+													"parameters": {
+														"comparison": 4,
+														"y-co-ordinate": "48"
+													}
+												},
+												{
+													"id": "compare-y",
+													"objectClass": "hold_0",
+													"sid": 407911708061638,
+													"parameters": {
+														"comparison": 2,
+														"y-co-ordinate": "144"
+													}
+												},
+												{
+													"id": "pick-nearestfurthest",
+													"objectClass": "hold_0",
+													"sid": 769402437670968,
+													"parameters": {
+														"which": "nearest",
+														"x": "strum_0_mask.X",
+														"y": "strum_0_mask.Y",
+														"z": "0",
+														"pick-all-tied": false
+													}
+												}
+											],
+											"actions": [],
+											"sid": 610612175829792,
+											"disabled": true,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "every-tick",
+															"objectClass": "System",
+															"sid": 454289541254285
+														}
+													],
+													"actions": [
+														{
+															"id": "set-y",
+															"objectClass": "hold_0",
+															"sid": 928331792407697,
+															"parameters": {
+																"y": "96"
+															}
+														},
+														{
+															"id": "set-height",
+															"objectClass": "hold_0",
+															"sid": 707390296801313,
+															"parameters": {
+																"height": "Self.Height - baseScrollSpeed * JSON_chart.Get(\"scrollSpeed.\" & difficulty) * dt"
+															}
+														},
+														{
+															"customAction": "Pose",
+															"objectClass": "SINGER",
+															"sid": 772882107086894,
+															"parameters": [
+																"\"left\"",
+																false
+															]
+														}
+													],
+													"sid": 171915017843389,
+													"disabled": true,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "compare-instance-variable",
+																	"objectClass": "flame",
+																	"sid": 173841020395080,
+																	"parameters": {
+																		"instance-variable": "dir",
+																		"comparison": 0,
+																		"value": "0"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"id": "set-height",
+																	"objectClass": "flame",
+																	"sid": 408666669907521,
+																	"parameters": {
+																		"height": "lerp(Self.Height,Self.targetHeight,Self.Height > 150 ? 0.04 : 0.6)"
+																	}
+																}
+															],
+															"sid": 153935866736262,
+															"disabled": true
+														}
+													]
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "every-x-seconds",
+															"objectClass": "System",
+															"sid": 147433987913539,
+															"parameters": {
+																"interval-seconds": "0.1"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "add-to-eventvar",
+															"objectClass": "System",
+															"sid": 906651172963746,
+															"parameters": {
+																"variable": "health",
+																"value": "sustainHPgain"
+															}
+														}
+													],
+													"sid": 639227029313489,
+													"disabled": true
+												}
+											]
+										}
+									],
+									"isOrBlock": true
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "key-code-is-down",
+											"objectClass": "Teclado",
+											"sid": 700039326692784,
+											"parameters": {
+												"keycode": "optionsDictionary.Get(\"inputDown\")"
+											}
+										},
+										{
+											"id": "key-code-is-down",
+											"objectClass": "Teclado",
+											"sid": 183497794786224,
+											"parameters": {
+												"keycode": "optionsDictionary.Get(\"inputDown2\")"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 327303861469212,
+									"disabled": true,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-y",
+													"objectClass": "hold_1",
+													"sid": 651193556203886,
+													"parameters": {
+														"comparison": 4,
+														"y-co-ordinate": "48"
+													}
+												},
+												{
+													"id": "compare-y",
+													"objectClass": "hold_1",
+													"sid": 757662150534203,
+													"parameters": {
+														"comparison": 2,
+														"y-co-ordinate": "144"
+													}
+												},
+												{
+													"id": "pick-nearestfurthest",
+													"objectClass": "hold_1",
+													"sid": 693174023214920,
+													"parameters": {
+														"which": "nearest",
+														"x": "strum_1_mask.X",
+														"y": "strum_1_mask.Y",
+														"z": "0",
+														"pick-all-tied": false
+													}
+												}
+											],
+											"actions": [],
+											"sid": 325894489606520,
+											"disabled": true,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "every-tick",
+															"objectClass": "System",
+															"sid": 611475193724960
+														}
+													],
+													"actions": [
+														{
+															"id": "set-y",
+															"objectClass": "hold_1",
+															"sid": 969198508121673,
+															"parameters": {
+																"y": "96"
+															}
+														},
+														{
+															"id": "set-height",
+															"objectClass": "hold_1",
+															"sid": 597049713695918,
+															"parameters": {
+																"height": "Self.Height - baseScrollSpeed * JSON_chart.Get(\"scrollSpeed.\" & difficulty) * dt"
+															}
+														},
+														{
+															"customAction": "Pose",
+															"objectClass": "SINGER",
+															"sid": 499949496790103,
+															"parameters": [
+																"\"down\"",
+																false
+															]
+														}
+													],
+													"sid": 982347129027660,
+													"disabled": true,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "compare-instance-variable",
+																	"objectClass": "flame",
+																	"sid": 371617490621724,
+																	"parameters": {
+																		"instance-variable": "dir",
+																		"comparison": 0,
+																		"value": "1"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"id": "set-height",
+																	"objectClass": "flame",
+																	"sid": 602573076745968,
+																	"parameters": {
+																		"height": "lerp(Self.Height,Self.targetHeight,Self.Height > 150 ? 0.04 : 0.6)"
+																	}
+																}
+															],
+															"sid": 870171093974849,
+															"disabled": true
+														}
+													]
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "every-x-seconds",
+															"objectClass": "System",
+															"sid": 756516511331137,
+															"parameters": {
+																"interval-seconds": "0.1"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "add-to-eventvar",
+															"objectClass": "System",
+															"sid": 114294447291798,
+															"parameters": {
+																"variable": "health",
+																"value": "sustainHPgain"
+															}
+														}
+													],
+													"sid": 453384508969569,
+													"disabled": true
+												}
+											]
+										}
+									],
+									"isOrBlock": true
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "key-code-is-down",
+											"objectClass": "Teclado",
+											"sid": 996177296350774,
+											"parameters": {
+												"keycode": "optionsDictionary.Get(\"inputUp\")"
+											}
+										},
+										{
+											"id": "key-code-is-down",
+											"objectClass": "Teclado",
+											"sid": 484632364720907,
+											"parameters": {
+												"keycode": "optionsDictionary.Get(\"inputUp2\")"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 359952446951158,
+									"disabled": true,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-y",
+													"objectClass": "hold_2",
+													"sid": 128617066842297,
+													"parameters": {
+														"comparison": 4,
+														"y-co-ordinate": "48"
+													}
+												},
+												{
+													"id": "compare-y",
+													"objectClass": "hold_2",
+													"sid": 145432501621727,
+													"parameters": {
+														"comparison": 2,
+														"y-co-ordinate": "144"
+													}
+												},
+												{
+													"id": "pick-nearestfurthest",
+													"objectClass": "hold_2",
+													"sid": 796765801455670,
+													"parameters": {
+														"which": "nearest",
+														"x": "strum_2_mask.X",
+														"y": "strum_2_mask.Y",
+														"z": "0",
+														"pick-all-tied": false
+													}
+												}
+											],
+											"actions": [],
+											"sid": 618129120427490,
+											"disabled": true,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "every-tick",
+															"objectClass": "System",
+															"sid": 444723928341274
+														}
+													],
+													"actions": [
+														{
+															"id": "set-y",
+															"objectClass": "hold_2",
+															"sid": 148800148630177,
+															"parameters": {
+																"y": "96"
+															}
+														},
+														{
+															"id": "set-height",
+															"objectClass": "hold_2",
+															"sid": 485183044421397,
+															"parameters": {
+																"height": "Self.Height - baseScrollSpeed * JSON_chart.Get(\"scrollSpeed.\" & difficulty) * dt"
+															}
+														},
+														{
+															"customAction": "Pose",
+															"objectClass": "SINGER",
+															"sid": 663274663708324,
+															"parameters": [
+																"\"up\"",
+																false
+															]
+														}
+													],
+													"sid": 490248508113254,
+													"disabled": true,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "compare-instance-variable",
+																	"objectClass": "flame",
+																	"sid": 243703727971769,
+																	"parameters": {
+																		"instance-variable": "dir",
+																		"comparison": 0,
+																		"value": "2"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"id": "set-height",
+																	"objectClass": "flame",
+																	"sid": 662148049957460,
+																	"parameters": {
+																		"height": "lerp(Self.Height,Self.targetHeight,Self.Height > 150 ? 0.04 : 0.6)"
+																	}
+																}
+															],
+															"sid": 241006409886335,
+															"disabled": true
+														}
+													]
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "every-x-seconds",
+															"objectClass": "System",
+															"sid": 972860023776730,
+															"parameters": {
+																"interval-seconds": "0.1"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "add-to-eventvar",
+															"objectClass": "System",
+															"sid": 385852421918062,
+															"parameters": {
+																"variable": "health",
+																"value": "sustainHPgain"
+															}
+														}
+													],
+													"sid": 648328196814749,
+													"disabled": true
+												}
+											]
+										}
+									],
+									"isOrBlock": true
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "key-code-is-down",
+											"objectClass": "Teclado",
+											"sid": 743813239149792,
+											"parameters": {
+												"keycode": "optionsDictionary.Get(\"inputRight\")"
+											}
+										},
+										{
+											"id": "key-code-is-down",
+											"objectClass": "Teclado",
+											"sid": 101218141973522,
+											"parameters": {
+												"keycode": "optionsDictionary.Get(\"inputRight2\")"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 995101052097697,
+									"disabled": true,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-y",
+													"objectClass": "hold_3",
+													"sid": 586573539261195,
+													"parameters": {
+														"comparison": 4,
+														"y-co-ordinate": "48"
+													}
+												},
+												{
+													"id": "compare-y",
+													"objectClass": "hold_3",
+													"sid": 924736470470212,
+													"parameters": {
+														"comparison": 2,
+														"y-co-ordinate": "144"
+													}
+												},
+												{
+													"id": "pick-nearestfurthest",
+													"objectClass": "hold_3",
+													"sid": 958496924455631,
+													"parameters": {
+														"which": "nearest",
+														"x": "strum_3_mask.X",
+														"y": "strum_3_mask.Y",
+														"z": "0",
+														"pick-all-tied": false
+													}
+												}
+											],
+											"actions": [],
+											"sid": 117186908663411,
+											"disabled": true,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "every-tick",
+															"objectClass": "System",
+															"sid": 987233380535894
+														}
+													],
+													"actions": [
+														{
+															"id": "set-y",
+															"objectClass": "hold_3",
+															"sid": 917071212595855,
+															"parameters": {
+																"y": "96"
+															}
+														},
+														{
+															"id": "set-height",
+															"objectClass": "hold_3",
+															"sid": 556709228064708,
+															"parameters": {
+																"height": "Self.Height - baseScrollSpeed * JSON_chart.Get(\"scrollSpeed.\" & difficulty) * dt"
+															}
+														},
+														{
+															"customAction": "Pose",
+															"objectClass": "SINGER",
+															"sid": 632018648733740,
+															"parameters": [
+																"\"right\"",
+																false
+															]
+														}
+													],
+													"sid": 165850886990219,
+													"disabled": true,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "compare-instance-variable",
+																	"objectClass": "flame",
+																	"sid": 552773619138665,
+																	"parameters": {
+																		"instance-variable": "dir",
+																		"comparison": 0,
+																		"value": "3"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"id": "set-height",
+																	"objectClass": "flame",
+																	"sid": 835513400461219,
+																	"parameters": {
+																		"height": "lerp(Self.Height,Self.targetHeight,Self.Height > 150 ? 0.04 : 0.6)"
+																	}
+																}
+															],
+															"sid": 157734462365482,
+															"disabled": true
+														}
+													]
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "every-x-seconds",
+															"objectClass": "System",
+															"sid": 806183752002638,
+															"parameters": {
+																"interval-seconds": "0.1"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "add-to-eventvar",
+															"objectClass": "System",
+															"sid": 670890569742619,
+															"parameters": {
+																"variable": "health",
+																"value": "sustainHPgain"
+															}
+														}
+													],
+													"sid": 319913098891685,
+													"disabled": true
+												}
+											]
+										}
+									],
+									"isOrBlock": true
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-height",
+									"objectClass": "flame",
+									"sid": 297540901404339,
+									"parameters": {
+										"comparison": 1,
+										"height": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-height",
+									"objectClass": "flame",
+									"sid": 937225365434578,
+									"parameters": {
+										"height": "lerp(Self.Height,0,0.1)"
+									}
+								},
+								{
+									"id": "set-animation-speed",
+									"objectClass": "flame",
+									"sid": 977357705903434,
+									"parameters": {
+										"speed": "Self.Height / 4"
+									}
+								}
+							],
+							"sid": 323534729550688,
+							"disabled": true
+						}
+					],
+					"sid": 629893555704512
+				}
+			],
+			"sid": 244239003849575
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "opponentNotes",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "SINGER",
+							"sid": 473971022906002,
+							"parameters": {
+								"instance-variable": "isPlayer"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [],
+					"sid": 813761712338358,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "opponentNotes",
+									"sid": 295230028242418,
+									"parameters": {
+										"instance-variable": "strumTime",
+										"comparison": 3,
+										"value": "position * 1000"
+									}
+								},
+								{
+									"id": "pick-by-comparison",
+									"objectClass": "System",
+									"sid": 116505968804457,
+									"parameters": {
+										"object": "opponentStrums",
+										"expression": "opponentStrums.dir",
+										"comparison": 0,
+										"value": "opponentNotes.dir"
+									}
+								}
+							],
+							"actions": [
+								{
+									"customAction": "Pose",
+									"objectClass": "SINGER",
+									"sid": 775582907199793,
+									"parameters": [
+										"opponentNotes.dir = 4 ? \"right\" :\r\nopponentNotes.dir  = 5 ? \"down\" :\r\nopponentNotes.dir  = 6 ? \"up\" :\r\nopponentNotes.dir = 7 ? \"left\" :\r\n\"idle\"",
+										false
+									]
+								},
+								{
+									"id": "destroy",
+									"objectClass": "opponentNotes",
+									"sid": 198874389269021
+								},
+								{
+									"id": "set-size",
+									"objectClass": "opponentStrums",
+									"sid": 122983265086708,
+									"parameters": {
+										"width": "100",
+										"height": "100"
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "opponentStrums",
+									"sid": 134234141951511,
+									"parameters": {
+										"frame-number": "0"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "opponentStrums",
+									"sid": 819663596697791,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"strumTween\"",
+										"property": "size",
+										"end-x": "118",
+										"end-y": "118",
+										"time": "0.3",
+										"ease": "easeoutcubic",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 362166638482483,
+									"parameters": {
+										"seconds": "0.07",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "opponentStrums",
+									"sid": 951323929099069,
+									"parameters": {
+										"frame-number": "2"
+									}
+								}
+							],
+							"sid": 232826540776451
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "opponentHold",
+									"sid": 185263542850062,
+									"parameters": {
+										"instance-variable": "strumTime",
+										"comparison": 3,
+										"value": "position * 1000"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 476930868037851,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-tick",
+											"objectClass": "System",
+											"sid": 363122416298777
+										}
+									],
+									"actions": [
+										{
+											"customAction": "Pose",
+											"objectClass": "SINGER",
+											"sid": 737396724758925,
+											"parameters": [
+												"opponentHold.dir = 4 ? \"right\" :\r\nopponentHold.dir  = 5 ? \"down\" :\r\nopponentHold.dir  = 6 ? \"up\" :\r\nopponentHold.dir = 7 ? \"left\" :\r\n\"idle\"",
+												false
+											]
+										},
+										{
+											"id": "set-y",
+											"objectClass": "opponentHold",
+											"sid": 108179009849048,
+											"parameters": {
+												"y": "96"
+											}
+										},
+										{
+											"id": "set-height",
+											"objectClass": "opponentHold",
+											"sid": 776589134321155,
+											"parameters": {
+												"height": "Self.Height - baseScrollSpeed * JSON_chart.Get(\"scrollSpeed.\" & difficulty) * dt"
+											}
+										}
+									],
+									"sid": 234444986200965
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-x-seconds",
+											"objectClass": "System",
+											"sid": 272635312752537,
+											"parameters": {
+												"interval-seconds": "0.1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object-by-name",
+											"objectClass": "System",
+											"sid": 236419013710044,
+											"parameters": {
+												"object-name": "\"noteSplash_\" & opponentHold.dir - 4",
+												"layer": "\"L_NOTE_\" & opponentHold.dir",
+												"x": "0",
+												"y": "118",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										}
+									],
+									"sid": 484129858263340
+								}
+							]
+						}
+					]
+				}
+			],
+			"sid": 268116582628622
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Characters",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "Player",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "gameOver",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 611099367849858,
+											"parameters": {
+												"variable": "isOnDeathScreen"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 599318376450350,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-playing",
+													"objectClass": "GENERALTWEEN",
+													"sid": 564737641346597,
+													"behaviorType": "Tween",
+													"parameters": {
+														"tags": "\"layerAlpha\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-layer-opacity",
+													"objectClass": "System",
+													"sid": 136017093367726,
+													"parameters": {
+														"layer": "\"L_OPPONENT\"",
+														"opacity": "GENERALTWEEN.Tween.Value(\"layerAlpha\")"
+													}
+												},
+												{
+													"id": "set-layer-opacity",
+													"objectClass": "System",
+													"sid": 968508182366322,
+													"parameters": {
+														"layer": "\"L_COMPANION\"",
+														"opacity": "GENERALTWEEN.Tween.Value(\"layerAlpha\")"
+													}
+												},
+												{
+													"id": "set-layer-opacity",
+													"objectClass": "System",
+													"sid": 461451528886820,
+													"parameters": {
+														"layer": "\"L_HUD\"",
+														"opacity": "GENERALTWEEN.Tween.Value(\"layerAlpha\")"
+													}
+												}
+											],
+											"sid": 988664344555893
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-playing",
+													"objectClass": "GENERALTWEEN",
+													"sid": 692161204705882,
+													"behaviorType": "Tween",
+													"parameters": {
+														"tags": "\"layerAlphaDead\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-layer-opacity",
+													"objectClass": "System",
+													"sid": 302121416197802,
+													"parameters": {
+														"layer": "\"L_DEATHBG\"",
+														"opacity": "GENERALTWEEN.Tween.Value(\"layerAlphaDead\")"
+													}
+												}
+											],
+											"sid": 113806576024910
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-playing",
+													"objectClass": "GENERALTWEEN",
+													"sid": 473887050350924,
+													"behaviorType": "Tween",
+													"parameters": {
+														"tags": "\"backgroundFlash\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-layer-background-color",
+													"objectClass": "System",
+													"sid": 957614909461365,
+													"parameters": {
+														"layer": "\"L_DEATHBG\"",
+														"color": "rgbEx(GENERALTWEEN.Tween.Value(\"backgroundFlash\"),0,0)"
+													}
+												}
+											],
+											"sid": 642492325291481
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-playing",
+													"objectClass": "GENERALTWEEN",
+													"sid": 675385082181163,
+													"behaviorType": "Tween",
+													"parameters": {
+														"tags": "\"songPitch\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-playback-rate",
+													"objectClass": "Áudio",
+													"sid": 328047277564742,
+													"parameters": {
+														"tag": "\"Inst\"",
+														"playback-rate": "GENERALTWEEN.Tween.Value(\"songPitch\")"
+													}
+												},
+												{
+													"id": "set-playback-rate",
+													"objectClass": "Áudio",
+													"sid": 493203569288642,
+													"parameters": {
+														"tag": "\"Voices-dad\"",
+														"playback-rate": "GENERALTWEEN.Tween.Value(\"songPitch\")"
+													}
+												},
+												{
+													"id": "set-playback-rate",
+													"objectClass": "Áudio",
+													"sid": 273097142062078,
+													"parameters": {
+														"tag": "\"Voices-bf\"",
+														"playback-rate": "GENERALTWEEN.Tween.Value(\"songPitch\")"
+													}
+												}
+											],
+											"sid": 596164185423576
+										}
+									]
+								},
+								{
+									"functionName": "doGameOver",
+									"functionDescription": "",
+									"functionCategory": "",
+									"functionReturnType": "none",
+									"functionCopyPicked": false,
+									"functionIsAsync": false,
+									"functionParameters": [],
+									"eventType": "function-block",
+									"conditions": [
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "SINGER",
+											"sid": 540760898260856,
+											"parameters": {
+												"instance-variable": "isPlayer"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "play",
+											"objectClass": "Áudio",
+											"sid": 405547277533383,
+											"parameters": {
+												"audio-file": {
+													"path": "sounds/gameplay/gameoverexplosion"
+												},
+												"loop": "not-looping",
+												"volume": "0",
+												"stereo-pan": "0",
+												"tag-optional": "\"gameoverexplosion\""
+											}
+										},
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 727929535550117,
+											"parameters": {
+												"variable": "isOnDeathScreen",
+												"value": "true"
+											}
+										},
+										{
+											"id": "fade-volume",
+											"objectClass": "Áudio",
+											"sid": 759897665805813,
+											"parameters": {
+												"tag": "\"Inst\"",
+												"db": "-100",
+												"duration": "2.0",
+												"ending": "stop"
+											}
+										},
+										{
+											"id": "fade-volume",
+											"objectClass": "Áudio",
+											"sid": 672564144977801,
+											"parameters": {
+												"tag": "\"Voices-dad\"",
+												"db": "-100",
+												"duration": "2.0",
+												"ending": "stop"
+											}
+										},
+										{
+											"id": "fade-volume",
+											"objectClass": "Áudio",
+											"sid": 146055764266818,
+											"parameters": {
+												"tag": "\"Voices-bf\"",
+												"db": "-100",
+												"duration": "2.0",
+												"ending": "stop"
+											}
+										},
+										{
+											"id": "destroy",
+											"objectClass": "playerNotes",
+											"sid": 513930907035913
+										},
+										{
+											"id": "destroy",
+											"objectClass": "playerHold",
+											"sid": 457020920262103
+										},
+										{
+											"id": "destroy",
+											"objectClass": "events",
+											"sid": 423508113346063
+										},
+										{
+											"id": "tween-value",
+											"objectClass": "GENERALTWEEN",
+											"sid": 660729090168400,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"layerAlpha\"",
+												"start-value": "100",
+												"end-value": "0",
+												"time": "1.5",
+												"ease": "easeinoutexpo",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "tween-value",
+											"objectClass": "GENERALTWEEN",
+											"sid": 654648491938453,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"layerAlphaDead\"",
+												"start-value": "0",
+												"end-value": "100",
+												"time": "1.5",
+												"ease": "easeinoutexpo",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "tween-value",
+											"objectClass": "GENERALTWEEN",
+											"sid": 203431448727333,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"songPitch\"",
+												"start-value": "1",
+												"end-value": "0.1",
+												"time": "2.5",
+												"ease": "easeincubic",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"customAction": "targetCam",
+											"objectClass": "camera",
+											"sid": 988307379378160,
+											"parameters": [
+												"2",
+												"\"Out\"",
+												"0"
+											]
+										},
+										{
+											"customAction": "zoomCam",
+											"objectClass": "camera",
+											"sid": 874871953351516,
+											"parameters": [
+												"0.6",
+												"2",
+												"\"Out\""
+											]
+										},
+										{
+											"id": "set-animation",
+											"objectClass": "SINGER",
+											"sid": 197053994865051,
+											"parameters": {
+												"animation": "playerMeta & \"_dead\"",
+												"from": "beginning"
+											}
+										},
+										{
+											"id": "set-size",
+											"objectClass": "SINGER",
+											"sid": 226750697844830,
+											"parameters": {
+												"width": "Self.ImageWidth * -1.1",
+												"height": "Self.ImageHeight * 0.9"
+											}
+										},
+										{
+											"id": "tween-two-properties",
+											"objectClass": "SINGER",
+											"sid": 307046249849317,
+											"behaviorType": "Interpolação",
+											"parameters": {
+												"tags": "\"deadPose\"",
+												"property": "scale",
+												"end-x": "1",
+												"end-y": "1",
+												"time": "beatDurationMs / 1000",
+												"ease": "easeoutexpo",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "start-timer",
+											"objectClass": "SINGER",
+											"sid": 431955062388072,
+											"behaviorType": "Cronômetro",
+											"parameters": {
+												"duration": "2.2",
+												"type": "once",
+												"tag": "\"gameOver1\""
+											}
+										}
+									],
+									"sid": 179006639391282
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-timer",
+											"objectClass": "SINGER",
+											"sid": 530208409775561,
+											"behaviorType": "Cronômetro",
+											"parameters": {
+												"tag": "\"gameOver1\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"customAction": "zoomCam",
+											"objectClass": "camera",
+											"sid": 100082343467712,
+											"parameters": [
+												"0.9",
+												"0.5",
+												"\"Out\""
+											]
+										},
+										{
+											"id": "tween-two-properties",
+											"objectClass": "SINGER",
+											"sid": 527931187954628,
+											"behaviorType": "Interpolação",
+											"parameters": {
+												"tags": "\"shake\"",
+												"property": "scale",
+												"end-x": "1.2",
+												"end-y": "0.8",
+												"time": "0.03",
+												"ease": "easeinoutback",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "yes",
+												"repeat-count": "20"
+											}
+										},
+										{
+											"id": "tween-value",
+											"objectClass": "GENERALTWEEN",
+											"sid": 968926440948318,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"backgroundFlash\"",
+												"start-value": "20",
+												"end-value": "0",
+												"time": "0.2",
+												"ease": "easeoutcubic",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "3"
+											}
+										},
+										{
+											"id": "shake",
+											"objectClass": "camera",
+											"sid": 307475119825118,
+											"behaviorType": "CentrarEm",
+											"parameters": {
+												"magnitude": "10",
+												"duration": "0.6",
+												"mode": "constant-magnitude"
+											}
+										},
+										{
+											"id": "start-timer",
+											"objectClass": "SINGER",
+											"sid": 747522062164898,
+											"behaviorType": "Cronômetro",
+											"parameters": {
+												"duration": "0.6",
+												"type": "once",
+												"tag": "\"gameOver2\""
+											}
+										}
+									],
+									"sid": 516288536482118
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-timer",
+											"objectClass": "SINGER",
+											"sid": 119327698535208,
+											"behaviorType": "Cronômetro",
+											"parameters": {
+												"tag": "\"gameOver2\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-layer-background-color",
+											"objectClass": "System",
+											"sid": 150494792405778,
+											"parameters": {
+												"layer": "\"L_DEATHBG\"",
+												"color": "rgbEx255(255,255,255)"
+											}
+										},
+										{
+											"id": "set-default-color",
+											"objectClass": "SINGER",
+											"sid": 645280717916218,
+											"parameters": {
+												"color": "rgbEx(0, 0, 0)"
+											}
+										},
+										{
+											"id": "start-timer",
+											"objectClass": "SINGER",
+											"sid": 262544415129563,
+											"behaviorType": "Cronômetro",
+											"parameters": {
+												"duration": "0.04",
+												"type": "once",
+												"tag": "\"gameOver3\""
+											}
+										}
+									],
+									"sid": 564826803804295
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-timer",
+											"objectClass": "SINGER",
+											"sid": 830719860457850,
+											"behaviorType": "Cronômetro",
+											"parameters": {
+												"tag": "\"gameOver3\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"customAction": "zoomCam",
+											"objectClass": "camera",
+											"sid": 845806389722223,
+											"parameters": [
+												"0.4",
+												"2",
+												"\"Out\""
+											]
+										},
+										{
+											"id": "shake",
+											"objectClass": "camera",
+											"sid": 141581399732602,
+											"behaviorType": "CentrarEm",
+											"parameters": {
+												"magnitude": "25",
+												"duration": "1",
+												"mode": "reducing-magnitude"
+											}
+										},
+										{
+											"id": "set-default-color",
+											"objectClass": "SINGER",
+											"sid": 309814051207402,
+											"parameters": {
+												"color": "rgbEx(100, 100, 100)"
+											}
+										},
+										{
+											"id": "tween-value",
+											"objectClass": "GENERALTWEEN",
+											"sid": 932604686378117,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"backgroundFlash\"",
+												"start-value": "100",
+												"end-value": "0",
+												"time": "2",
+												"ease": "easeoutcubic",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "create-object-by-name",
+											"objectClass": "System",
+											"sid": 447471225161837,
+											"parameters": {
+												"object-name": "playerMeta & \"_deathSticker4\"",
+												"layer": "\"L_PLAYER\"",
+												"x": "SINGER.X",
+												"y": "SINGER.Y - 200",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "create-object-by-name",
+											"objectClass": "System",
+											"sid": 683363954484456,
+											"parameters": {
+												"object-name": "playerMeta & \"_deathSticker3\"",
+												"layer": "\"L_PLAYER\"",
+												"x": "SINGER.X",
+												"y": "SINGER.Y - 200",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "create-object-by-name",
+											"objectClass": "System",
+											"sid": 308742400752476,
+											"parameters": {
+												"object-name": "playerMeta & \"_deathSticker2\"",
+												"layer": "\"L_PLAYER\"",
+												"x": "SINGER.X",
+												"y": "SINGER.Y - 200",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "create-object-by-name",
+											"objectClass": "System",
+											"sid": 974897249118771,
+											"parameters": {
+												"object-name": "playerMeta & \"_deathSticker1\"",
+												"layer": "\"L_PLAYER\"",
+												"x": "SINGER.X",
+												"y": "SINGER.Y - 200",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "set-opacity",
+											"objectClass": "SINGER",
+											"sid": 225461972001994,
+											"parameters": {
+												"opacity": "0"
+											}
+										},
+										{
+											"id": "set-animation",
+											"objectClass": "SINGER",
+											"sid": 776458689692944,
+											"parameters": {
+												"animation": "playerMeta & \"_ghost\"",
+												"from": "beginning"
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 137452187224061,
+											"parameters": {
+												"seconds": "1.4",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "SINGER",
+											"sid": 235964900559343,
+											"behaviorType": "Interpolação",
+											"parameters": {
+												"tags": "\"ooo\"",
+												"property": "offsetOpacity",
+												"end-value": "100",
+												"time": "0.8",
+												"ease": "easeinoutcubic",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "spawn-another-object",
+											"objectClass": "SINGER",
+											"sid": 165277256792194,
+											"parameters": {
+												"object": "retry",
+												"layer": "\"L_PLAYER\"",
+												"image-point": "0",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 150130308339161,
+											"parameters": {
+												"seconds": "1.0",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Áudio",
+											"sid": 790955388369785,
+											"parameters": {
+												"audio-file": {
+													"path": "gameplay/gameOver"
+												},
+												"loop": "looping",
+												"volume": "0",
+												"stereo-pan": "0",
+												"tag-optional": "\"gameOverLoop\""
+											}
+										}
+									],
+									"sid": 569362120822362
+								}
+							],
+							"sid": 408242277235365
+						},
+						{
+							"eventType": "comment",
+							"text": "Makes sure the songs starts with the right characters"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-signal",
+									"objectClass": "System",
+									"sid": 487876158430139,
+									"parameters": {
+										"tag": "\"setUpCharacters\""
+									}
+								}
+							],
+							"actions": [],
+							"sid": 912954605519023,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "SINGER",
+											"sid": 335635071137612,
+											"parameters": {
+												"instance-variable": "isPlayer"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "SINGER",
+											"sid": 629764240487059,
+											"parameters": {
+												"animation": "playerMeta & \"_idle\"",
+												"from": "beginning"
+											}
+										},
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 901199342947374,
+											"parameters": {
+												"variable": "componentsFinished",
+												"value": "1"
+											}
+										}
+									],
+									"sid": 148343762047794
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "SINGER",
+											"sid": 943630957211024,
+											"parameters": {
+												"instance-variable": "isPlayer"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "SINGER",
+											"sid": 873904999133181,
+											"parameters": {
+												"animation": "opponentMeta & \"_idle\"",
+												"from": "beginning"
+											}
+										},
+										{
+											"id": "set-mirrored",
+											"objectClass": "SINGER",
+											"sid": 182958635066190,
+											"parameters": {
+												"state": "mirrored"
+											}
+										},
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 627888139529217,
+											"parameters": {
+												"variable": "componentsFinished",
+												"value": "1"
+											}
+										}
+									],
+									"sid": 884664851470209
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 918518658208649,
+									"parameters": {
+										"variable": "songHasStarted"
+									}
+								},
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 135773338709126,
+									"parameters": {
+										"variable": "isOnDeathScreen"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [],
+							"sid": 987748487752287,
+							"children": [
+								{
+									"eventType": "comment",
+									"text": "idle"
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-any-animation-finished",
+											"objectClass": "SINGER",
+											"sid": 966845561534609
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "SINGER",
+											"sid": 265340265168737,
+											"parameters": {
+												"instance-variable": "canIdle",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 971187250736383
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-signal",
+											"objectClass": "System",
+											"sid": 104941704154886,
+											"parameters": {
+												"tag": "\"beatHit\""
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 929487732521180,
+											"parameters": {
+												"first-value": "curBeat % 2",
+												"comparison": 0,
+												"second-value": "0"
+											}
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "SINGER",
+											"sid": 196393150526802,
+											"parameters": {
+												"instance-variable": "canIdle"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "SINGER",
+											"sid": 238831965504925,
+											"parameters": {
+												"animation": "(SINGER.isPlayer ?\r\nplayerMeta :\r\nopponentMeta)\r\n& \"_idle\"",
+												"from": "beginning"
+											}
+										},
+										{
+											"id": "set-size",
+											"objectClass": "SINGER",
+											"sid": 976006481267572,
+											"parameters": {
+												"width": "SINGER.isPlayer ?\r\nSelf.ImageWidth * 1.1 :\nSelf.ImageWidth * -1.1\n",
+												"height": "Self.ImageHeight * 0.9"
+											}
+										},
+										{
+											"id": "tween-two-properties",
+											"objectClass": "SINGER",
+											"sid": 214557065646842,
+											"behaviorType": "Interpolação",
+											"parameters": {
+												"tags": "(SINGER.isPlayer ?\n\"player\" :\n\"opponent\")\n& \"idle\"",
+												"property": "scale",
+												"end-x": "1",
+												"end-y": "1",
+												"time": "beatDurationMs / 1000",
+												"ease": "easeoutexpo",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 588760839604980
+								},
+								{
+									"eventType": "comment",
+									"text": "animations"
+								},
+								{
+									"aceType": "action",
+									"aceName": "Pose",
+									"objectClass": "SINGER",
+									"functionDescription": "",
+									"functionCategory": "",
+									"functionReturnType": "none",
+									"functionCopyPicked": false,
+									"functionIsAsync": false,
+									"functionParameters": [
+										{
+											"name": "animationName",
+											"type": "string",
+											"initialValue": "",
+											"comment": "",
+											"sid": 129179391504056
+										},
+										{
+											"name": "player",
+											"type": "boolean",
+											"initialValue": "false",
+											"comment": "",
+											"sid": 747190963437293
+										}
+									],
+									"eventType": "custom-ace-block",
+									"conditions": [
+										{
+											"id": "pick-by-comparison",
+											"objectClass": "System",
+											"sid": 652630654115886,
+											"parameters": {
+												"object": "SINGER",
+												"expression": "SINGER.isPlayer",
+												"comparison": 0,
+												"value": "player"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 435295847067129,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-boolean-eventvar",
+													"objectClass": "System",
+													"sid": 133184727844803,
+													"parameters": {
+														"variable": "player"
+													}
+												},
+												{
+													"id": "trigger-once-while-true",
+													"objectClass": "System",
+													"sid": 137622507817011
+												}
+											],
+											"actions": [
+												{
+													"id": "set-boolean-instvar",
+													"objectClass": "SINGER",
+													"sid": 727700871461442,
+													"parameters": {
+														"instance-variable": "canIdle",
+														"value": "false"
+													}
+												},
+												{
+													"id": "set-animation",
+													"objectClass": "SINGER",
+													"sid": 556361210259668,
+													"parameters": {
+														"animation": "playerMeta & \"_\" & animationName",
+														"from": "beginning"
+													}
+												},
+												{
+													"id": "set-size",
+													"objectClass": "SINGER",
+													"sid": 374287042708563,
+													"parameters": {
+														"width": "Self.ImageWidth * 0.9",
+														"height": "Self.ImageHeight * 1.1"
+													}
+												},
+												{
+													"id": "tween-two-properties",
+													"objectClass": "SINGER",
+													"sid": 601142464125186,
+													"behaviorType": "Interpolação",
+													"parameters": {
+														"tags": "\"playerpose\"",
+														"property": "scale",
+														"end-x": "1",
+														"end-y": "1",
+														"time": "beatDurationMs / 1000",
+														"ease": "easeoutexpo",
+														"destroy-on-complete": "no",
+														"loop": "no",
+														"ping-pong": "no",
+														"repeat-count": "1"
+													}
+												}
+											],
+											"sid": 298010982882452
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-boolean-eventvar",
+													"objectClass": "System",
+													"sid": 973060928990657,
+													"parameters": {
+														"variable": "player"
+													},
+													"isInverted": true
+												},
+												{
+													"id": "trigger-once-while-true",
+													"objectClass": "System",
+													"sid": 724052604459030
+												}
+											],
+											"actions": [
+												{
+													"id": "set-boolean-instvar",
+													"objectClass": "SINGER",
+													"sid": 558099605500773,
+													"parameters": {
+														"instance-variable": "canIdle",
+														"value": "false"
+													}
+												},
+												{
+													"id": "set-animation",
+													"objectClass": "SINGER",
+													"sid": 719374686729255,
+													"parameters": {
+														"animation": "opponentMeta & \"_\" & animationName",
+														"from": "beginning"
+													}
+												},
+												{
+													"id": "set-size",
+													"objectClass": "SINGER",
+													"sid": 860372665496338,
+													"parameters": {
+														"width": "Self.ImageWidth * -0.9",
+														"height": "Self.ImageHeight * 1.1"
+													}
+												},
+												{
+													"id": "tween-two-properties",
+													"objectClass": "SINGER",
+													"sid": 155311238467308,
+													"behaviorType": "Interpolação",
+													"parameters": {
+														"tags": "\"opponentpose\"",
+														"property": "scale",
+														"end-x": "1",
+														"end-y": "1",
+														"time": "beatDurationMs / 1000",
+														"ease": "easeoutexpo",
+														"destroy-on-complete": "no",
+														"loop": "no",
+														"ping-pong": "no",
+														"repeat-count": "1"
+													}
+												}
+											],
+											"sid": 216137090978651
+										}
+									]
+								},
+								{
+									"aceType": "action",
+									"aceName": "missAnimation",
+									"objectClass": "SINGER",
+									"functionDescription": "",
+									"functionCategory": "",
+									"functionReturnType": "none",
+									"functionCopyPicked": false,
+									"functionIsAsync": false,
+									"functionParameters": [],
+									"eventType": "custom-ace-block",
+									"conditions": [
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "SINGER",
+											"sid": 639752009874557,
+											"parameters": {
+												"instance-variable": "isPlayer"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "stop-tweens",
+											"objectClass": "SINGER",
+											"sid": 962525111581678,
+											"behaviorType": "Interpolação",
+											"parameters": {
+												"tags": "\"missR\""
+											}
+										},
+										{
+											"id": "stop-tweens",
+											"objectClass": "SINGER",
+											"sid": 130751482274698,
+											"behaviorType": "Interpolação",
+											"parameters": {
+												"tags": "\"missG\""
+											}
+										},
+										{
+											"id": "stop-tweens",
+											"objectClass": "SINGER",
+											"sid": 849613862389810,
+											"behaviorType": "Interpolação",
+											"parameters": {
+												"tags": "\"missB\""
+											}
+										},
+										{
+											"id": "tween-value",
+											"objectClass": "SINGER",
+											"sid": 910071910387504,
+											"behaviorType": "Interpolação",
+											"parameters": {
+												"tags": "\"missR\"",
+												"start-value": "158",
+												"end-value": "255",
+												"time": "2",
+												"ease": "easeoutexpo",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "tween-value",
+											"objectClass": "SINGER",
+											"sid": 287513631415401,
+											"behaviorType": "Interpolação",
+											"parameters": {
+												"tags": "\"missG\"",
+												"start-value": "15",
+												"end-value": "255",
+												"time": "2",
+												"ease": "easeoutexpo",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "tween-value",
+											"objectClass": "SINGER",
+											"sid": 944715489473981,
+											"behaviorType": "Interpolação",
+											"parameters": {
+												"tags": "\"missB\"",
+												"start-value": "210",
+												"end-value": "255",
+												"time": "2",
+												"ease": "easeoutexpo",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 396989643529362
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-playing",
+											"objectClass": "SINGER",
+											"sid": 826229599693063,
+											"behaviorType": "Interpolação",
+											"parameters": {
+												"tags": "\"missR\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-default-color",
+											"objectClass": "SINGER",
+											"sid": 332165792305418,
+											"parameters": {
+												"color": "rgbEx255(Self.Interpolação.Value(\"missR\"), Self.Interpolação.Value(\"missG\"), Self.Interpolação.Value(\"missB\"))"
+											}
+										}
+									],
+									"sid": 542476374825360
+								}
+							]
+						}
+					],
+					"sid": 449149280320992
+				},
+				{
+					"eventType": "group",
+					"disabled": true,
+					"title": "Opponent",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "comment",
+							"text": "Makes sure the songs starts with the right opponent character"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-signal",
+									"objectClass": "System",
+									"sid": 647822854247664,
+									"parameters": {
+										"tag": "\"setUpCharacters\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 350072456569223,
+									"parameters": {
+										"variable": "componentsFinished",
+										"value": "1"
+									}
+								}
+							],
+							"sid": 270093069026940,
+							"disabled": true
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 876841087116000,
+									"parameters": {
+										"variable": "songHasStarted"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 904436963618444,
+							"disabled": true,
+							"children": [
+								{
+									"eventType": "comment",
+									"text": "idle"
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-signal",
+											"objectClass": "System",
+											"sid": 722956466278509,
+											"parameters": {
+												"tag": "\"beatHit\""
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 531049387845875,
+											"parameters": {
+												"first-value": "curBeat % 2",
+												"comparison": 0,
+												"second-value": "0"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 888564766265690,
+									"disabled": true
+								}
+							]
+						}
+					],
+					"sid": 153546422563386
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "Companion",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-signal",
+									"objectClass": "System",
+									"sid": 100446528739002,
+									"parameters": {
+										"tag": "\"setUpCharacters\""
+									}
+								}
+							],
+							"actions": [],
+							"sid": 952947925507401,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 251573594924064,
+											"parameters": {
+												"variable": "companionMeta",
+												"comparison": 0,
+												"value": "\"GIRLFRIEND\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 306977069126348,
+											"parameters": {
+												"object-to-create": "GIRLFRIEND_BODY",
+												"layer": "\"L_COMPANION\"",
+												"x": "1820",
+												"y": "1652",
+												"create-hierarchy": true,
+												"template-name": "\"\""
+											}
+										}
+									],
+									"sid": 550387504345895
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 693427132577728,
+											"parameters": {
+												"variable": "companionMeta",
+												"comparison": 0,
+												"value": "\"NENE\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 483613645595636,
+											"parameters": {
+												"object-to-create": "NENE_BODY",
+												"layer": "\"L_COMPANION\"",
+												"x": "1840",
+												"y": "1792",
+												"create-hierarchy": true,
+												"template-name": "\"\""
+											}
+										}
+									],
+									"sid": 162097406226609
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 980502322857903,
+									"parameters": {
+										"variable": "companionMeta",
+										"comparison": 0,
+										"value": "\"GIRLFRIEND\""
+									}
+								}
+							],
+							"actions": [],
+							"sid": 427570638415623,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-tick",
+											"objectClass": "System",
+											"sid": 170355417980087
+										}
+									],
+									"actions": [
+										{
+											"id": "set-effect-parameter",
+											"objectClass": "wave",
+											"sid": 509708686672790,
+											"parameters": {
+												"effect": "\"WarpObject\"",
+												"parameter-index": "0",
+												"value": "Áudio.AnalyserPeakLevel(\"Inst\",0) * -0.2"
+											}
+										},
+										{
+											"id": "set-effect-parameter",
+											"objectClass": "wave",
+											"sid": 506397789727098,
+											"parameters": {
+												"effect": "\"WarpObject\"",
+												"parameter-index": "2",
+												"value": "Áudio.AnalyserPeakLevel(\"Inst\",0) * -0.2"
+											}
+										},
+										{
+											"id": "set-effect-parameter",
+											"objectClass": "wave",
+											"sid": 414148242828259,
+											"parameters": {
+												"effect": "\"WarpObject\"",
+												"parameter-index": "4",
+												"value": "Áudio.AnalyserPeakLevel(\"Inst\",0) * -0.01"
+											}
+										},
+										{
+											"id": "set-height",
+											"objectClass": "wave",
+											"sid": 986889941929367,
+											"parameters": {
+												"height": "min((Áudio.AnalyserPeakLevel(\"Inst\",0) * -3), 37)"
+											}
+										},
+										{
+											"id": "set-position-to-another-object",
+											"objectClass": "GIRLFRIEND_HAIR",
+											"sid": 938976701943801,
+											"parameters": {
+												"object": "GIRLFRIEND_HEAD",
+												"image-point-optional": "0"
+											}
+										},
+										{
+											"id": "set-position-to-another-object",
+											"objectClass": "GIRLFRIEND_HEAD",
+											"sid": 949226024315149,
+											"parameters": {
+												"object": "GIRLFRIEND_BODY",
+												"image-point-optional": "1"
+											}
+										},
+										{
+											"id": "set-angle",
+											"objectClass": "GIRLFRIEND_HAIR",
+											"sid": 979489094841930,
+											"parameters": {
+												"angle": "lerp(Self.Angle,GIRLFRIEND_HEAD.Angle,0.1)"
+											}
+										}
+									],
+									"sid": 109271058714123,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-playing",
+													"objectClass": "GIRLFRIEND_HEAD",
+													"sid": 857269460844839,
+													"behaviorType": "Tween",
+													"parameters": {
+														"tags": "\"dance\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-angle",
+													"objectClass": "GIRLFRIEND_HEAD",
+													"sid": 834446727251860,
+													"parameters": {
+														"angle": "GIRLFRIEND_HEAD.Tween.Value(\"dance\")"
+													}
+												}
+											],
+											"sid": 439850465470390
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-signal",
+											"objectClass": "System",
+											"sid": 674164387819510,
+											"parameters": {
+												"tag": "\"beatHit\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "tween-value",
+											"objectClass": "boomboxes",
+											"sid": 984976967849487,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"boom\"",
+												"start-value": "7",
+												"end-value": "0",
+												"time": "(beatDurationMs / 1000) / 0.8",
+												"ease": "easeoutexpo",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "set-size",
+											"objectClass": "boomboxes",
+											"sid": 469923187112007,
+											"parameters": {
+												"width": "599",
+												"height": "475"
+											}
+										},
+										{
+											"id": "tween-two-properties",
+											"objectClass": "boomboxes",
+											"sid": 517930391367781,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "size",
+												"end-x": "615",
+												"end-y": "459",
+												"time": "(beatDurationMs / 1000) / 0.8",
+												"ease": "easeoutexpo",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 200422352516372,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 796060693621735,
+													"parameters": {
+														"first-value": "curBeat % 2",
+														"comparison": 0,
+														"second-value": "0"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 554062674533567,
+											"children": [
+												{
+													"eventType": "comment",
+													"text": "danceLeft"
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-instance-variable",
+															"objectClass": "GIRLFRIEND_HEAD",
+															"sid": 876955667586700,
+															"parameters": {
+																"instance-variable": "lastDance",
+																"comparison": 0,
+																"value": "\"danceRight\""
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "tween-value",
+															"objectClass": "GIRLFRIEND_HEAD",
+															"sid": 839644279045056,
+															"behaviorType": "Tween",
+															"parameters": {
+																"tags": "\"dance\"",
+																"start-value": "int(random(70,85))",
+																"end-value": "90",
+																"time": "(beatDurationMs / 1000) * 0.8",
+																"ease": "easeoutcubic",
+																"destroy-on-complete": "no",
+																"loop": "no",
+																"ping-pong": "no",
+																"repeat-count": "1"
+															}
+														},
+														{
+															"id": "wait-for-previous-actions",
+															"objectClass": "System",
+															"sid": 690045637356548
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "GIRLFRIEND_HEAD",
+															"sid": 248599811373595,
+															"parameters": {
+																"instance-variable": "lastDance",
+																"value": "\"danceLeft\""
+															}
+														}
+													],
+													"sid": 204564976394614
+												},
+												{
+													"eventType": "comment",
+													"text": "danceRight"
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-instance-variable",
+															"objectClass": "GIRLFRIEND_HEAD",
+															"sid": 614256313434453,
+															"parameters": {
+																"instance-variable": "lastDance",
+																"comparison": 0,
+																"value": "\"danceLeft\""
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "tween-value",
+															"objectClass": "GIRLFRIEND_HEAD",
+															"sid": 340369166590152,
+															"behaviorType": "Tween",
+															"parameters": {
+																"tags": "\"dance\"",
+																"start-value": "int(random(110,95))",
+																"end-value": "90",
+																"time": "(beatDurationMs / 1000) * 0.8",
+																"ease": "easeoutcubic",
+																"destroy-on-complete": "no",
+																"loop": "no",
+																"ping-pong": "no",
+																"repeat-count": "1"
+															}
+														},
+														{
+															"id": "wait-for-previous-actions",
+															"objectClass": "System",
+															"sid": 494282751571444
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "GIRLFRIEND_HEAD",
+															"sid": 330345394509075,
+															"parameters": {
+																"instance-variable": "lastDance",
+																"value": "\"danceRight\""
+															}
+														}
+													],
+													"sid": 877126521131167
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 117257668799872,
+													"parameters": {
+														"first-value": "curBeat % 2",
+														"comparison": 0,
+														"second-value": "0"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "tween-value",
+													"objectClass": "djTableLights",
+													"sid": 760096209386902,
+													"behaviorType": "Tween",
+													"parameters": {
+														"tags": "\"matiz\"",
+														"start-value": "-36",
+														"end-value": "0",
+														"time": "beatDurationMs / 1000",
+														"ease": "default",
+														"destroy-on-complete": "no",
+														"loop": "no",
+														"ping-pong": "no",
+														"repeat-count": "1"
+													}
+												},
+												{
+													"id": "set-size",
+													"objectClass": "GIRLFRIEND_BODY",
+													"sid": 136384486236803,
+													"parameters": {
+														"width": "338",
+														"height": "432"
+													}
+												},
+												{
+													"id": "tween-two-properties",
+													"objectClass": "GIRLFRIEND_BODY",
+													"sid": 430697123467553,
+													"behaviorType": "Tween",
+													"parameters": {
+														"tags": "\"gfBounce\"",
+														"property": "size",
+														"end-x": "318",
+														"end-y": "447",
+														"time": "beatDurationMs / 1000",
+														"ease": "easeoutcubic",
+														"destroy-on-complete": "no",
+														"loop": "no",
+														"ping-pong": "no",
+														"repeat-count": "1"
+													}
+												}
+											],
+											"sid": 878479572152461
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-playing",
+											"objectClass": "GIRLFRIEND_HEAD",
+											"sid": 685690676753189,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"dance\""
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-angle",
+											"objectClass": "GIRLFRIEND_HEAD",
+											"sid": 344762699902939,
+											"parameters": {
+												"angle": "90"
+											}
+										}
+									],
+									"sid": 151426515520251
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-playing",
+											"objectClass": "djTableLights",
+											"sid": 524321010235897,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"matiz\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-effect-parameter",
+											"objectClass": "djTableLights",
+											"sid": 645409254083807,
+											"parameters": {
+												"effect": "\"AdjustHSL\"",
+												"parameter-index": "0",
+												"value": "Self.Tween.Value(\"matiz\")"
+											}
+										}
+									],
+									"sid": 814886907598264
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-playing",
+											"objectClass": "boomboxes",
+											"sid": 422387678624242,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"boom\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-effect-parameter",
+											"objectClass": "boomboxes",
+											"sid": 743316377993328,
+											"parameters": {
+												"effect": "\"Bulge\"",
+												"parameter-index": "1",
+												"value": "Self.Tween.Value(\"boom\")"
+											}
+										}
+									],
+									"sid": 623660610407051
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 592225917412606,
+									"parameters": {
+										"variable": "companionMeta",
+										"comparison": 0,
+										"value": "\"NENE\""
+									}
+								}
+							],
+							"actions": [],
+							"sid": 466550833888984,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-tick",
+											"objectClass": "System",
+											"sid": 611370065181336
+										}
+									],
+									"actions": [
+										{
+											"id": "set-position-to-another-object",
+											"objectClass": "NENE_HAND",
+											"sid": 723154783969803,
+											"parameters": {
+												"object": "NENE_BODY",
+												"image-point-optional": "2"
+											}
+										},
+										{
+											"id": "set-position-to-another-object",
+											"objectClass": "NENE_HEAD",
+											"sid": 621465879920542,
+											"parameters": {
+												"object": "NENE_BODY",
+												"image-point-optional": "1"
+											}
+										}
+									],
+									"sid": 465110490631962,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-playing",
+													"objectClass": "NENE_HEAD",
+													"sid": 775398479490967,
+													"behaviorType": "Tween",
+													"parameters": {
+														"tags": "\"dance\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-angle",
+													"objectClass": "NENE_HEAD",
+													"sid": 887793974226116,
+													"parameters": {
+														"angle": "NENE_HEAD.Tween.Value(\"dance\")"
+													}
+												}
+											],
+											"sid": 659388477456004
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-signal",
+											"objectClass": "System",
+											"sid": 755330474629887,
+											"parameters": {
+												"tag": "\"beatHit\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-effect-parameter",
+											"objectClass": "neneTvScreen",
+											"sid": 562293036926740,
+											"parameters": {
+												"effect": "\"AdjustHSL\"",
+												"parameter-index": "0",
+												"value": "int(random(0,100))"
+											}
+										},
+										{
+											"id": "set-size",
+											"objectClass": "dvdPlayer",
+											"sid": 405899690616055,
+											"parameters": {
+												"width": "360",
+												"height": "251"
+											}
+										},
+										{
+											"id": "tween-two-properties",
+											"objectClass": "dvdPlayer",
+											"sid": 527394237233477,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"boom\"",
+												"property": "scale",
+												"end-x": "1",
+												"end-y": "1",
+												"time": "(beatDurationMs / 1000) * 0.8",
+												"ease": "easeoutexpo",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 786109026253465,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 666994798633373,
+													"parameters": {
+														"first-value": "curBeat % 2",
+														"comparison": 0,
+														"second-value": "0"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 195131401161224,
+											"children": [
+												{
+													"eventType": "comment",
+													"text": "danceLeft"
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-instance-variable",
+															"objectClass": "NENE_HEAD",
+															"sid": 878083809520802,
+															"parameters": {
+																"instance-variable": "lastDance",
+																"comparison": 0,
+																"value": "\"danceRight\""
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "tween-value",
+															"objectClass": "NENE_HEAD",
+															"sid": 755915109767734,
+															"behaviorType": "Tween",
+															"parameters": {
+																"tags": "\"dance\"",
+																"start-value": "85",
+																"end-value": "90",
+																"time": "(beatDurationMs / 1000) * 0.8",
+																"ease": "easeoutcubic",
+																"destroy-on-complete": "no",
+																"loop": "no",
+																"ping-pong": "no",
+																"repeat-count": "1"
+															}
+														},
+														{
+															"id": "wait-for-previous-actions",
+															"objectClass": "System",
+															"sid": 572002112876384
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "NENE_HEAD",
+															"sid": 288184571653546,
+															"parameters": {
+																"instance-variable": "lastDance",
+																"value": "\"danceLeft\""
+															}
+														}
+													],
+													"sid": 586431264415608
+												},
+												{
+													"eventType": "comment",
+													"text": "danceRight"
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-instance-variable",
+															"objectClass": "NENE_HEAD",
+															"sid": 712581063979862,
+															"parameters": {
+																"instance-variable": "lastDance",
+																"comparison": 0,
+																"value": "\"danceLeft\""
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "tween-value",
+															"objectClass": "NENE_HEAD",
+															"sid": 858913109430934,
+															"behaviorType": "Tween",
+															"parameters": {
+																"tags": "\"dance\"",
+																"start-value": "int(random(110,95))",
+																"end-value": "90",
+																"time": "(beatDurationMs / 1000) * 0.8",
+																"ease": "easeoutcubic",
+																"destroy-on-complete": "no",
+																"loop": "no",
+																"ping-pong": "no",
+																"repeat-count": "1"
+															}
+														},
+														{
+															"id": "wait-for-previous-actions",
+															"objectClass": "System",
+															"sid": 972420288151300
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "NENE_HEAD",
+															"sid": 679463291508032,
+															"parameters": {
+																"instance-variable": "lastDance",
+																"value": "\"danceRight\""
+															}
+														}
+													],
+													"sid": 991055845983769
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 747695355177749,
+													"parameters": {
+														"first-value": "curBeat % 2",
+														"comparison": 0,
+														"second-value": "0"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-size",
+													"objectClass": "NENE_BODY",
+													"sid": 103060254436016,
+													"parameters": {
+														"width": "343",
+														"height": "523"
+													}
+												},
+												{
+													"id": "tween-two-properties",
+													"objectClass": "NENE_BODY",
+													"sid": 744116345871651,
+													"behaviorType": "Tween",
+													"parameters": {
+														"tags": "\"gfBounce\"",
+														"property": "size",
+														"end-x": "323",
+														"end-y": "543",
+														"time": "beatDurationMs / 1000",
+														"ease": "easeoutcubic",
+														"destroy-on-complete": "no",
+														"loop": "no",
+														"ping-pong": "no",
+														"repeat-count": "1"
+													}
+												},
+												{
+													"id": "set-angle",
+													"objectClass": "NENE_HAND",
+													"sid": 863737280535317,
+													"parameters": {
+														"angle": "80"
+													}
+												},
+												{
+													"id": "tween-one-property",
+													"objectClass": "NENE_HAND",
+													"sid": 725538137137718,
+													"behaviorType": "Tween",
+													"parameters": {
+														"tags": "\"\"",
+														"property": "offsetAngle",
+														"end-value": "90",
+														"time": "beatDurationMs / 1000",
+														"ease": "easeoutback",
+														"destroy-on-complete": "no",
+														"loop": "no",
+														"ping-pong": "no",
+														"repeat-count": "1"
+													}
+												}
+											],
+											"sid": 409177859034021
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-playing",
+											"objectClass": "NENE_HEAD",
+											"sid": 532727934792156,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"dance\""
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-angle",
+											"objectClass": "NENE_HEAD",
+											"sid": 607116284198708,
+											"parameters": {
+												"angle": "90"
+											}
+										}
+									],
+									"sid": 118752881054471
+								}
+							]
+						}
+					],
+					"sid": 278758958034815
+				}
+			],
+			"sid": 355361409795671
+		}
+	],
+	"sid": 977249408129824
+}

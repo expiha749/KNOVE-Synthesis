@@ -1,0 +1,16 @@
+{
+	"name": "percentage",
+	"plugin-id": "Text",
+	"sid": 447784678769558,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 658619661190989
+		}
+	],
+	"effectTypes": []
+}

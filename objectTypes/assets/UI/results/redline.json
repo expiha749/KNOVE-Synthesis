@@ -1,0 +1,29 @@
+{
+	"name": "redline",
+	"plugin-id": "TiledBg",
+	"sid": 646301737846440,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 982486369890336
+		}
+	],
+	"effectTypes": [],
+	"image": {
+		"width": 14,
+		"height": 1,
+		"originX": 0.5,
+		"originY": 0.5,
+		"originalSource": "",
+		"exportFormat": "lossless",
+		"exportQuality": 0.8,
+		"fileType": "image/png",
+		"imageSpriteId": 1183231,
+		"useCollisionPoly": true,
+		"tag": ""
+	}
+}

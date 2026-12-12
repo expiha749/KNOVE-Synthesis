@@ -1,0 +1,1234 @@
+{
+	"name": "SCORE",
+	"events": [
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "comboCounting",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-signal",
+							"objectClass": "System",
+							"sid": 263885846715160,
+							"parameters": {
+								"tag": "\"addToCombo\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 715248181199743,
+							"parameters": {
+								"variable": "combo",
+								"value": "1"
+							}
+						}
+					],
+					"sid": 963512192176663,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 855804558807528,
+									"parameters": {
+										"variable": "combo",
+										"comparison": 4,
+										"value": "9"
+									}
+								}
+							],
+							"actions": [
+								{
+									"customAction": "Showw",
+									"objectClass": "comboNums",
+									"sid": 897127870058471
+								}
+							],
+							"sid": 224740550297531
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-signal",
+							"objectClass": "System",
+							"sid": 243473396544432,
+							"parameters": {
+								"tag": "\"resetCombo\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 851036134226737,
+							"parameters": {
+								"variable": "combo",
+								"value": "0"
+							}
+						},
+						{
+							"customAction": "Showw",
+							"objectClass": "comboNums",
+							"sid": 726980773824860
+						}
+					],
+					"sid": 870704868185365
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-signal",
+							"objectClass": "System",
+							"sid": 431753559074022,
+							"parameters": {
+								"tag": "\"setUpOptions\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-y",
+							"objectClass": "comboNums",
+							"sid": 426184239941339,
+							"parameters": {
+								"y": "optionsDictionary.Get(\"comboPosY\")"
+							}
+						},
+						{
+							"id": "set-x",
+							"objectClass": "comboNums",
+							"sid": 701866800388129,
+							"parameters": {
+								"x": "optionsDictionary.Get(\"comboPosX\")"
+							}
+						}
+					],
+					"sid": 597785142490247
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-opacity",
+							"objectClass": "combo",
+							"sid": 632348506922291,
+							"parameters": {
+								"comparison": 0,
+								"opacity": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation-frame",
+							"objectClass": "combo",
+							"sid": 988487519612135,
+							"parameters": {
+								"frame-number": "floor(combo / 100)"
+							}
+						}
+					],
+					"sid": 252640174606264
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-tweens-finished",
+							"objectClass": "combo",
+							"sid": 429566880938096,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"shake\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-position",
+							"objectClass": "combo",
+							"sid": 585777649716420,
+							"parameters": {
+								"x": "928",
+								"y": "432"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 590492149976299,
+							"parameters": {
+								"seconds": "0.6",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "combo",
+							"sid": 192242950083387,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "0",
+								"time": "0.6",
+								"ease": "easeoutcubic",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						}
+					],
+					"sid": 577673707593670
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 635696379781109,
+							"parameters": {
+								"variable": "songHasStarted"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 392544783689851,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-signal",
+									"objectClass": "System",
+									"sid": 229674780979195,
+									"parameters": {
+										"tag": "\"coolCombo\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "tween-two-properties",
+									"objectClass": "combo",
+									"sid": 106334050281322,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"shake\"",
+										"property": "position",
+										"end-x": "Self.X + random(-10,10)",
+										"end-y": "Self.Y + random(-10,10)",
+										"time": "dt",
+										"ease": "noease",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "10"
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "combo",
+									"sid": 210512941654907,
+									"parameters": {
+										"opacity": "100"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Áudio",
+									"sid": 834878518767626,
+									"parameters": {
+										"audio-file": {
+											"path": "sounds/gameplay/uprating"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "choose(-50,50)",
+										"tag-optional": "\"combo\""
+									}
+								},
+								{
+									"id": "set-playback-rate",
+									"objectClass": "Áudio",
+									"sid": 397363608322003,
+									"parameters": {
+										"tag": "\"combo\"",
+										"playback-rate": "1 + (floor(combo / 100) / 20)"
+									}
+								}
+							],
+							"sid": 730313611488914
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 360242965596910,
+									"parameters": {
+										"variable": "combo",
+										"comparison": 0,
+										"value": "50"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 711740633508909,
+									"parameters": {
+										"first-value": "combo % 100",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 915299387632958,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 582348429899749
+										},
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 926470058010614,
+											"parameters": {
+												"variable": "combo",
+												"comparison": 3,
+												"value": "1000"
+											}
+										},
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 242330317280633,
+											"parameters": {
+												"variable": "combo",
+												"comparison": 5,
+												"value": "50"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "signal",
+											"objectClass": "System",
+											"sid": 822509635970848,
+											"parameters": {
+												"tag": "\"coolCombo\""
+											}
+										}
+									],
+									"sid": 940408789490306
+								}
+							],
+							"isOrBlock": true
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 501060839138376,
+									"parameters": {
+										"variable": "combo",
+										"comparison": 5,
+										"value": "200"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 996373260267771
+								}
+							],
+							"actions": [
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 491535162523777,
+									"parameters": {
+										"variable": "rainbowNotes",
+										"value": "true"
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 322480429698956,
+									"parameters": {
+										"object-to-create": "Flash",
+										"layer": "\"L_HUD\"",
+										"x": "0",
+										"y": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								}
+							],
+							"sid": 312326580427803
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 374655290876462,
+									"parameters": {
+										"variable": "rainbowNotes"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 520496858017746,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-x-seconds",
+											"objectClass": "System",
+											"sid": 955713269226123,
+											"parameters": {
+												"interval-seconds": "0.07"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 174036275648685,
+											"parameters": {
+												"variable": "noteColorRainbow",
+												"value": "noteColorRainbow < 100 ? noteColorRainbow + 1 : 0"
+											}
+										}
+									],
+									"sid": 689529799721696
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 654988192918493
+										}
+									],
+									"actions": [
+										{
+											"id": "play",
+											"objectClass": "Áudio",
+											"sid": 792430781884998,
+											"parameters": {
+												"audio-file": {
+													"path": "sounds/gameplay/rainbow"
+												},
+												"loop": "not-looping",
+												"volume": "-5",
+												"stereo-pan": "0",
+												"tag-optional": "\"\""
+											}
+										},
+										{
+											"id": "set-animation-frame",
+											"objectClass": "playerNotes",
+											"sid": 426706627321714,
+											"parameters": {
+												"frame-number": "1"
+											}
+										}
+									],
+									"sid": 688680300908942
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-tick",
+											"objectClass": "System",
+											"sid": 290582347912617
+										}
+									],
+									"actions": [
+										{
+											"id": "set-effect-parameter",
+											"objectClass": "playerNotes",
+											"sid": 639898737474315,
+											"parameters": {
+												"effect": "\"AdjustHSL\"",
+												"parameter-index": "0",
+												"value": "noteColorRainbow"
+											}
+										},
+										{
+											"id": "set-effect-parameter",
+											"objectClass": "playerHold",
+											"sid": 448418672892055,
+											"parameters": {
+												"effect": "\"AdjustHSL\"",
+												"parameter-index": "0",
+												"value": "noteColorRainbow + Self.baseHue"
+											}
+										},
+										{
+											"id": "set-effect-parameter",
+											"objectClass": "flame",
+											"sid": 181434049691268,
+											"parameters": {
+												"effect": "\"AdjustHSL\"",
+												"parameter-index": "0",
+												"value": "noteColorRainbow + 48"
+											}
+										}
+									],
+									"sid": 156021022258738,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-animation-frame",
+													"objectClass": "playerStrumsSprite",
+													"sid": 241297948872499,
+													"parameters": {
+														"comparison": 0,
+														"number": "0"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-effect-parameter",
+													"objectClass": "playerStrumsSprite",
+													"sid": 315572171567627,
+													"parameters": {
+														"effect": "\"AdjustHSL\"",
+														"parameter-index": "0",
+														"value": "noteColorRainbow + Self.baseHue"
+													}
+												}
+											],
+											"sid": 856679463429562
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-animation-frame",
+													"objectClass": "playerStrumsSprite",
+													"sid": 444236247990066,
+													"parameters": {
+														"comparison": 1,
+														"number": "0"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-effect-parameter",
+													"objectClass": "playerStrumsSprite",
+													"sid": 822509215766461,
+													"parameters": {
+														"effect": "\"AdjustHSL\"",
+														"parameter-index": "0",
+														"value": "0"
+													}
+												}
+											],
+											"sid": 252125656772912
+										}
+									]
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 748995495879942,
+									"parameters": {
+										"variable": "rainbowNotes"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 839220077966874,
+									"parameters": {
+										"variable": "combo",
+										"comparison": 2,
+										"value": "200"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 577926682299699
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 438485293234036,
+									"parameters": {
+										"object-to-create": "Flash",
+										"layer": "\"L_HUD\"",
+										"x": "0",
+										"y": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 783769966679124,
+									"parameters": {
+										"variable": "rainbowNotes",
+										"value": "false"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Áudio",
+									"sid": 774563266128957,
+									"parameters": {
+										"audio-file": {
+											"path": "sounds/gameplay/downrating"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "choose(-50,50)",
+										"tag-optional": "\"\""
+									}
+								},
+								{
+									"id": "set-effect-parameter",
+									"objectClass": "playerNotes",
+									"sid": 907088672695966,
+									"parameters": {
+										"effect": "\"AdjustHSL\"",
+										"parameter-index": "0",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-effect-parameter",
+									"objectClass": "playerHold",
+									"sid": 416678402069365,
+									"parameters": {
+										"effect": "\"AdjustHSL\"",
+										"parameter-index": "0",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-effect-parameter",
+									"objectClass": "playerStrumsSprite",
+									"sid": 494785868883446,
+									"parameters": {
+										"effect": "\"AdjustHSL\"",
+										"parameter-index": "0",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-effect-parameter",
+									"objectClass": "flame",
+									"sid": 730924727919106,
+									"parameters": {
+										"effect": "\"AdjustHSL\"",
+										"parameter-index": "0",
+										"value": "Self.baseHue"
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "playerNotes",
+									"sid": 923729627801380,
+									"parameters": {
+										"frame-number": "0"
+									}
+								}
+							],
+							"sid": 923272435751834
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-signal",
+							"objectClass": "System",
+							"sid": 612695747796420,
+							"parameters": {
+								"tag": "\"endSong\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 547842980001266,
+							"parameters": {
+								"variable": "clearPercentage",
+								"value": "clamp(((perfect + neat + great - okay - bad - terrible - miss) / totalNotes),0,1)"
+							}
+						}
+					],
+					"sid": 821157594433257
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 915925314970674,
+							"parameters": {
+								"variable": "combo",
+								"comparison": 4,
+								"value": "maxCombo"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 472109641325986,
+							"parameters": {
+								"variable": "maxCombo",
+								"value": "combo"
+							}
+						}
+					],
+					"sid": 990980514755772
+				},
+				{
+					"aceType": "action",
+					"aceName": "Showw",
+					"objectClass": "comboNums",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "custom-ace-block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "comboNums",
+							"sid": 113249120942677,
+							"parameters": {
+								"text": "combo"
+							}
+						},
+						{
+							"id": "set-y",
+							"objectClass": "comboNums",
+							"sid": 748225559563191,
+							"parameters": {
+								"y": "optionsDictionary.Get(\"comboPosY\")"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "comboNums",
+							"sid": 275942697831092,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetY",
+								"end-value": "optionsDictionary.Get(\"comboPosY\") + 20",
+								"time": "0.3",
+								"ease": "easeincubic",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "restart-fade",
+							"objectClass": "comboNums",
+							"sid": 240188980547922,
+							"behaviorType": "Fade"
+						}
+					],
+					"sid": 925828092671046
+				}
+			],
+			"sid": 650096337905880
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "score",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "variable",
+					"name": "perfectScore",
+					"type": "number",
+					"initialValue": "500",
+					"comment": "",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 579794772689608
+				},
+				{
+					"eventType": "variable",
+					"name": "neatScore",
+					"type": "number",
+					"initialValue": "350",
+					"comment": "",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 166731337914019
+				},
+				{
+					"eventType": "variable",
+					"name": "greatScore",
+					"type": "number",
+					"initialValue": "200",
+					"comment": "",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 930555763501178
+				},
+				{
+					"eventType": "variable",
+					"name": "okayScore",
+					"type": "number",
+					"initialValue": "100",
+					"comment": "",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 692936485667229
+				},
+				{
+					"eventType": "variable",
+					"name": "badScore",
+					"type": "number",
+					"initialValue": "50",
+					"comment": "",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 205695376229218
+				},
+				{
+					"eventType": "variable",
+					"name": "terribleScore",
+					"type": "number",
+					"initialValue": "10",
+					"comment": "",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 886912658267260
+				},
+				{
+					"eventType": "variable",
+					"name": "missScore",
+					"type": "number",
+					"initialValue": "10",
+					"comment": "remove this value from score",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 151446668716366
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-signal",
+							"objectClass": "System",
+							"sid": 916344728820840,
+							"parameters": {
+								"tag": "\"scorePerfect\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 215592511737748,
+							"parameters": {
+								"variable": "score",
+								"value": "perfectScore"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "scoreText",
+							"sid": 415760727408886,
+							"parameters": {
+								"text": "\"Score: \" & score"
+							}
+						}
+					],
+					"sid": 109697154819556
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-signal",
+							"objectClass": "System",
+							"sid": 779494555998635,
+							"parameters": {
+								"tag": "\"scoreNeat\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 961825650930862,
+							"parameters": {
+								"variable": "score",
+								"value": "neatScore"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "scoreText",
+							"sid": 728519211536935,
+							"parameters": {
+								"text": "\"Score: \" & score"
+							}
+						}
+					],
+					"sid": 727298482873150
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-signal",
+							"objectClass": "System",
+							"sid": 986646783398337,
+							"parameters": {
+								"tag": "\"scoreGreat\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 281556990700757,
+							"parameters": {
+								"variable": "score",
+								"value": "greatScore"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "scoreText",
+							"sid": 497546388773518,
+							"parameters": {
+								"text": "\"Score: \" & score"
+							}
+						}
+					],
+					"sid": 225378477821497
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-signal",
+							"objectClass": "System",
+							"sid": 158906891855202,
+							"parameters": {
+								"tag": "\"scoreOkay\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 101142242677635,
+							"parameters": {
+								"variable": "score",
+								"value": "okayScore"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "scoreText",
+							"sid": 659295533051148,
+							"parameters": {
+								"text": "\"Score: \" & score"
+							}
+						}
+					],
+					"sid": 468280255261332
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-signal",
+							"objectClass": "System",
+							"sid": 529533864576628,
+							"parameters": {
+								"tag": "\"scoreBad\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 564010679906107,
+							"parameters": {
+								"variable": "score",
+								"value": "badScore"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "scoreText",
+							"sid": 355212133004960,
+							"parameters": {
+								"text": "\"Score: \" & score"
+							}
+						}
+					],
+					"sid": 710346689714520
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-signal",
+							"objectClass": "System",
+							"sid": 103993335030334,
+							"parameters": {
+								"tag": "\"scoreTerrible\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 933841015426282,
+							"parameters": {
+								"variable": "score",
+								"value": "terribleScore"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "scoreText",
+							"sid": 506710511625988,
+							"parameters": {
+								"text": "\"Score: \" & score"
+							}
+						}
+					],
+					"sid": 205397136136574
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-signal",
+							"objectClass": "System",
+							"sid": 849855056690068,
+							"parameters": {
+								"tag": "\"scoreMiss\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "subtract-from-eventvar",
+							"objectClass": "System",
+							"sid": 138379378196583,
+							"parameters": {
+								"variable": "score",
+								"value": "missScore"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "scoreText",
+							"sid": 937400440790466,
+							"parameters": {
+								"text": "\"Score: \" & score"
+							}
+						}
+					],
+					"sid": 763621372947634
+				},
+				{
+					"functionName": "resetScore",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 372923514679853,
+							"parameters": {
+								"variable": "combo",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 805164259798263,
+							"parameters": {
+								"variable": "perfect",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 849713771775399,
+							"parameters": {
+								"variable": "great",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 590144277837743,
+							"parameters": {
+								"variable": "okay",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 704557813457571,
+							"parameters": {
+								"variable": "bad",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 231888022848933,
+							"parameters": {
+								"variable": "terrible",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 810945379260064,
+							"parameters": {
+								"variable": "miss",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 451878026317861,
+							"parameters": {
+								"variable": "score",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 366487550401353,
+							"parameters": {
+								"variable": "health",
+								"value": "50"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 536544810147294,
+							"parameters": {
+								"variable": "totalNotes",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 234673862266548,
+							"parameters": {
+								"variable": "maxCombo",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 127517690285305,
+							"parameters": {
+								"variable": "rainbowNotes",
+								"value": "false"
+							}
+						}
+					],
+					"sid": 353189354691089
+				}
+			],
+			"sid": 813625453136613
+		}
+	],
+	"sid": 895944856205065
+}

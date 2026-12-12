@@ -1,0 +1,582 @@
+{
+	"name": "STICKER_TRANSITION",
+	"events": [
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "stickers",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 139638294388760
+						}
+					],
+					"actions": [],
+					"sid": 803812138858838,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 228236559228493,
+									"parameters": {
+										"variable": "willTransition"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "stickerTransition",
+									"sid": 296095229663365
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 335984473606332,
+									"parameters": {
+										"seconds": "0.001",
+										"use-timescale": true
+									}
+								},
+								{
+									"callFunction": "killStickers",
+									"sid": 115996558336177
+								}
+							],
+							"sid": 585671767154976
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-created",
+							"objectClass": "sticker",
+							"sid": 463064751712820
+						}
+					],
+					"actions": [],
+					"sid": 643667424129095,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 434673612350214,
+									"parameters": {
+										"variable": "willTransition"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "sticker",
+									"sid": 186808810619548,
+									"parameters": {
+										"instance-variable": "idX",
+										"value": "loopindex(\"col\")"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "sticker",
+									"sid": 926267152225027,
+									"parameters": {
+										"instance-variable": "idY",
+										"value": "loopindex(\"lin\")"
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "sticker",
+									"sid": 831084202837430,
+									"parameters": {
+										"frame-number": "int(random(0,Self.AnimationFrameCount))"
+									}
+								},
+								{
+									"id": "set-angle",
+									"objectClass": "sticker",
+									"sid": 459396200432396,
+									"parameters": {
+										"angle": "int(random(-60,60))"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "sticker",
+									"sid": 228498701963000,
+									"parameters": {
+										"instance-variable": "order",
+										"value": "choose(0,1,2)"
+									}
+								},
+								{
+									"id": "set-at-xyz",
+									"objectClass": "stickerArray",
+									"sid": 585621736843732,
+									"parameters": {
+										"x": "sticker.idX",
+										"y": "sticker.idY",
+										"z": "1",
+										"value": "sticker.AnimationFrame"
+									}
+								},
+								{
+									"id": "set-at-xyz",
+									"objectClass": "stickerArray",
+									"sid": 886924392328495,
+									"parameters": {
+										"x": "sticker.idX",
+										"y": "sticker.idY",
+										"z": "2",
+										"value": "sticker.Angle"
+									}
+								},
+								{
+									"id": "set-at-xyz",
+									"objectClass": "stickerArray",
+									"sid": 687674829454301,
+									"parameters": {
+										"x": "sticker.idX",
+										"y": "sticker.idY",
+										"z": "3",
+										"value": "sticker.order"
+									}
+								},
+								{
+									"id": "set-visible",
+									"objectClass": "sticker",
+									"sid": 801356445968777,
+									"parameters": {
+										"visibility": "invisible"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 495500360220590,
+									"parameters": {
+										"seconds": "random(0.01,0.8)",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 567297592726259,
+									"parameters": {
+										"variable": "stickerCount",
+										"value": "1"
+									}
+								},
+								{
+									"id": "stop",
+									"objectClass": "Áudio",
+									"sid": 263992528965665,
+									"parameters": {
+										"tag": "\"key\""
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Áudio",
+									"sid": 621767785707630,
+									"parameters": {
+										"audio-file": {
+											"path": "sounds/stickers/sticker"
+										},
+										"loop": "not-looping",
+										"volume": "-10",
+										"stereo-pan": "random(-20,20)",
+										"tag-optional": "\"key\""
+									}
+								},
+								{
+									"id": "set-playback-rate",
+									"objectClass": "Áudio",
+									"sid": 589894603676981,
+									"parameters": {
+										"tag": "\"key\"",
+										"playback-rate": "stickerCount / 100 + 0.5"
+									}
+								},
+								{
+									"id": "set-visible",
+									"objectClass": "sticker",
+									"sid": 537374395629547,
+									"parameters": {
+										"visibility": "visible"
+									}
+								},
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 549825571956806,
+									"parameters": {
+										"variable": "willTransition",
+										"value": "true"
+									}
+								},
+								{
+									"id": "set-size",
+									"objectClass": "sticker",
+									"sid": 276890151935650,
+									"parameters": {
+										"width": "386",
+										"height": "386"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "sticker",
+									"sid": 312394724746493,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "size",
+										"end-x": "326",
+										"end-y": "326",
+										"time": "0.1",
+										"ease": "easeoutback",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 345320336749507
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 747752592346401,
+									"parameters": {
+										"variable": "willTransition"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "sticker",
+									"sid": 833211675248948,
+									"parameters": {
+										"frame-number": "stickerArray.at(loopindex(\"col\"),loopindex(\"lin\"),1)"
+									}
+								},
+								{
+									"id": "set-angle",
+									"objectClass": "sticker",
+									"sid": 484840277333728,
+									"parameters": {
+										"angle": "stickerArray.at(loopindex(\"col\"),loopindex(\"lin\"),2)"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "sticker",
+									"sid": 872880636953599,
+									"parameters": {
+										"instance-variable": "order",
+										"value": "stickerArray.at(loopindex(\"col\"),loopindex(\"lin\"),3)"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 291650525722639,
+									"parameters": {
+										"seconds": "random(0.01,0.6)",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "subtract-from-eventvar",
+									"objectClass": "System",
+									"sid": 256150652234234,
+									"parameters": {
+										"variable": "stickerCount",
+										"value": "1"
+									}
+								},
+								{
+									"id": "stop",
+									"objectClass": "Áudio",
+									"sid": 562670716085755,
+									"parameters": {
+										"tag": "\"key\""
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Áudio",
+									"sid": 246885610365729,
+									"parameters": {
+										"audio-file": {
+											"path": "sounds/stickers/ripsticker"
+										},
+										"loop": "not-looping",
+										"volume": "-10",
+										"stereo-pan": "random(-20,20)",
+										"tag-optional": "\"key\""
+									}
+								},
+								{
+									"id": "set-playback-rate",
+									"objectClass": "Áudio",
+									"sid": 120529034271260,
+									"parameters": {
+										"tag": "\"key\"",
+										"playback-rate": "stickerCount / 100 + 0.5"
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "sticker",
+									"sid": 717205740282391,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetWidth",
+										"end-value": "Self.Width * -1.3",
+										"time": "0.4",
+										"ease": "easeincubic",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "sticker",
+									"sid": 843784442315733,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetX",
+										"end-value": "Self.X - 1680",
+										"time": "0.3",
+										"ease": "easeincubic",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 214528469758724
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 505415098485758,
+									"parameters": {
+										"seconds": "0.001",
+										"use-timescale": true
+									}
+								}
+							],
+							"sid": 147584067182510,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "sticker",
+											"sid": 293724128081984,
+											"parameters": {
+												"instance-variable": "order",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "move-to-top",
+											"objectClass": "sticker",
+											"sid": 377975901702289
+										}
+									],
+									"sid": 479894607173367
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "sticker",
+											"sid": 229205336089375,
+											"parameters": {
+												"instance-variable": "order",
+												"comparison": 0,
+												"value": "2"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "move-to-bottom",
+											"objectClass": "sticker",
+											"sid": 233622332662979
+										}
+									],
+									"sid": 229886394784678
+								}
+							],
+							"isOrBlock": true
+						}
+					]
+				},
+				{
+					"functionName": "stickerTransition",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 702387905091720,
+							"parameters": {
+								"variable": "canChangeLayout",
+								"value": "false"
+							}
+						}
+					],
+					"sid": 913839004174358,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "for",
+									"objectClass": "System",
+									"sid": 330656376064210,
+									"parameters": {
+										"name": "\"col\"",
+										"start-index": "0",
+										"end-index": "14"
+									}
+								},
+								{
+									"id": "for",
+									"objectClass": "System",
+									"sid": 167856742528532,
+									"parameters": {
+										"name": "\"lin\"",
+										"start-index": "0",
+										"end-index": "6"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 885163656155892,
+									"parameters": {
+										"object-to-create": "sticker",
+										"layer": "\"L_TRANSITION\"",
+										"x": "loopindex(\"col\") * 100",
+										"y": "loopindex(\"lin\") * 120",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-at-xyz",
+									"objectClass": "stickerArray",
+									"sid": 709547045531738,
+									"parameters": {
+										"x": "loopindex(\"col\")",
+										"y": "loopindex(\"lin\")",
+										"z": "0",
+										"value": "1"
+									}
+								}
+							],
+							"sid": 659255979227533
+						}
+					]
+				},
+				{
+					"functionName": "killStickers",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 527719171516032,
+							"parameters": {
+								"variable": "willTransition",
+								"value": "false"
+							}
+						},
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 713435325196749,
+							"parameters": {
+								"variable": "canChangeLayout",
+								"value": "true"
+							}
+						}
+					],
+					"sid": 262687819645377
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-on-screen",
+							"objectClass": "sticker",
+							"sid": 908688305761718,
+							"isInverted": true
+						}
+					],
+					"actions": [],
+					"sid": 604663628129368
+				}
+			],
+			"sid": 805453873842990
+		}
+	],
+	"sid": 824200597512582
+}

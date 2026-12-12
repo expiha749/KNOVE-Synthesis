@@ -1,0 +1,14 @@
+{
+  "songName": "Pico Erect",
+  "artist": "Kawai Sprite (feat. Saruky)",
+  "playData": {
+    "characters": {
+      "player": "BOYFRIEND",
+      "companion": "GIRLFRIEND",
+      "opponent": "PICO"
+    },
+    "stage": "phillyTrainErect"
+  },
+  "bpm": 162,
+  "zoomPercentage": 0.7
+}

@@ -1,0 +1,27 @@
+{
+    "c2dictionary": true,
+    "data": {
+        "inputLeft": 90,
+        "inputDown": 88,
+        "inputUp": 188,
+        "inputRight": 190,
+        "inputReset": 82,
+        "inputAccept": 13,
+        "inputBack": 27,
+        "inputLeft2": 37,
+        "inputDown2": 40,
+        "inputUp2": 38,
+        "inputRight2": 39,
+        "masterVolume": -20,
+        "noteOffset": 30,
+        "ratingPosX": 500,
+        "ratingPosY": 250,
+        "comboPosX": 500,
+        "comboPosY": 312,
+        "downscroll": 0,
+        "practiceMode": 1,
+        "showMs": 0,
+        "inputVolUp": 187,
+        "inputVolDown": 189
+    }
+}

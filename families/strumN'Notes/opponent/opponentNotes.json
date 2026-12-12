@@ -1,0 +1,49 @@
+{
+	"name": "opponentNotes",
+	"plugin-id": "Sprite",
+	"sid": 841461179585952,
+	"instanceVariables": [
+		{
+			"name": "targetX",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 711667869862125
+		},
+		{
+			"name": "strumTime",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 442776967081742
+		},
+		{
+			"name": "canPress",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 357962658003979
+		},
+		{
+			"name": "dir",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 170207121940083
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Bullet",
+			"name": "Projétil",
+			"sid": 803256133744737
+		}
+	],
+	"effectTypes": [],
+	"members": [
+		"note_4",
+		"note_5",
+		"note_6",
+		"note_7"
+	]
+}

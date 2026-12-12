@@ -1,0 +1,27 @@
+{
+	"name": "playerStrumsMask",
+	"plugin-id": "Sprite",
+	"sid": 888586395227587,
+	"instanceVariables": [
+		{
+			"name": "id",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 723166720549717
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [
+		{
+			"effectId": "brightness",
+			"name": "Brilho"
+		}
+	],
+	"members": [
+		"strum_3_mask",
+		"strum_2_mask",
+		"strum_0_mask",
+		"strum_1_mask"
+	]
+}

@@ -1,0 +1,17 @@
+{
+	"name": "Textbox",
+	"plugin-id": "TextBox",
+	"sid": 508965406510747,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "control",
+			"type": "string",
+			"desc": "",
+			"show": true,
+			"sid": 584305428294050
+		}
+	],
+	"behaviorTypes": []
+}

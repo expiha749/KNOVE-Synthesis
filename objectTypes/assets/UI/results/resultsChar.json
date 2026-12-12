@@ -1,0 +1,79 @@
+{
+	"name": "resultsChar",
+	"plugin-id": "Sprite",
+	"sid": 506679828111921,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Sin",
+			"name": "Sine",
+			"sid": 701540630768863
+		},
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 726117410256099
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 728,
+						"height": 721,
+						"originX": 0.38324175824175827,
+						"originY": 0.8072122052704577,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 7752502,
+						"collisionPoly": {
+							"points": [
+								0.6387362637362637,
+								0,
+								0.7005494505494505,
+								0,
+								0.7513736263736264,
+								0.008321775312066574,
+								1,
+								0.18585298196948682,
+								0.9876373626373627,
+								0.23578363384188622,
+								0.6126373626373627,
+								0.9625520110957004,
+								0.375,
+								0.9986130374479889,
+								0.3241758241758242,
+								1,
+								0.1978021978021978,
+								0.9736477115117892,
+								0.04120879120879121,
+								0.6171983356449375,
+								0.042582417582417584,
+								0.2538141470180305,
+								0.4642857142857143,
+								0.03744798890429958
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 775193613458076,
+				"name": "GOOD_BF",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			}
+		],
+		"subfolders": []
+	}
+}

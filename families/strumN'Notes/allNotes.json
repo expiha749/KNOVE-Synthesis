@@ -1,0 +1,18 @@
+{
+	"name": "allNotes",
+	"plugin-id": "Sprite",
+	"sid": 410625602531046,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"members": [
+		"note_0",
+		"note_1",
+		"note_2",
+		"note_3",
+		"note_4",
+		"note_5",
+		"note_6",
+		"note_7"
+	]
+}

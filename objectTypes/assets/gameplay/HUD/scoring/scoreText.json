@@ -1,0 +1,15 @@
+{
+	"name": "scoreText",
+	"plugin-id": "Text",
+	"sid": 219392446466986,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [
+		{
+			"effectId": "skymen_BetterOutline",
+			"name": "BetterOutline"
+		}
+	]
+}

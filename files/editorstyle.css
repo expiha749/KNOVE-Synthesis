@@ -1,0 +1,19 @@
+.chartEditorElement {
+    background-color: deeppink;
+    font-family: Good Old DOS;
+    color: white;
+    text-shadow: 2px solid black;
+
+}
+
+.chartEditorElement:hover {
+    background-color: darkmagenta;
+
+}
+
+#chartEditorSlider {
+    -webkit-appearance: none;
+    appearance: none;
+    background-color: deeppink;
+
+}

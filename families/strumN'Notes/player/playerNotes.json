@@ -1,0 +1,58 @@
+{
+	"name": "playerNotes",
+	"plugin-id": "Sprite",
+	"sid": 606846649483897,
+	"instanceVariables": [
+		{
+			"name": "targetX",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 730622347297151
+		},
+		{
+			"name": "strumTime",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 103820084547183
+		},
+		{
+			"name": "canPress",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 629448496713325
+		},
+		{
+			"name": "dir",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 429596814394285
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Bullet",
+			"name": "Projétil",
+			"sid": 833801109518367
+		}
+	],
+	"effectTypes": [
+		{
+			"effectId": "brightness",
+			"name": "Brightness"
+		},
+		{
+			"effectId": "hsladjust",
+			"name": "AdjustHSL"
+		}
+	],
+	"members": [
+		"note_0",
+		"note_2",
+		"note_3",
+		"note_1"
+	]
+}

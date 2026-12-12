@@ -1,0 +1,29 @@
+{
+	"name": "setasResults",
+	"plugin-id": "TiledBg",
+	"sid": 672573399644219,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 171629441202437
+		}
+	],
+	"effectTypes": [],
+	"image": {
+		"width": 156,
+		"height": 50,
+		"originX": 0.5,
+		"originY": 0.5,
+		"originalSource": "",
+		"exportFormat": "lossless",
+		"exportQuality": 0.8,
+		"fileType": "image/png",
+		"imageSpriteId": 382209,
+		"useCollisionPoly": true,
+		"tag": ""
+	}
+}

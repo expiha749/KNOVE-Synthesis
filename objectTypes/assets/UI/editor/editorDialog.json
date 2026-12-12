@@ -1,0 +1,26 @@
+{
+	"name": "editorDialog",
+	"plugin-id": "Text",
+	"sid": 739333589215719,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Timer",
+			"name": "Cronômetro",
+			"sid": 363358278484127
+		},
+		{
+			"behaviorId": "Tween",
+			"name": "Interpolação",
+			"sid": 941929639167864
+		}
+	],
+	"effectTypes": [
+		{
+			"effectId": "skymen_BetterOutline",
+			"name": "BetterOutline"
+		}
+	]
+}

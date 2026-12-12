@@ -1,0 +1,278 @@
+{
+	"name": "MOUSE",
+	"events": [
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-tick",
+					"objectClass": "System",
+					"sid": 285982094059963
+				}
+			],
+			"actions": [
+				{
+					"id": "set-position",
+					"objectClass": "mousePointer",
+					"sid": 573928167736140,
+					"parameters": {
+						"x": "Mouse.X(\"L_MOUSE\")",
+						"y": "Mouse.Y(\"L_MOUSE\")"
+					}
+				}
+			],
+			"sid": 737658676403255
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-click",
+					"objectClass": "Mouse",
+					"sid": 183785503911085,
+					"parameters": {
+						"mouse-button": "left",
+						"click-type": "clicked"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-size",
+					"objectClass": "mousePointer",
+					"sid": 321404500712134,
+					"parameters": {
+						"width": "16",
+						"height": "18"
+					}
+				},
+				{
+					"id": "play",
+					"objectClass": "Áudio",
+					"sid": 679445591959118,
+					"parameters": {
+						"audio-file": {
+							"path": "sounds/ClickDown"
+						},
+						"loop": "not-looping",
+						"volume": "0",
+						"stereo-pan": "0",
+						"tag-optional": "\"\""
+					}
+				}
+			],
+			"sid": 902822109397322
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-button-released",
+					"objectClass": "Mouse",
+					"sid": 398790040068186,
+					"parameters": {
+						"mouse-button": "left"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "tween-two-properties",
+					"objectClass": "mousePointer",
+					"sid": 321153988878005,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"\"",
+						"property": "size",
+						"end-x": "24",
+						"end-y": "26",
+						"time": "0.15",
+						"ease": "easeoutcubic",
+						"destroy-on-complete": "no",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				},
+				{
+					"id": "play",
+					"objectClass": "Áudio",
+					"sid": 726755987775569,
+					"parameters": {
+						"audio-file": {
+							"path": "sounds/ClickUp"
+						},
+						"loop": "not-looping",
+						"volume": "0",
+						"stereo-pan": "0",
+						"tag-optional": "\"\""
+					}
+				}
+			],
+			"sid": 355480969691124
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "cursor-is-over-object",
+					"objectClass": "Mouse",
+					"sid": 831492371183087,
+					"parameters": {
+						"object": "window"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 752227506285778,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-enabled",
+							"objectClass": "window",
+							"sid": 726243555781425,
+							"behaviorType": "DragDrop"
+						}
+					],
+					"actions": [
+						{
+							"id": "set-visible",
+							"objectClass": "mousePointer",
+							"sid": 198803140555551,
+							"parameters": {
+								"visibility": "invisible"
+							}
+						},
+						{
+							"id": "set-cursor-style2",
+							"objectClass": "Mouse",
+							"sid": 813678267284859,
+							"parameters": {
+								"cursor-style": "move"
+							}
+						}
+					],
+					"sid": 455367235748131
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-enabled",
+							"objectClass": "window",
+							"sid": 903621684299695,
+							"behaviorType": "DragDrop",
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-visible",
+							"objectClass": "mousePointer",
+							"sid": 804267261365045,
+							"parameters": {
+								"visibility": "visible"
+							}
+						},
+						{
+							"id": "set-cursor-style2",
+							"objectClass": "Mouse",
+							"sid": 549797428686614,
+							"parameters": {
+								"cursor-style": "none"
+							}
+						}
+					],
+					"sid": 481116211471746
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "cursor-is-over-object",
+					"objectClass": "Mouse",
+					"sid": 839223023797781,
+					"parameters": {
+						"object": "windowSelectBox"
+					}
+				},
+				{
+					"id": "compare-two-values",
+					"objectClass": "System",
+					"sid": 280203567654331,
+					"parameters": {
+						"first-value": "LayoutName",
+						"comparison": 0,
+						"second-value": "\"CHART_EDITOR_LAYOUT\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-visible",
+					"objectClass": "mousePointer",
+					"sid": 645325869591030,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-cursor-style2",
+					"objectClass": "Mouse",
+					"sid": 276061124576558,
+					"parameters": {
+						"cursor-style": "pointer"
+					}
+				}
+			],
+			"sid": 235248619967665
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "cursor-is-over-object",
+					"objectClass": "Mouse",
+					"sid": 227155572970306,
+					"parameters": {
+						"object": "window"
+					},
+					"isInverted": true
+				},
+				{
+					"id": "cursor-is-over-object",
+					"objectClass": "Mouse",
+					"sid": 168220450169079,
+					"parameters": {
+						"object": "windowSelectBox"
+					},
+					"isInverted": true
+				}
+			],
+			"actions": [
+				{
+					"id": "set-visible",
+					"objectClass": "mousePointer",
+					"sid": 860531279980806,
+					"parameters": {
+						"visibility": "visible"
+					}
+				},
+				{
+					"id": "set-cursor-style2",
+					"objectClass": "Mouse",
+					"sid": 936847187892583,
+					"parameters": {
+						"cursor-style": "none"
+					}
+				}
+			],
+			"sid": 143955513067531
+		}
+	],
+	"sid": 712650062311716
+}

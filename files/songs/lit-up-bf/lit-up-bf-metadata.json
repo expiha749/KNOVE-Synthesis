@@ -1,0 +1,14 @@
+{
+  "songName": "Lit up (BF Mix)",
+  "artist": "Saruky",
+  "playData": {
+    "characters": {
+      "player": "BOYFRIEND",
+      "companion": "GIRLFRIEND",
+      "opponent": "PICO"
+    },
+    "stage": "phillyTrainErect"
+  },
+  "bpm": 176,
+  "zoomPercentage": 0.7
+}

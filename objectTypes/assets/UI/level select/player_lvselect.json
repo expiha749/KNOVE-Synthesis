@@ -1,0 +1,111 @@
+{
+	"name": "player_lvselect",
+	"plugin-id": "Sprite",
+	"sid": 311112161874161,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Sin",
+			"name": "Sine",
+			"sid": 318103778285848
+		},
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 572944200374256
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 500,
+						"height": 500,
+						"originX": 0.5,
+						"originY": 1,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 8710153,
+						"collisionPoly": {
+							"points": [
+								0.286,
+								0.17,
+								0.892,
+								0.306,
+								0.992,
+								0.736,
+								0.894,
+								1,
+								0.17,
+								1,
+								0.064,
+								0.8,
+								0.026,
+								0.636,
+								0.106,
+								0.28,
+								0.152,
+								0.224
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 500,
+						"height": 500,
+						"originX": 0.5,
+						"originY": 1,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 3941210,
+						"collisionPoly": {
+							"points": [
+								0.686,
+								0.058,
+								0.79,
+								0.062,
+								0.864,
+								0.096,
+								0.932,
+								0.412,
+								0.9,
+								1,
+								0.16,
+								0.998,
+								0.04,
+								0.542,
+								0.112,
+								0.312,
+								0.164,
+								0.256,
+								0.236,
+								0.21
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 272267914357587,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			}
+		],
+		"subfolders": []
+	}
+}

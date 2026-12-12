@@ -1,0 +1,56 @@
+{
+	"name": "OPTIMIZATION",
+	"events": [
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-y",
+					"objectClass": "allNotes",
+					"sid": 278311164983062,
+					"parameters": {
+						"comparison": 2,
+						"y-co-ordinate": "720 + (Self.Height / 2)"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-visible",
+					"objectClass": "allNotes",
+					"sid": 614094588705624,
+					"parameters": {
+						"visibility": "visible"
+					}
+				}
+			],
+			"sid": 783237703392005
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-y",
+					"objectClass": "allHolds",
+					"sid": 575734082667730,
+					"parameters": {
+						"comparison": 2,
+						"y-co-ordinate": "720"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-visible",
+					"objectClass": "allHolds",
+					"sid": 195119044827394,
+					"parameters": {
+						"visibility": "visible"
+					}
+				}
+			],
+			"sid": 184384135802598
+		}
+	],
+	"sid": 929144442180496
+}

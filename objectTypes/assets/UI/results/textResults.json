@@ -1,0 +1,16 @@
+{
+	"name": "textResults",
+	"plugin-id": "Text",
+	"sid": 925350958635175,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 545258071864028
+		}
+	],
+	"effectTypes": []
+}

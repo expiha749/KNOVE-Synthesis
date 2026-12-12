@@ -1,0 +1,14 @@
+{
+  "songName": "ALL THE TIME",
+  "artist": "femtanyl",
+  "playData": {
+    "characters": {
+      "player": "BOYFRIEND",
+      "companion": "GIRLFRIEND",
+      "opponent": "PICO"
+    },
+    "stage": "phillyTrainErect"
+  },
+  "bpm": 184,
+  "zoomPercentage": 0.7
+}

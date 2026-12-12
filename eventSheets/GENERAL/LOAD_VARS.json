@@ -1,0 +1,62 @@
+{
+	"name": "LOAD_VARS",
+	"events": [
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-empty",
+					"objectClass": "optionsDictionary",
+					"sid": 788608598376528
+				}
+			],
+			"actions": [
+				{
+					"id": "request-project-file",
+					"objectClass": "AJAX",
+					"sid": 717021261449801,
+					"parameters": {
+						"tag": "\"options\"",
+						"file": {
+							"path": "options.json"
+						}
+					}
+				}
+			],
+			"sid": 401014061493494
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-completed",
+					"objectClass": "AJAX",
+					"sid": 632883402827551,
+					"parameters": {
+						"tag": "\"options\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "load",
+					"objectClass": "optionsDictionary",
+					"sid": 680555504402923,
+					"parameters": {
+						"json": "AJAX.LastData"
+					}
+				},
+				{
+					"id": "set-master-volume",
+					"objectClass": "Áudio",
+					"sid": 935707820725859,
+					"parameters": {
+						"db": "optionsDictionary.get(\"masterVolume\")"
+					}
+				}
+			],
+			"sid": 400629322888029
+		}
+	],
+	"sid": 467885439059164
+}

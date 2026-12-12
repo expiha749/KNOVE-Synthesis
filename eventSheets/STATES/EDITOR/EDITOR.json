@@ -1,0 +1,600 @@
+{
+	"name": "EDITOR",
+	"events": [
+		{
+			"eventType": "include",
+			"includeSheet": "METRONOME"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "MOUSE"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "STICKER_TRANSITION"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "LOAD_VARS"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "GLOBAL"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 423844210547620
+				}
+			],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 824220464338559,
+					"parameters": {
+						"variable": "difficulty",
+						"value": "\"hard\""
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 261468334010213,
+					"parameters": {
+						"variable": "BPM",
+						"value": "150"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 548930775337668,
+					"parameters": {
+						"variable": "sectionDurationMs",
+						"value": "240 / BPM * 1000"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 849421594058629,
+					"parameters": {
+						"variable": "beatDurationMs",
+						"value": "60 / BPM * 1000"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 255290735193471,
+					"parameters": {
+						"variable": "stepDurationMs",
+						"value": "15 / BPM * 1000"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 631070382388327,
+					"parameters": {
+						"variable": "nextBeatPosition",
+						"value": "beatDurationMs"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 307201744609204,
+					"parameters": {
+						"variable": "nextStepPosition",
+						"value": "stepDurationMs"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 397259640470168,
+					"parameters": {
+						"variable": "nextSectionPosition",
+						"value": "sectionDurationMs"
+					}
+				}
+			],
+			"sid": 485521715551703
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Checkerboard",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "CursorChartEd",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "key-is-down",
+									"objectClass": "Teclado",
+									"sid": 749000522628298,
+									"parameters": {
+										"key": 18
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 972226875667299,
+									"parameters": {
+										"variable": "snap",
+										"value": "24"
+									}
+								}
+							],
+							"sid": 894601773571601
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 703593194698611
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 308735039684686,
+									"parameters": {
+										"variable": "snap",
+										"value": "48"
+									}
+								}
+							],
+							"sid": 191811052316915
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "cursor-is-over-object",
+									"objectClass": "Mouse",
+									"sid": 751778175490905,
+									"parameters": {
+										"object": "checkerboard"
+									}
+								},
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 865475547943539,
+									"parameters": {
+										"variable": "previewingSongChartEd"
+									},
+									"isInverted": true
+								},
+								{
+									"id": "key-is-down",
+									"objectClass": "Teclado",
+									"sid": 586312695194280,
+									"parameters": {
+										"key": 17
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "set-visible",
+									"objectClass": "Cursor",
+									"sid": 378229041996012,
+									"parameters": {
+										"visibility": "visible"
+									}
+								}
+							],
+							"sid": 347893215233460,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-dragging",
+											"objectClass": "positionBar",
+											"sid": 955917697345941,
+											"behaviorType": "DragDrop",
+											"isInverted": true
+										},
+										{
+											"id": "is-dragging",
+											"objectClass": "window",
+											"sid": 766281591314390,
+											"behaviorType": "DragDrop",
+											"isInverted": true
+										}
+									],
+									"actions": [],
+									"sid": 349911943778787,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 435733269860175,
+													"parameters": {
+														"first-value": "LayoutName",
+														"comparison": 0,
+														"second-value": "\"CHART_EDITOR_LAYOUT\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-position",
+													"objectClass": "Cursor",
+													"sid": 458800114559815,
+													"parameters": {
+														"x": "round((Mouse.X - 24)/48)*48 - 3",
+														"y": "round((Mouse.Y - 24)/snap)*snap - 3"
+													}
+												}
+											],
+											"sid": 219811236184007
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 743260274904259,
+													"parameters": {
+														"first-value": "LayoutName",
+														"comparison": 0,
+														"second-value": "\"EVENT_EDITOR_LAYOUT\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-position",
+													"objectClass": "Cursor",
+													"sid": 189092292510626,
+													"parameters": {
+														"x": "round((Mouse.X - 24)/snap)*snap - 3",
+														"y": "round((Mouse.Y - 24)/48)*48 - 3"
+													}
+												}
+											],
+											"sid": 775066743884063
+										}
+									]
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "cursor-is-over-object",
+									"objectClass": "Mouse",
+									"sid": 628672494596951,
+									"parameters": {
+										"object": "checkerboard"
+									},
+									"isInverted": true
+								},
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 424754107871317,
+									"parameters": {
+										"variable": "previewingSongChartEd"
+									}
+								},
+								{
+									"id": "key-is-down",
+									"objectClass": "Teclado",
+									"sid": 390772229699720,
+									"parameters": {
+										"key": 17
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-visible",
+									"objectClass": "Cursor",
+									"sid": 340462375737430,
+									"parameters": {
+										"visibility": "invisible"
+									}
+								}
+							],
+							"sid": 260086586549796,
+							"isOrBlock": true
+						}
+					],
+					"sid": 533965127010278
+				}
+			],
+			"sid": 581447626899315
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "F1forHelp",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Teclado",
+							"sid": 323156087232524,
+							"parameters": {
+								"key": 112
+							}
+						},
+						{
+							"id": "layer-is-visible",
+							"objectClass": "System",
+							"sid": 856999542482841,
+							"parameters": {
+								"layer": "\"L_HELP\""
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 271661471920369,
+							"parameters": {
+								"seconds": "dt",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "set-layer-visible",
+							"objectClass": "System",
+							"sid": 769783109435655,
+							"parameters": {
+								"layer": "\"L_HELP\"",
+								"visibility": "visible"
+							}
+						}
+					],
+					"sid": 347930262309020
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Teclado",
+							"sid": 670879103137768,
+							"parameters": {
+								"key": 112
+							}
+						},
+						{
+							"id": "layer-is-visible",
+							"objectClass": "System",
+							"sid": 281362126997719,
+							"parameters": {
+								"layer": "\"L_HELP\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 294660245297347,
+							"parameters": {
+								"seconds": "dt",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "set-layer-visible",
+							"objectClass": "System",
+							"sid": 831504619945794,
+							"parameters": {
+								"layer": "\"L_HELP\"",
+								"visibility": "invisible"
+							}
+						}
+					],
+					"sid": 602506965810456
+				}
+			],
+			"sid": 500436437404365
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Dialog",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"aceType": "action",
+					"aceName": "showText",
+					"objectClass": "editorDialog",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [
+						{
+							"name": "text",
+							"type": "string",
+							"initialValue": "",
+							"comment": "",
+							"sid": 164206065673780
+						}
+					],
+					"eventType": "custom-ace-block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "editorDialog",
+							"sid": 180560415703716,
+							"parameters": {
+								"text": "text"
+							}
+						},
+						{
+							"id": "stop-timer",
+							"objectClass": "editorDialog",
+							"sid": 552543922186999,
+							"behaviorType": "Cronômetro",
+							"parameters": {
+								"tag": "\"show\""
+							}
+						},
+						{
+							"id": "stop-tweens",
+							"objectClass": "editorDialog",
+							"sid": 888220892023566,
+							"behaviorType": "Interpolação",
+							"parameters": {
+								"tags": "\"showw\""
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "editorDialog",
+							"sid": 726314325482950,
+							"parameters": {
+								"opacity": "100"
+							}
+						},
+						{
+							"id": "start-timer",
+							"objectClass": "editorDialog",
+							"sid": 394712157289510,
+							"behaviorType": "Cronômetro",
+							"parameters": {
+								"duration": "2.0",
+								"type": "once",
+								"tag": "\"show\""
+							}
+						}
+					],
+					"sid": 139887592457076
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-timer",
+							"objectClass": "editorDialog",
+							"sid": 434189000213101,
+							"behaviorType": "Cronômetro",
+							"parameters": {
+								"tag": "\"show\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "tween-one-property",
+							"objectClass": "editorDialog",
+							"sid": 752972264618615,
+							"behaviorType": "Interpolação",
+							"parameters": {
+								"tags": "\"showw\"",
+								"property": "offsetOpacity",
+								"end-value": "0",
+								"time": "1",
+								"ease": "easeoutcubic",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						}
+					],
+					"sid": 293543712685492
+				}
+			],
+			"sid": 991367053199893
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "key-is-down",
+					"objectClass": "Teclado",
+					"sid": 254495783856542,
+					"parameters": {
+						"key": 16
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 171606997555623,
+					"parameters": {
+						"variable": "mouseScrollFactor",
+						"value": "480"
+					}
+				}
+			],
+			"sid": 792364673393666
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "key-is-down",
+					"objectClass": "Teclado",
+					"sid": 876566851635847,
+					"parameters": {
+						"key": 16
+					},
+					"isInverted": true
+				}
+			],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 885398269840723,
+					"parameters": {
+						"variable": "mouseScrollFactor",
+						"value": "48"
+					}
+				}
+			],
+			"sid": 268041682536534
+		}
+	],
+	"sid": 848293427291337
+}

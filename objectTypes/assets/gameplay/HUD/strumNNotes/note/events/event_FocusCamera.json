@@ -1,0 +1,74 @@
+{
+	"name": "event_FocusCamera",
+	"plugin-id": "Sprite",
+	"sid": 847344513953288,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "char",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 524264880444934
+		},
+		{
+			"name": "duration",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 247493461141045
+		},
+		{
+			"name": "ease",
+			"type": "string",
+			"desc": "",
+			"show": true,
+			"sid": 552941896205134
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 211,
+						"height": 211,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 5493137,
+						"collisionPoly": {
+							"points": [
+								0.02843601895734597,
+								0,
+								0.9715639810426541,
+								0,
+								0.9715639810426541,
+								1,
+								0.02843601895734597,
+								1
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 951086340922143,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

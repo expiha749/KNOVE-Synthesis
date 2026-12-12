@@ -1,0 +1,288 @@
+{
+	"name": "BOTABOTA_LOGO",
+	"events": [
+		{
+			"eventType": "include",
+			"includeSheet": "STICKER_TRANSITION"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "LOAD_VARS"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "GLOBAL"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 605783313353292
+				}
+			],
+			"actions": [
+				{
+					"id": "play",
+					"objectClass": "Áudio",
+					"sid": 891993129467743,
+					"parameters": {
+						"audio-file": {
+							"path": "botabota intro"
+						},
+						"loop": "not-looping",
+						"volume": "0",
+						"stereo-pan": "0",
+						"tag-optional": "\"intro\""
+					}
+				}
+			],
+			"sid": 837686303415807
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-tag-playing",
+					"objectClass": "Áudio",
+					"sid": 802285452930441,
+					"parameters": {
+						"tag": "\"intro\""
+					}
+				},
+				{
+					"id": "trigger-once-while-true",
+					"objectClass": "System",
+					"sid": 333745026576932
+				}
+			],
+			"actions": [
+				{
+					"id": "set-animation-frame",
+					"objectClass": "munchMunch",
+					"sid": 480278034451450,
+					"parameters": {
+						"frame-number": "1"
+					}
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 170102275215730,
+					"parameters": {
+						"seconds": "0.26548672566",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "set-animation-frame",
+					"objectClass": "munchMunch",
+					"sid": 328928417179760,
+					"parameters": {
+						"frame-number": "2"
+					}
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 324858414234833,
+					"parameters": {
+						"seconds": "0.26548672566",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "set-animation-frame",
+					"objectClass": "munchMunch",
+					"sid": 235025512143924,
+					"parameters": {
+						"frame-number": "3"
+					}
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 825720488734739,
+					"parameters": {
+						"seconds": "0.26548672566",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "set-animation-frame",
+					"objectClass": "munchMunch",
+					"sid": 836164743387819,
+					"parameters": {
+						"frame-number": "4"
+					}
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 344928907776143,
+					"parameters": {
+						"seconds": "0.26548672566",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "destroy",
+					"objectClass": "munchMunch",
+					"sid": 823147163541335
+				},
+				{
+					"id": "set-size",
+					"objectClass": "botabotalogo",
+					"sid": 570836203530625,
+					"parameters": {
+						"width": "746 * 1.2",
+						"height": "265 * 1.2"
+					}
+				},
+				{
+					"id": "tween-two-properties",
+					"objectClass": "botabotalogo",
+					"sid": 165196920304996,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"\"",
+						"property": "size",
+						"end-x": "746",
+						"end-y": "265",
+						"time": "0.26",
+						"ease": "easeoutcubic",
+						"destroy-on-complete": "no",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 216176247383368,
+					"parameters": {
+						"seconds": "0.43",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "set-size",
+					"objectClass": "botabotalogo",
+					"sid": 958603508288169,
+					"parameters": {
+						"width": "746 * 1.2",
+						"height": "265 * 1.2"
+					}
+				},
+				{
+					"id": "tween-two-properties",
+					"objectClass": "botabotalogo",
+					"sid": 468211571227362,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"\"",
+						"property": "size",
+						"end-x": "746",
+						"end-y": "265",
+						"time": "0.26",
+						"ease": "easeoutcubic",
+						"destroy-on-complete": "no",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 637217575858794,
+					"parameters": {
+						"seconds": "1",
+						"use-timescale": true
+					}
+				},
+				{
+					"callFunction": "stickerTransition",
+					"sid": 519203752957530
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 512371893274921,
+					"parameters": {
+						"seconds": "1",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "go-to-layout",
+					"objectClass": "System",
+					"sid": 148115333084410,
+					"parameters": {
+						"layout": "LEVEL_SELECT"
+					}
+				}
+			],
+			"sid": 837998143911345
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-key-code-pressed",
+					"objectClass": "Teclado",
+					"sid": 290387067598328,
+					"parameters": {
+						"keycode": "optionsDictionary.Get(\"inputAccept\")"
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 957959613922789,
+					"parameters": {
+						"variable": "canChangeLayout"
+					}
+				}
+			],
+			"actions": [
+				{
+					"callFunction": "stickerTransition",
+					"sid": 786392632926231
+				},
+				{
+					"id": "fade-volume",
+					"objectClass": "Áudio",
+					"sid": 930529734830279,
+					"parameters": {
+						"tag": "\"intro\"",
+						"db": "-100",
+						"duration": "1",
+						"ending": "stop"
+					}
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 668356297044524,
+					"parameters": {
+						"seconds": "1",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "go-to-layout",
+					"objectClass": "System",
+					"sid": 585916842670998,
+					"parameters": {
+						"layout": "LEVEL_SELECT"
+					}
+				}
+			],
+			"sid": 753061827429508
+		}
+	],
+	"sid": 213312848318897
+}

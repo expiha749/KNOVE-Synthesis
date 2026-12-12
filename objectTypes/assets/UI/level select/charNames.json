@@ -1,0 +1,16 @@
+{
+	"name": "charNames",
+	"plugin-id": "Text",
+	"sid": 507910931232203,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Bullet",
+			"name": "Bullet",
+			"sid": 629153464987814
+		}
+	],
+	"effectTypes": []
+}

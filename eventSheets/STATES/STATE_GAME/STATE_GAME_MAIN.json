@@ -1,0 +1,1947 @@
+{
+	"name": "STATE_GAME_MAIN",
+	"events": [
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "carregamento",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 600205216724673
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 711330707813282,
+							"parameters": {
+								"variable": "componentsFinished",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 940695361671786,
+							"parameters": {
+								"variable": "isOnDeathScreen",
+								"value": "false"
+							}
+						},
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 609234218869633,
+							"parameters": {
+								"variable": "rainbowNotes",
+								"value": "false"
+							}
+						},
+						{
+							"id": "set-layer-background-color",
+							"objectClass": "System",
+							"sid": 349362137699965,
+							"parameters": {
+								"layer": "\"L_DEATHBG\"",
+								"color": "rgbEx(0,0,0)"
+							}
+						},
+						{
+							"id": "load-layout-images",
+							"objectClass": "System",
+							"sid": 987714044337058,
+							"parameters": {
+								"layout": "STATE_GAME_LAYOUT"
+							}
+						},
+						{
+							"id": "request-url",
+							"objectClass": "AJAX",
+							"sid": 866022476300228,
+							"parameters": {
+								"tag": "\"metadata\"",
+								"url": "\"songs/\" & songName & \"/\" & songName & \"-metadata.json\""
+							}
+						},
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 153156027285884,
+							"parameters": {
+								"object-to-create": "comboNums",
+								"layer": "\"L_HUD\"",
+								"x": "optionsDictionary.Get(\"comboPosX\")",
+								"y": "optionsDictionary.Get(\"comboPosY\")",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						}
+					],
+					"sid": 989855508180037
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-completed",
+							"objectClass": "AJAX",
+							"sid": 719441619213881,
+							"parameters": {
+								"tag": "\"metadata\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "parse",
+							"objectClass": "JSON_metadata",
+							"sid": 854043360044985,
+							"parameters": {
+								"data": "AJAX.LastData"
+							}
+						}
+					],
+					"sid": 839692150511400
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-error",
+							"objectClass": "AJAX",
+							"sid": 998005065822542,
+							"parameters": {
+								"tag": "\"metadata\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "alert",
+							"objectClass": "Browser",
+							"sid": 152042741588001,
+							"parameters": {
+								"message": "\"Error while calling \" & songName & \"-metadata.json!\""
+							}
+						},
+						{
+							"id": "go-to-layout",
+							"objectClass": "System",
+							"sid": 617985703338057,
+							"parameters": {
+								"layout": "LEVEL_SELECT"
+							}
+						}
+					],
+					"sid": 609926423491393
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-parse-success",
+							"objectClass": "JSON_metadata",
+							"sid": 293303102569746
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 752263809990795,
+							"parameters": {
+								"variable": "songNameMeta",
+								"value": "JSON_metadata.Get(\"songName\")"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 967615509230923,
+							"parameters": {
+								"variable": "artistMeta",
+								"value": "JSON_metadata.Get(\"artist\")"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 198853532557999,
+							"parameters": {
+								"variable": "playerMeta",
+								"value": "JSON_metadata.Get(\"playData.characters.player\")"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 539551629060884,
+							"parameters": {
+								"variable": "companionMeta",
+								"value": "JSON_metadata.Get(\"playData.characters.companion\")"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 660829606012699,
+							"parameters": {
+								"variable": "opponentMeta",
+								"value": "JSON_metadata.Get(\"playData.characters.opponent\")"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 407776331611754,
+							"parameters": {
+								"variable": "stageMeta",
+								"value": "JSON_metadata.Get(\"playData.stage\")"
+							}
+						},
+						{
+							"id": "signal",
+							"objectClass": "System",
+							"sid": 665670597505984,
+							"parameters": {
+								"tag": "\"setUpSong\""
+							}
+						},
+						{
+							"id": "signal",
+							"objectClass": "System",
+							"sid": 311282011595413,
+							"parameters": {
+								"tag": "\"setUpCharacters\""
+							}
+						}
+					],
+					"sid": 866094118329510
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-parse-error",
+							"objectClass": "JSON_metadata",
+							"sid": 734683197987883
+						}
+					],
+					"actions": [
+						{
+							"id": "alert",
+							"objectClass": "Browser",
+							"sid": 221514427977067,
+							"parameters": {
+								"message": "\"Error while parsing \" & songName & \"-metadata.json!\""
+							}
+						}
+					],
+					"sid": 856766427144346
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-empty",
+							"objectClass": "optionsDictionary",
+							"sid": 613336624997479,
+							"isInverted": true
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 932386797459145
+						}
+					],
+					"actions": [
+						{
+							"id": "signal",
+							"objectClass": "System",
+							"sid": 352551471544468,
+							"parameters": {
+								"tag": "\"setUpOptions\""
+							}
+						}
+					],
+					"sid": 239402258764583
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-signal",
+							"objectClass": "System",
+							"sid": 759459546205474,
+							"parameters": {
+								"tag": "\"setUpOptions\""
+							}
+						}
+					],
+					"actions": [],
+					"sid": 876636281953486,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-value",
+									"objectClass": "optionsDictionary",
+									"sid": 725049103610410,
+									"parameters": {
+										"key": "\"practiceMode\"",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 209796624087941,
+									"parameters": {
+										"variable": "practiceMode",
+										"value": "false"
+									}
+								}
+							],
+							"sid": 643018070645398
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-value",
+									"objectClass": "optionsDictionary",
+									"sid": 967195791110007,
+									"parameters": {
+										"key": "\"practiceMode\"",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 878645279618012,
+									"parameters": {
+										"variable": "practiceMode",
+										"value": "true"
+									}
+								}
+							],
+							"sid": 989177810057367
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-value",
+									"objectClass": "optionsDictionary",
+									"sid": 284224398228553,
+									"parameters": {
+										"key": "\"showMs\"",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-visible",
+									"objectClass": "ms",
+									"sid": 349538153420242,
+									"parameters": {
+										"visibility": "visible"
+									}
+								}
+							],
+							"sid": 439624910950264
+						}
+					]
+				}
+			],
+			"sid": 919111317083626
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "camera",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "targetCamEvent",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"aceType": "action",
+							"aceName": "targetCam",
+							"objectClass": "camera",
+							"functionDescription": "",
+							"functionCategory": "KNOVE",
+							"functionReturnType": "none",
+							"functionCopyPicked": false,
+							"functionIsAsync": false,
+							"functionParameters": [
+								{
+									"name": "camTweenTime",
+									"type": "number",
+									"initialValue": "0",
+									"comment": "",
+									"sid": 625389921510334
+								},
+								{
+									"name": "camEase",
+									"type": "string",
+									"initialValue": "",
+									"comment": "",
+									"sid": 303686348044914
+								},
+								{
+									"name": "targetedChar1",
+									"type": "number",
+									"initialValue": "0",
+									"comment": "",
+									"sid": 431386324872171
+								}
+							],
+							"eventType": "custom-ace-block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "camera",
+									"sid": 292208650736054,
+									"parameters": {
+										"instance-variable": "targetTweenTime",
+										"value": "camTweenTime"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "camera",
+									"sid": 812923238879340,
+									"parameters": {
+										"instance-variable": "targetTweenMode",
+										"value": "camEase"
+									}
+								},
+								{
+									"customAction": "camPan",
+									"objectClass": "camera",
+									"sid": 760491858141864,
+									"parameters": [
+										"targetedChar1"
+									]
+								}
+							],
+							"sid": 959865915482016
+						},
+						{
+							"aceType": "action",
+							"aceName": "camPan",
+							"objectClass": "camera",
+							"functionDescription": "",
+							"functionCategory": "KNOVE",
+							"functionReturnType": "none",
+							"functionCopyPicked": false,
+							"functionIsAsync": false,
+							"functionParameters": [
+								{
+									"name": "targetedChar2",
+									"type": "number",
+									"initialValue": "0",
+									"comment": "",
+									"sid": 815065668096775
+								}
+							],
+							"eventType": "custom-ace-block",
+							"conditions": [
+								{
+									"id": "pick-by-comparison",
+									"objectClass": "System",
+									"sid": 770108527762763,
+									"parameters": {
+										"object": "characters",
+										"expression": "characters.charNum",
+										"comparison": 0,
+										"value": "targetedChar2"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 311624398147050,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 521138569432232,
+											"parameters": {
+												"first-value": "right(camera.targetTweenMode,2)",
+												"comparison": 0,
+												"second-value": "\"In\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "stop-tweens",
+											"objectClass": "camera",
+											"sid": 959931636959939,
+											"behaviorType": "Interpolação",
+											"parameters": {
+												"tags": "\"targetTween\""
+											}
+										},
+										{
+											"id": "tween-two-properties",
+											"objectClass": "camera",
+											"sid": 371155139111832,
+											"behaviorType": "Interpolação",
+											"parameters": {
+												"tags": "\"targetTween\"",
+												"property": "position",
+												"end-x": "characters.ImagePointX(1)",
+												"end-y": "characters.ImagePointY(1)",
+												"time": "Self.targetTweenTime",
+												"ease": "easeincubic",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 860474808522442
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 196571639625438,
+											"parameters": {
+												"first-value": "right(camera.targetTweenMode,5)",
+												"comparison": 0,
+												"second-value": "\"InOut\""
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 753631598997559,
+											"parameters": {
+												"first-value": "right(camera.targetTweenMode,3)",
+												"comparison": 0,
+												"second-value": "\"Out\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "stop-tweens",
+											"objectClass": "camera",
+											"sid": 620732331345573,
+											"behaviorType": "Interpolação",
+											"parameters": {
+												"tags": "\"targetTween\""
+											}
+										},
+										{
+											"id": "tween-two-properties",
+											"objectClass": "camera",
+											"sid": 473292098280537,
+											"behaviorType": "Interpolação",
+											"parameters": {
+												"tags": "\"targetTween\"",
+												"property": "position",
+												"end-x": "characters.ImagePointX(1)",
+												"end-y": "characters.ImagePointY(1)",
+												"time": "Self.targetTweenTime",
+												"ease": "easeoutcubic",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 261581834807339
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 805766527945477,
+											"parameters": {
+												"first-value": "right(camera.targetTweenMode,5)",
+												"comparison": 0,
+												"second-value": "\"InOut\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "stop-tweens",
+											"objectClass": "camera",
+											"sid": 125544568797565,
+											"behaviorType": "Interpolação",
+											"parameters": {
+												"tags": "\"targetTween\""
+											}
+										},
+										{
+											"id": "tween-two-properties",
+											"objectClass": "camera",
+											"sid": 143673496045118,
+											"behaviorType": "Interpolação",
+											"parameters": {
+												"tags": "\"targetTween\"",
+												"property": "position",
+												"end-x": "characters.ImagePointX(1)",
+												"end-y": "characters.ImagePointY(1)",
+												"time": "Self.targetTweenTime",
+												"ease": "easeinoutcubic",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 623759421905434
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "camera",
+											"sid": 863051928630327,
+											"parameters": {
+												"instance-variable": "targetTweenMode",
+												"comparison": 0,
+												"value": "\"CLASSIC\""
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "camera",
+											"sid": 665292098938426,
+											"parameters": {
+												"instance-variable": "targetTweenMode",
+												"comparison": 0,
+												"value": "\"0\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "stop-tweens",
+											"objectClass": "camera",
+											"sid": 736116683642553,
+											"behaviorType": "Interpolação",
+											"parameters": {
+												"tags": "\"targetTween\""
+											}
+										},
+										{
+											"id": "tween-two-properties",
+											"objectClass": "camera",
+											"sid": 696219546394971,
+											"behaviorType": "Interpolação",
+											"parameters": {
+												"tags": "\"targetTween\"",
+												"property": "position",
+												"end-x": "characters.ImagePointX(1)",
+												"end-y": "characters.ImagePointY(1)",
+												"time": "0.7",
+												"ease": "easeoutexpo",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 583784884336942,
+									"isOrBlock": true
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "camera",
+											"sid": 213774613805711,
+											"parameters": {
+												"instance-variable": "targetTweenMode",
+												"comparison": 0,
+												"value": "\"INSTANT\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "stop-tweens",
+											"objectClass": "camera",
+											"sid": 685348032712030,
+											"behaviorType": "Interpolação",
+											"parameters": {
+												"tags": "\"targetTween\""
+											}
+										},
+										{
+											"id": "tween-two-properties",
+											"objectClass": "camera",
+											"sid": 124132642953082,
+											"behaviorType": "Interpolação",
+											"parameters": {
+												"tags": "\"targetTween\"",
+												"property": "position",
+												"end-x": "characters.ImagePointX(1)",
+												"end-y": "characters.ImagePointY(1)",
+												"time": "0",
+												"ease": "default",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 324571112666334
+								}
+							]
+						}
+					],
+					"sid": 705944835485930
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "zoomCamEvent",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"aceType": "action",
+							"aceName": "zoomCam",
+							"objectClass": "camera",
+							"functionDescription": "",
+							"functionCategory": "KNOVE",
+							"functionReturnType": "none",
+							"functionCopyPicked": false,
+							"functionIsAsync": false,
+							"functionParameters": [
+								{
+									"name": "zoomPercentage",
+									"type": "number",
+									"initialValue": "0",
+									"comment": "",
+									"sid": 547987320988722
+								},
+								{
+									"name": "camTweenTime",
+									"type": "number",
+									"initialValue": "0",
+									"comment": "",
+									"sid": 441473434704348
+								},
+								{
+									"name": "camEase",
+									"type": "string",
+									"initialValue": "",
+									"comment": "",
+									"sid": 416844059855185
+								}
+							],
+							"eventType": "custom-ace-block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "camera",
+									"sid": 993843644443724,
+									"parameters": {
+										"instance-variable": "zoomTweenTime",
+										"value": "camTweenTime"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "camera",
+									"sid": 744431368276466,
+									"parameters": {
+										"instance-variable": "zoomTweenMode",
+										"value": "camEase"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "camera",
+									"sid": 240438051665993,
+									"parameters": {
+										"instance-variable": "zoomPercentage",
+										"value": "zoomPercentage"
+									}
+								},
+								{
+									"id": "signal",
+									"objectClass": "System",
+									"sid": 951586306309807,
+									"parameters": {
+										"tag": "\"zoomCamera\""
+									}
+								}
+							],
+							"sid": 504115860440283
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-signal",
+									"objectClass": "System",
+									"sid": 893268368046769,
+									"parameters": {
+										"tag": "\"zoomCamera\""
+									}
+								}
+							],
+							"actions": [],
+							"sid": 533811035139344,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 499718414516305,
+											"parameters": {
+												"first-value": "right(camera.zoomTweenMode,2)",
+												"comparison": 0,
+												"second-value": "\"In\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "stop-tweens",
+											"objectClass": "camera",
+											"sid": 285659493252062,
+											"behaviorType": "Interpolação",
+											"parameters": {
+												"tags": "\"zoom\""
+											}
+										},
+										{
+											"id": "tween-value",
+											"objectClass": "camera",
+											"sid": 825256849921621,
+											"behaviorType": "Interpolação",
+											"parameters": {
+												"tags": "\"zoom\"",
+												"start-value": "LayerScale(\"L_GAME\")",
+												"end-value": "Self.zoomPercentage",
+												"time": "Self.zoomTweenTime",
+												"ease": "easeincubic",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 467041560919737
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 270110663811711,
+											"parameters": {
+												"first-value": "right(camera.zoomTweenMode,5)",
+												"comparison": 0,
+												"second-value": "\"InOut\""
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 802887078684446,
+											"parameters": {
+												"first-value": "right(camera.zoomTweenMode,3)",
+												"comparison": 0,
+												"second-value": "\"Out\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "stop-tweens",
+											"objectClass": "camera",
+											"sid": 951976546411298,
+											"behaviorType": "Interpolação",
+											"parameters": {
+												"tags": "\"zoom\""
+											}
+										},
+										{
+											"id": "tween-value",
+											"objectClass": "camera",
+											"sid": 392273425392162,
+											"behaviorType": "Interpolação",
+											"parameters": {
+												"tags": "\"zoom\"",
+												"start-value": "LayerScale(\"L_GAME\")",
+												"end-value": "Self.zoomPercentage",
+												"time": "Self.zoomTweenTime",
+												"ease": "easeoutcubic",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 167121182119905
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 869454555702957,
+											"parameters": {
+												"first-value": "right(camera.zoomTweenMode,5)",
+												"comparison": 0,
+												"second-value": "\"InOut\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "stop-tweens",
+											"objectClass": "camera",
+											"sid": 929730260709170,
+											"behaviorType": "Interpolação",
+											"parameters": {
+												"tags": "\"zoom\""
+											}
+										},
+										{
+											"id": "tween-value",
+											"objectClass": "camera",
+											"sid": 125913928188546,
+											"behaviorType": "Interpolação",
+											"parameters": {
+												"tags": "\"zoom\"",
+												"start-value": "LayerScale(\"L_GAME\")",
+												"end-value": "Self.zoomPercentage",
+												"time": "Self.zoomTweenTime",
+												"ease": "easeinoutcubic",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 981792392715640
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "camera",
+											"sid": 209850113132451,
+											"parameters": {
+												"instance-variable": "zoomTweenMode",
+												"comparison": 0,
+												"value": "\"CLASSIC\""
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "camera",
+											"sid": 687915555615267,
+											"parameters": {
+												"instance-variable": "zoomTweenMode",
+												"comparison": 0,
+												"value": "\"0\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "stop-tweens",
+											"objectClass": "camera",
+											"sid": 829595041777349,
+											"behaviorType": "Interpolação",
+											"parameters": {
+												"tags": "\"zoom\""
+											}
+										},
+										{
+											"id": "tween-value",
+											"objectClass": "camera",
+											"sid": 713649400084995,
+											"behaviorType": "Interpolação",
+											"parameters": {
+												"tags": "\"zoom\"",
+												"start-value": "LayerScale(\"L_GAME\")",
+												"end-value": "Self.zoomPercentage",
+												"time": "0.7",
+												"ease": "easeoutcubic",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 154846093251938,
+									"isOrBlock": true
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "camera",
+											"sid": 267981514637484,
+											"parameters": {
+												"instance-variable": "zoomTweenMode",
+												"comparison": 0,
+												"value": "\"INSTANT\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "stop-tweens",
+											"objectClass": "camera",
+											"sid": 550671635372896,
+											"behaviorType": "Interpolação",
+											"parameters": {
+												"tags": "\"zoom\""
+											}
+										},
+										{
+											"id": "tween-value",
+											"objectClass": "camera",
+											"sid": 590781872205822,
+											"behaviorType": "Interpolação",
+											"parameters": {
+												"tags": "\"zoom\"",
+												"start-value": "LayerScale(\"L_GAME\")",
+												"end-value": "Self.zoomPercentage",
+												"time": "0",
+												"ease": "default",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 878374213091250
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-playing",
+									"objectClass": "camera",
+									"sid": 975548854666818,
+									"behaviorType": "Interpolação",
+									"parameters": {
+										"tags": "\"zoom\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-layer-scale",
+									"objectClass": "System",
+									"sid": 914435416335917,
+									"parameters": {
+										"layer": "\"L_GAME\"",
+										"scale": "camera.Interpolação.Value(\"zoom\")"
+									}
+								},
+								{
+									"id": "set-layer-scale",
+									"objectClass": "System",
+									"sid": 340667384961414,
+									"parameters": {
+										"layer": "\"L_CAMERA\"",
+										"scale": "camera.Interpolação.Value(\"zoom\")"
+									}
+								},
+								{
+									"id": "set-layer-scale",
+									"objectClass": "System",
+									"sid": 743022518761072,
+									"parameters": {
+										"layer": "\"L_PLAYER\"",
+										"scale": "camera.Interpolação.Value(\"zoom\")"
+									}
+								},
+								{
+									"id": "set-layer-scale",
+									"objectClass": "System",
+									"sid": 769102475841688,
+									"parameters": {
+										"layer": "\"L_OPPONENT\"",
+										"scale": "camera.Interpolação.Value(\"zoom\")"
+									}
+								},
+								{
+									"id": "set-layer-scale",
+									"objectClass": "System",
+									"sid": 406565299200992,
+									"parameters": {
+										"layer": "\"L_COMPANION\"",
+										"scale": "camera.Interpolação.Value(\"zoom\")"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 586631862595107,
+									"parameters": {
+										"variable": "camZoom",
+										"value": "camera.Interpolação.Value(\"zoom\")"
+									}
+								}
+							],
+							"sid": 780322497658024
+						}
+					],
+					"sid": 200081408012350
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-signal",
+							"objectClass": "System",
+							"sid": 157844982403035,
+							"parameters": {
+								"tag": "\"setUpSong\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 350607460583452,
+							"parameters": {
+								"variable": "camZoom",
+								"value": "JSON_metadata.get(\"zoomPercentage\")"
+							}
+						},
+						{
+							"id": "set-layer-scale",
+							"objectClass": "System",
+							"sid": 378224451747517,
+							"parameters": {
+								"layer": "\"L_GAME\"",
+								"scale": "camZoom"
+							}
+						},
+						{
+							"id": "set-layer-scale",
+							"objectClass": "System",
+							"sid": 802173948480380,
+							"parameters": {
+								"layer": "\"L_CAMERA\"",
+								"scale": "camZoom"
+							}
+						},
+						{
+							"id": "set-layer-scale",
+							"objectClass": "System",
+							"sid": 615595977499051,
+							"parameters": {
+								"layer": "\"L_PLAYER\"",
+								"scale": "camZoom"
+							}
+						},
+						{
+							"id": "set-layer-scale",
+							"objectClass": "System",
+							"sid": 409202446424806,
+							"parameters": {
+								"layer": "\"L_OPPONENT\"",
+								"scale": "camZoom"
+							}
+						},
+						{
+							"id": "set-layer-scale",
+							"objectClass": "System",
+							"sid": 429448816681487,
+							"parameters": {
+								"layer": "\"L_COMPANION\"",
+								"scale": "camZoom"
+							}
+						}
+					],
+					"sid": 488482562291887,
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-signal",
+							"objectClass": "System",
+							"sid": 599979496606332,
+							"parameters": {
+								"tag": "\"sectionHit\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "stop-tweens",
+							"objectClass": "GENERALTWEEN",
+							"sid": 934598519776292,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"cameraBop\""
+							}
+						},
+						{
+							"id": "tween-value",
+							"objectClass": "GENERALTWEEN",
+							"sid": 415631496936943,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"cameraBop\"",
+								"start-value": "0.98",
+								"end-value": "1",
+								"time": "beatDurationMs / 500",
+								"ease": "easeoutexpo",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						}
+					],
+					"sid": 402767733293085
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-playing",
+							"objectClass": "GENERALTWEEN",
+							"sid": 356031401339491,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"cameraBop\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-layer-scale",
+							"objectClass": "System",
+							"sid": 194559575462681,
+							"parameters": {
+								"layer": "\"L_HEALTHBAR\"",
+								"scale": "GENERALTWEEN.Tween.Value(\"cameraBop\")"
+							}
+						},
+						{
+							"id": "set-layer-scale",
+							"objectClass": "System",
+							"sid": 889516879377342,
+							"parameters": {
+								"layer": "\"L_NOTE_0\"",
+								"scale": "GENERALTWEEN.Tween.Value(\"cameraBop\")"
+							}
+						},
+						{
+							"id": "set-layer-scale",
+							"objectClass": "System",
+							"sid": 268492715767551,
+							"parameters": {
+								"layer": "\"L_NOTE_1\"",
+								"scale": "GENERALTWEEN.Tween.Value(\"cameraBop\")"
+							}
+						},
+						{
+							"id": "set-layer-scale",
+							"objectClass": "System",
+							"sid": 998872615156017,
+							"parameters": {
+								"layer": "\"L_NOTE_2\"",
+								"scale": "GENERALTWEEN.Tween.Value(\"cameraBop\")"
+							}
+						},
+						{
+							"id": "set-layer-scale",
+							"objectClass": "System",
+							"sid": 658557436061047,
+							"parameters": {
+								"layer": "\"L_NOTE_3\"",
+								"scale": "GENERALTWEEN.Tween.Value(\"cameraBop\")"
+							}
+						},
+						{
+							"id": "set-layer-scale",
+							"objectClass": "System",
+							"sid": 364829370314293,
+							"parameters": {
+								"layer": "\"L_NOTE_4\"",
+								"scale": "GENERALTWEEN.Tween.Value(\"cameraBop\")"
+							}
+						},
+						{
+							"id": "set-layer-scale",
+							"objectClass": "System",
+							"sid": 874625021394468,
+							"parameters": {
+								"layer": "\"L_NOTE_5\"",
+								"scale": "GENERALTWEEN.Tween.Value(\"cameraBop\")"
+							}
+						},
+						{
+							"id": "set-layer-scale",
+							"objectClass": "System",
+							"sid": 370878317583069,
+							"parameters": {
+								"layer": "\"L_NOTE_6\"",
+								"scale": "GENERALTWEEN.Tween.Value(\"cameraBop\")"
+							}
+						},
+						{
+							"id": "set-layer-scale",
+							"objectClass": "System",
+							"sid": 692063549521014,
+							"parameters": {
+								"layer": "\"L_NOTE_7\"",
+								"scale": "GENERALTWEEN.Tween.Value(\"cameraBop\")"
+							}
+						}
+					],
+					"sid": 530567344054634
+				}
+			],
+			"sid": 567383178023432
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "HUD",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "strumPosition",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "variable",
+							"name": "noteWidth",
+							"type": "number",
+							"initialValue": "125",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 512764894831594
+						},
+						{
+							"eventType": "variable",
+							"name": "strumsGap",
+							"type": "number",
+							"initialValue": "130",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 213508591544817
+						},
+						{
+							"eventType": "variable",
+							"name": "strumsXfactor",
+							"type": "number",
+							"initialValue": "90",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 736090726959841
+						},
+						{
+							"eventType": "variable",
+							"name": "strumsYfactor",
+							"type": "number",
+							"initialValue": "16",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 961340211843906
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-signal",
+									"objectClass": "System",
+									"sid": 449609482243411,
+									"parameters": {
+										"tag": "\"setUpOptions\""
+									}
+								}
+							],
+							"actions": [],
+							"sid": 820250666388943,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-value",
+											"objectClass": "optionsDictionary",
+											"sid": 487037271757405,
+											"parameters": {
+												"key": "\"downscroll\"",
+												"comparison": 0,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 180379152538914,
+											"parameters": {
+												"variable": "strumsXfactor",
+												"value": "90"
+											}
+										},
+										{
+											"id": "set-layer-scroll",
+											"objectClass": "System",
+											"sid": 885083872070970,
+											"parameters": {
+												"layer": "\"L_NOTE_0\"",
+												"scroll-x": "0  - strumsXfactor",
+												"scroll-y": "380 - strumsYfactor"
+											}
+										},
+										{
+											"id": "set-layer-scroll",
+											"objectClass": "System",
+											"sid": 527114127856398,
+											"parameters": {
+												"layer": "\"L_NOTE_1\"",
+												"scroll-x": "noteWidth * -1 - strumsXfactor",
+												"scroll-y": "380 - strumsYfactor"
+											}
+										},
+										{
+											"id": "set-layer-scroll",
+											"objectClass": "System",
+											"sid": 951519079824749,
+											"parameters": {
+												"layer": "\"L_NOTE_2\"",
+												"scroll-x": "noteWidth * -2 - strumsXfactor",
+												"scroll-y": "380 - strumsYfactor"
+											}
+										},
+										{
+											"id": "set-layer-scroll",
+											"objectClass": "System",
+											"sid": 501269117910016,
+											"parameters": {
+												"layer": "\"L_NOTE_3\"",
+												"scroll-x": "noteWidth * -3 - strumsXfactor",
+												"scroll-y": "380 - strumsYfactor"
+											}
+										},
+										{
+											"id": "set-layer-scroll",
+											"objectClass": "System",
+											"sid": 519764426327080,
+											"parameters": {
+												"layer": "\"L_NOTE_4\"",
+												"scroll-x": "strumsGap + noteWidth * 4 - strumsXfactor",
+												"scroll-y": "380 - strumsYfactor"
+											}
+										},
+										{
+											"id": "set-layer-scroll",
+											"objectClass": "System",
+											"sid": 389447942453862,
+											"parameters": {
+												"layer": "\"L_NOTE_5\"",
+												"scroll-x": "strumsGap + noteWidth * 3 - strumsXfactor",
+												"scroll-y": "380 - strumsYfactor"
+											}
+										},
+										{
+											"id": "set-layer-scroll",
+											"objectClass": "System",
+											"sid": 711447475257020,
+											"parameters": {
+												"layer": "\"L_NOTE_6\"",
+												"scroll-x": "strumsGap + noteWidth * 2 - strumsXfactor",
+												"scroll-y": "380 - strumsYfactor"
+											}
+										},
+										{
+											"id": "set-layer-scroll",
+											"objectClass": "System",
+											"sid": 396891643041840,
+											"parameters": {
+												"layer": "\"L_NOTE_7\"",
+												"scroll-x": "strumsGap + noteWidth - strumsXfactor",
+												"scroll-y": "380 - strumsYfactor"
+											}
+										},
+										{
+											"id": "set-layer-scroll",
+											"objectClass": "System",
+											"sid": 288671206298972,
+											"parameters": {
+												"layer": "\"L_HEALTHBAR\"",
+												"scroll-x": "0",
+												"scroll-y": "-290"
+											}
+										}
+									],
+									"sid": 522691683123967
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-value",
+											"objectClass": "optionsDictionary",
+											"sid": 240683800324270,
+											"parameters": {
+												"key": "\"downscroll\"",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 837179136473760,
+											"parameters": {
+												"variable": "strumsXfactor",
+												"value": "160"
+											}
+										},
+										{
+											"id": "set-layer-scroll",
+											"objectClass": "System",
+											"sid": 304083692644895,
+											"parameters": {
+												"layer": "\"L_NOTE_7\"",
+												"scroll-x": "0  - strumsXfactor",
+												"scroll-y": "380 - strumsYfactor"
+											}
+										},
+										{
+											"id": "set-layer-scroll",
+											"objectClass": "System",
+											"sid": 350200100844201,
+											"parameters": {
+												"layer": "\"L_NOTE_6\"",
+												"scroll-x": "noteWidth * -1 - strumsXfactor",
+												"scroll-y": "380 - strumsYfactor"
+											}
+										},
+										{
+											"id": "set-layer-scroll",
+											"objectClass": "System",
+											"sid": 908550853444081,
+											"parameters": {
+												"layer": "\"L_NOTE_5\"",
+												"scroll-x": "noteWidth * -2 - strumsXfactor",
+												"scroll-y": "380 - strumsYfactor"
+											}
+										},
+										{
+											"id": "set-layer-scroll",
+											"objectClass": "System",
+											"sid": 958319497683419,
+											"parameters": {
+												"layer": "\"L_NOTE_4\"",
+												"scroll-x": "noteWidth * -3 - strumsXfactor",
+												"scroll-y": "380 - strumsYfactor"
+											}
+										},
+										{
+											"id": "set-layer-scroll",
+											"objectClass": "System",
+											"sid": 571363416444237,
+											"parameters": {
+												"layer": "\"L_NOTE_3\"",
+												"scroll-x": "strumsGap + noteWidth * 4 - strumsXfactor",
+												"scroll-y": "380 - strumsYfactor"
+											}
+										},
+										{
+											"id": "set-layer-scroll",
+											"objectClass": "System",
+											"sid": 975591347952492,
+											"parameters": {
+												"layer": "\"L_NOTE_2\"",
+												"scroll-x": "strumsGap + noteWidth * 3 - strumsXfactor",
+												"scroll-y": "380 - strumsYfactor"
+											}
+										},
+										{
+											"id": "set-layer-scroll",
+											"objectClass": "System",
+											"sid": 464949691978712,
+											"parameters": {
+												"layer": "\"L_NOTE_1\"",
+												"scroll-x": "strumsGap + noteWidth * 2 - strumsXfactor",
+												"scroll-y": "380 - strumsYfactor"
+											}
+										},
+										{
+											"id": "set-layer-scroll",
+											"objectClass": "System",
+											"sid": 338339542440401,
+											"parameters": {
+												"layer": "\"L_NOTE_0\"",
+												"scroll-x": "strumsGap + noteWidth - strumsXfactor",
+												"scroll-y": "380 - strumsYfactor"
+											}
+										},
+										{
+											"id": "set-layer-scroll",
+											"objectClass": "System",
+											"sid": 147561886254532,
+											"parameters": {
+												"layer": "\"L_HEALTHBAR\"",
+												"scroll-x": "0",
+												"scroll-y": "300"
+											}
+										}
+									],
+									"sid": 329727077243505,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "for",
+													"objectClass": "System",
+													"sid": 842499865738300,
+													"parameters": {
+														"name": "\"layernum\"",
+														"start-index": "0",
+														"end-index": "7"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-layer-angle",
+													"objectClass": "System",
+													"sid": 619693003495646,
+													"parameters": {
+														"layer": "\"L_NOTE_\" & loopindex(\"layernum\")",
+														"angle": "180"
+													}
+												}
+											],
+											"sid": 862993108777030
+										}
+									]
+								}
+							]
+						}
+					],
+					"sid": 539653012236091
+				},
+				{
+					"functionName": "countdown",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "save",
+							"objectClass": "System",
+							"sid": 979771386496924,
+							"parameters": {
+								"slot": "\"songStart\""
+							}
+						}
+					],
+					"sid": 879484134630757,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-value",
+									"objectClass": "optionsDictionary",
+									"sid": 308482176029107,
+									"parameters": {
+										"key": "\"downscroll\"",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "allStrumNNotes",
+									"sid": 103471438555978,
+									"parameters": {
+										"animation": "\"Animation 1\"",
+										"from": "current-frame"
+									}
+								}
+							],
+							"sid": 638242808973719
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-value",
+									"objectClass": "optionsDictionary",
+									"sid": 848724721990325,
+									"parameters": {
+										"key": "\"downscroll\"",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "allStrumNNotes",
+									"sid": 142646379552319,
+									"parameters": {
+										"animation": "\"Animation 2\"",
+										"from": "current-frame"
+									}
+								}
+							],
+							"sid": 673663880307314
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "move-to-bottom",
+									"objectClass": "playerStrumsSprite",
+									"sid": 592085938934737
+								},
+								{
+									"id": "move-to-bottom",
+									"objectClass": "opponentStrums",
+									"sid": 402814535376096
+								},
+								{
+									"id": "move-to-bottom",
+									"objectClass": "flame",
+									"sid": 221412826201513
+								},
+								{
+									"id": "start-fade",
+									"objectClass": "FADE",
+									"sid": 365878175200697,
+									"behaviorType": "Esmaecer"
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 593528021838057,
+									"parameters": {
+										"seconds": "0.7",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-visible",
+									"objectClass": "countdown",
+									"sid": 531065161520783,
+									"parameters": {
+										"visibility": "visible"
+									}
+								},
+								{
+									"id": "restart-fade",
+									"objectClass": "countdown",
+									"sid": 319232156921971,
+									"behaviorType": "Esmaecer"
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 748007060660891,
+									"parameters": {
+										"seconds": "0.5",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "countdown",
+									"sid": 108686661567123,
+									"parameters": {
+										"frame-number": "1"
+									}
+								},
+								{
+									"id": "restart-fade",
+									"objectClass": "countdown",
+									"sid": 766123219616442,
+									"behaviorType": "Esmaecer"
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 578918205249684,
+									"parameters": {
+										"seconds": "0.5",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "countdown",
+									"sid": 972065827943360,
+									"parameters": {
+										"frame-number": "2"
+									}
+								},
+								{
+									"id": "restart-fade",
+									"objectClass": "countdown",
+									"sid": 899213874330604,
+									"behaviorType": "Esmaecer"
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 243477742713952,
+									"parameters": {
+										"seconds": "1.0",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "signal",
+									"objectClass": "System",
+									"sid": 729869453698703,
+									"parameters": {
+										"tag": "\"startSong\""
+									}
+								}
+							],
+							"sid": 675477970877550
+						}
+					]
+				}
+			],
+			"sid": 852037931214929
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "METRONOME"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "MUSIC_PLAYER"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "PLAYER_INPUT_AND_NOTES_AND_CHARACTER_AND_RATING"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "COMPOSER_AND_NOTES_AND_INPUT_AND_EVENTS"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "HEALTHBAR_AND_ICONS_CODE"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "SCORE"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "STICKER_TRANSITION"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "OPTIMIZATION"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "VIDEO-BG"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "LOAD_VARS"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "GLOBAL"
+		}
+	],
+	"sid": 317322826558453
+}

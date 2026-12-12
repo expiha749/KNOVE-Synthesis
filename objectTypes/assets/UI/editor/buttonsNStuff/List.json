@@ -1,0 +1,17 @@
+{
+	"name": "List",
+	"plugin-id": "List",
+	"sid": 729363176609928,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "control",
+			"type": "string",
+			"desc": "",
+			"show": true,
+			"sid": 422856327733798
+		}
+	],
+	"behaviorTypes": []
+}

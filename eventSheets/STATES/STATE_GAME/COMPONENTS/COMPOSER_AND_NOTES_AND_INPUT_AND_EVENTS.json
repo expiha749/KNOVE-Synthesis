@@ -1,0 +1,2176 @@
+{
+	"name": "COMPOSER_AND_NOTES_AND_INPUT_AND_EVENTS",
+	"events": [
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-signal",
+					"objectClass": "System",
+					"sid": 634077629862098,
+					"parameters": {
+						"tag": "\"setUpSong\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "request-url",
+					"objectClass": "AJAX",
+					"sid": 598579248629756,
+					"parameters": {
+						"tag": "\"songChart\"",
+						"url": "\"songs/\" & songName & \"/\" & songName & \"-chart.json\""
+					}
+				}
+			],
+			"sid": 553705208714424
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-completed",
+					"objectClass": "AJAX",
+					"sid": 349833436630663,
+					"parameters": {
+						"tag": "\"songChart\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "parse",
+					"objectClass": "JSON_chart",
+					"sid": 662040054147024,
+					"parameters": {
+						"data": "AJAX.lastdata"
+					}
+				}
+			],
+			"sid": 246760163077948
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-error",
+					"objectClass": "AJAX",
+					"sid": 144637283392786,
+					"parameters": {
+						"tag": "\"songChart\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "alert",
+					"objectClass": "Browser",
+					"sid": 673704759862254,
+					"parameters": {
+						"message": "\"Error while calling \" & songName & \"-chart.json!\""
+					}
+				},
+				{
+					"id": "go-to-layout",
+					"objectClass": "System",
+					"sid": 319071089185700,
+					"parameters": {
+						"layout": "LEVEL_SELECT"
+					}
+				}
+			],
+			"sid": 681486665910194
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-parse-success",
+					"objectClass": "JSON_chart",
+					"sid": 579602082796135
+				}
+			],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 922959976558786,
+					"parameters": {
+						"variable": "scrollSpeedPPS",
+						"value": "baseScrollSpeed * JSON_chart.Get(\"scrollSpeed.\" & difficulty)"
+					}
+				},
+				{
+					"callFunction": "generateSongChart",
+					"sid": 318678783322214
+				}
+			],
+			"sid": 367125510623631
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-parse-error",
+					"objectClass": "JSON_chart",
+					"sid": 808986117888825
+				}
+			],
+			"actions": [
+				{
+					"id": "alert",
+					"objectClass": "Browser",
+					"sid": 727817113045463,
+					"parameters": {
+						"message": "\"Error while parsing\" & songName & \"-chart.json!\""
+					}
+				},
+				{
+					"id": "go-to-layout",
+					"objectClass": "System",
+					"sid": 954168605742295,
+					"parameters": {
+						"layout": "LEVEL_SELECT"
+					}
+				}
+			],
+			"sid": 611462130515543,
+			"isOrBlock": true
+		},
+		{
+			"functionName": "generateSongChart",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [],
+			"sid": 625615683837173,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "for",
+							"objectClass": "System",
+							"sid": 301520993681029,
+							"parameters": {
+								"name": "\"i\"",
+								"start-index": "0",
+								"end-index": "JSON_chart.ArraySize(\"notes.\" & difficulty) - 1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "createHoldNote",
+							"sid": 907533669071808,
+							"parameters": [
+								"loopindex(\"i\")"
+							]
+						},
+						{
+							"id": "create-object-by-name",
+							"objectClass": "System",
+							"sid": 588943439649238,
+							"parameters": {
+								"object-name": "\"note_\" & JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopindex(\"i\") & \".d\")",
+								"layer": "\"L_NOTE_\" & JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopindex(\"i\") & \".d\")",
+								"x": "0",
+								"y": "optionsDictionary.Get(\"noteOffset\") + 96 +\n(\n (\n  scrollSpeedPPS\n )\n*\n (\n  JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopindex(\"i\")  & \".t\")\n  / 1000\n )\n) + (globalOffset)",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						}
+					],
+					"sid": 710056467657657
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "for",
+							"objectClass": "System",
+							"sid": 939612395033921,
+							"parameters": {
+								"name": "\"e\"",
+								"start-index": "0",
+								"end-index": "JSON_chart.ArraySize(\"events\") - 1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "createEvent",
+							"sid": 600054349539534,
+							"parameters": [
+								"loopindex(\"e\")"
+							]
+						}
+					],
+					"sid": 971813435514850
+				},
+				{
+					"eventType": "block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 857679536360346,
+							"parameters": {
+								"variable": "componentsFinished",
+								"value": "1"
+							}
+						}
+					],
+					"sid": 237080495583541
+				}
+			]
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "inputSystem",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "holdNote2",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-created",
+									"objectClass": "playerHold",
+									"sid": 339305636501377
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "playerHold",
+									"sid": 808549261828571,
+									"parameters": {
+										"instance-variable": "strumTime",
+										"value": "(1000 * (Self.Y - optionsDictionary.get(\"noteOffset\") - 96)) / scrollSpeedPPS"
+									}
+								}
+							],
+							"sid": 173466193830061
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-created",
+									"objectClass": "opponentHold",
+									"sid": 339619666109154
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "opponentHold",
+									"sid": 237456210655344,
+									"parameters": {
+										"instance-variable": "strumTime",
+										"value": "(1000 * (Self.Y - optionsDictionary.get(\"noteOffset\") - 96)) / scrollSpeedPPS"
+									}
+								}
+							],
+							"sid": 108192124432663
+						},
+						{
+							"eventType": "comment",
+							"text": "miss"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "playerHold",
+									"sid": 171393619346457,
+									"parameters": {
+										"instance-variable": "canPress"
+									},
+									"isInverted": true
+								},
+								{
+									"id": "compare-y",
+									"objectClass": "playerHold",
+									"sid": 192448973400011,
+									"parameters": {
+										"comparison": 2,
+										"y-co-ordinate": "playerStrumsMask.Y"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-opacity",
+									"objectClass": "playerHold",
+									"sid": 727162964426804,
+									"parameters": {
+										"opacity": "80"
+									}
+								},
+								{
+									"customAction": "missAnimation",
+									"objectClass": "SINGER",
+									"sid": 150293857945646
+								},
+								{
+									"id": "set-effect-parameter",
+									"objectClass": "playerHold",
+									"sid": 457986653950232,
+									"parameters": {
+										"effect": "\"Brightness\"",
+										"parameter-index": "0",
+										"value": "80"
+									}
+								}
+							],
+							"sid": 473500323694408
+						},
+						{
+							"eventType": "comment",
+							"text": "deletar fora do layout"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-y",
+									"objectClass": "playerHold",
+									"sid": 815966064326895,
+									"parameters": {
+										"comparison": 2,
+										"y-co-ordinate": "(Self.Height * -1) -20"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "playerHold",
+									"sid": 546085670161570
+								}
+							],
+							"sid": 893626271958206
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-y",
+									"objectClass": "opponentHold",
+									"sid": 487328952630205,
+									"parameters": {
+										"comparison": 2,
+										"y-co-ordinate": "(Self.Height * -1) -20"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "opponentHold",
+									"sid": 693707436873533
+								}
+							],
+							"sid": 346201717339270
+						},
+						{
+							"eventType": "comment",
+							"text": "lightUpNotes"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "playerHold",
+									"sid": 368988226333102,
+									"parameters": {
+										"instance-variable": "canPress"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-effect-parameter",
+									"objectClass": "playerHold",
+									"sid": 457788663782138,
+									"parameters": {
+										"effect": "\"Brightness\"",
+										"parameter-index": "0",
+										"value": "125"
+									}
+								}
+							],
+							"sid": 988327367281508
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-by-highest-lowest-value",
+									"objectClass": "System",
+									"sid": 436027004895813,
+									"parameters": {
+										"object": "playerHold",
+										"which": "highest",
+										"expression": "position * 1000 - playerHold.strumTime",
+										"pick-all-tied": true
+									}
+								}
+							],
+							"actions": [],
+							"sid": 212561391641411,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 637648049366341,
+											"parameters": {
+												"first-value": "position * 1000 - playerHold.strumTime",
+												"comparison": 4,
+												"second-value": "msMargin * -1"
+											}
+										},
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 433724812717572
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "playerHold",
+											"sid": 869660938750593,
+											"parameters": {
+												"instance-variable": "canPress",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 238333009822560
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 316149221049995,
+											"parameters": {
+												"first-value": "position * 1000 - playerHold.strumTime",
+												"comparison": 4,
+												"second-value": "msMargin * 0.5"
+											}
+										},
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 697501788467749
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "playerHold",
+											"sid": 178018306591997,
+											"parameters": {
+												"instance-variable": "canPress",
+												"value": "false"
+											}
+										}
+									],
+									"sid": 907721172927982
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-height",
+									"objectClass": "playerHold",
+									"sid": 846666037598916,
+									"parameters": {
+										"comparison": 2,
+										"height": "100"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 938225016915994,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "playerHold",
+											"sid": 860380122183749,
+											"parameters": {
+												"instance-variable": "isPressing"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 727530698646232,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-boolean-eventvar",
+													"objectClass": "System",
+													"sid": 554070136016640,
+													"parameters": {
+														"variable": "rainbowNotes"
+													},
+													"isInverted": true
+												}
+											],
+											"actions": [
+												{
+													"id": "create-object-by-name",
+													"objectClass": "System",
+													"sid": 684106355015019,
+													"parameters": {
+														"object-name": "\"noteSplash_\" & playerHold.dir",
+														"layer": "\"L_NOTE_\" & playerHold.dir",
+														"x": "0",
+														"y": "59",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "destroy",
+													"objectClass": "playerHold",
+													"sid": 645271292248909
+												}
+											],
+											"sid": 515924098480734
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-boolean-eventvar",
+													"objectClass": "System",
+													"sid": 798895278674674,
+													"parameters": {
+														"variable": "rainbowNotes"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "create-object",
+													"objectClass": "System",
+													"sid": 772241977916108,
+													"parameters": {
+														"object-to-create": "noteSplash_rainbow",
+														"layer": "\"L_NOTE_\" & playerHold.dir",
+														"x": "0",
+														"y": "59",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "destroy",
+													"objectClass": "playerHold",
+													"sid": 414560359332310
+												}
+											],
+											"sid": 737100029959560
+										}
+									]
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-height",
+									"objectClass": "playerHold",
+									"sid": 138333922149456,
+									"parameters": {
+										"comparison": 2,
+										"height": "5"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "playerHold",
+									"sid": 990975097559737
+								}
+							],
+							"sid": 885604332321510
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-nearestfurthest",
+									"objectClass": "hold_0",
+									"sid": 880351845483930,
+									"parameters": {
+										"which": "nearest",
+										"x": "strum_0_mask.x",
+										"y": "strum_0_mask.y",
+										"z": "0",
+										"pick-all-tied": false
+									}
+								}
+							],
+							"actions": [],
+							"sid": 933172543671492,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-between-values",
+											"objectClass": "System",
+											"sid": 612764020313097,
+											"parameters": {
+												"value": "position * 1000 - hold_0.strumTime",
+												"lower-bound": "msMargin * -1",
+												"upper-bound": "msMargin * msMarginLowerMult"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "hold_0",
+											"sid": 774278239718216,
+											"parameters": {
+												"instance-variable": "canPress",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 409031547227975
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 542322026671753
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "hold_0",
+											"sid": 438580540661786,
+											"parameters": {
+												"instance-variable": "canPress",
+												"value": "false"
+											}
+										}
+									],
+									"sid": 537080690089026
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-nearestfurthest",
+									"objectClass": "hold_1",
+									"sid": 163565706344187,
+									"parameters": {
+										"which": "nearest",
+										"x": "strum_1_mask.x",
+										"y": "strum_1_mask.y",
+										"z": "0",
+										"pick-all-tied": false
+									}
+								}
+							],
+							"actions": [],
+							"sid": 869993205198250,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-between-values",
+											"objectClass": "System",
+											"sid": 318964927831369,
+											"parameters": {
+												"value": "position * 1000 - hold_1.strumTime",
+												"lower-bound": "msMargin * -1",
+												"upper-bound": "msMargin * msMarginLowerMult"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "hold_1",
+											"sid": 114700829627856,
+											"parameters": {
+												"instance-variable": "canPress",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 325008412996624
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 837252564339895
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "hold_1",
+											"sid": 640987439382350,
+											"parameters": {
+												"instance-variable": "canPress",
+												"value": "false"
+											}
+										}
+									],
+									"sid": 614995546024817
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-nearestfurthest",
+									"objectClass": "hold_2",
+									"sid": 223708934098588,
+									"parameters": {
+										"which": "nearest",
+										"x": "strum_2_mask.x",
+										"y": "strum_2_mask.y",
+										"z": "0",
+										"pick-all-tied": false
+									}
+								}
+							],
+							"actions": [],
+							"sid": 423685273995956,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-between-values",
+											"objectClass": "System",
+											"sid": 823828524025128,
+											"parameters": {
+												"value": "position * 1000 - hold_2.strumTime",
+												"lower-bound": "msMargin * -1",
+												"upper-bound": "msMargin * msMarginLowerMult"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "hold_2",
+											"sid": 962578722278928,
+											"parameters": {
+												"instance-variable": "canPress",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 785272579422843
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 231564535580272
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "hold_2",
+											"sid": 577972570555077,
+											"parameters": {
+												"instance-variable": "canPress",
+												"value": "false"
+											}
+										}
+									],
+									"sid": 392707031993540
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-nearestfurthest",
+									"objectClass": "hold_3",
+									"sid": 870745253534744,
+									"parameters": {
+										"which": "nearest",
+										"x": "strum_3_mask.x",
+										"y": "strum_3_mask.y",
+										"z": "0",
+										"pick-all-tied": false
+									}
+								}
+							],
+							"actions": [],
+							"sid": 886399164450633,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-between-values",
+											"objectClass": "System",
+											"sid": 357439321801289,
+											"parameters": {
+												"value": "position * 1000 - hold_3.strumTime",
+												"lower-bound": "msMargin * -1",
+												"upper-bound": "msMargin * msMarginLowerMult"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "hold_3",
+											"sid": 582629713377699,
+											"parameters": {
+												"instance-variable": "canPress",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 199373571748179
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 593429034839589
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "hold_3",
+											"sid": 529532441028332,
+											"parameters": {
+												"instance-variable": "canPress",
+												"value": "false"
+											}
+										}
+									],
+									"sid": 282147353313581
+								}
+							]
+						}
+					],
+					"sid": 900954304541636
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "normalNote2",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-created",
+									"objectClass": "playerNotes",
+									"sid": 552399881312068
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "playerNotes",
+									"sid": 219987121795854,
+									"parameters": {
+										"instance-variable": "strumTime",
+										"value": "(1000 * (Self.Y - optionsDictionary.get(\"noteOffset\") - 96)) / scrollSpeedPPS"
+									}
+								}
+							],
+							"sid": 532708529405934
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-created",
+									"objectClass": "opponentNotes",
+									"sid": 941168306624346
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "opponentNotes",
+									"sid": 351175724014101,
+									"parameters": {
+										"instance-variable": "strumTime",
+										"value": "(1000 * (Self.Y - optionsDictionary.get(\"noteOffset\") - 96)) / scrollSpeedPPS"
+									}
+								}
+							],
+							"sid": 792362071748632
+						},
+						{
+							"eventType": "comment",
+							"text": "miss"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "playerNotes",
+									"sid": 301157904258129,
+									"parameters": {
+										"instance-variable": "canPress"
+									},
+									"isInverted": true
+								},
+								{
+									"id": "compare-y",
+									"objectClass": "playerNotes",
+									"sid": 632246153648190,
+									"parameters": {
+										"comparison": 2,
+										"y-co-ordinate": "playerStrumsMask.Y"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 262789599266860
+								}
+							],
+							"actions": [
+								{
+									"id": "signal",
+									"objectClass": "System",
+									"sid": 891857126759704,
+									"parameters": {
+										"tag": "\"missed\""
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "playerNotes",
+									"sid": 951207237215218,
+									"parameters": {
+										"opacity": "80"
+									}
+								},
+								{
+									"customAction": "missAnimation",
+									"objectClass": "SINGER",
+									"sid": 595251817828501
+								}
+							],
+							"sid": 976516444441138
+						},
+						{
+							"eventType": "comment",
+							"text": "deletar fora do layout"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "playerNotes",
+									"sid": 335783730038528,
+									"parameters": {
+										"instance-variable": "canPress"
+									},
+									"isInverted": true
+								},
+								{
+									"id": "compare-y",
+									"objectClass": "playerNotes",
+									"sid": 156308214970076,
+									"parameters": {
+										"comparison": 2,
+										"y-co-ordinate": "-20"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "playerNotes",
+									"sid": 145413972925279
+								}
+							],
+							"sid": 498602793971468
+						},
+						{
+							"eventType": "comment",
+							"text": "lightUpNotes"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "playerNotes",
+									"sid": 849113237748881,
+									"parameters": {
+										"instance-variable": "canPress"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-effect-parameter",
+									"objectClass": "playerNotes",
+									"sid": 711256836395683,
+									"parameters": {
+										"effect": "\"Brightness\"",
+										"parameter-index": "0",
+										"value": "125"
+									}
+								}
+							],
+							"sid": 500155442278774
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-nearestfurthest",
+									"objectClass": "note_0",
+									"sid": 759951889137677,
+									"parameters": {
+										"which": "nearest",
+										"x": "strum_0_mask.x",
+										"y": "strum_0_mask.y",
+										"z": "0",
+										"pick-all-tied": false
+									}
+								}
+							],
+							"actions": [],
+							"sid": 463100636138139,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-between-values",
+											"objectClass": "System",
+											"sid": 629969608930917,
+											"parameters": {
+												"value": "position * 1000 - note_0.strumTime",
+												"lower-bound": "msMargin * -1",
+												"upper-bound": "msMargin * msMarginLowerMult"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "note_0",
+											"sid": 120427501937545,
+											"parameters": {
+												"instance-variable": "canPress",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 138683804885031
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 854730724042819
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "note_0",
+											"sid": 546792864844138,
+											"parameters": {
+												"instance-variable": "canPress",
+												"value": "false"
+											}
+										}
+									],
+									"sid": 637874418910188
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-nearestfurthest",
+									"objectClass": "note_1",
+									"sid": 667924128742050,
+									"parameters": {
+										"which": "nearest",
+										"x": "strum_1_mask.x",
+										"y": "strum_1_mask.y",
+										"z": "0",
+										"pick-all-tied": false
+									}
+								}
+							],
+							"actions": [],
+							"sid": 157397842233013,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-between-values",
+											"objectClass": "System",
+											"sid": 157098871524453,
+											"parameters": {
+												"value": "position * 1000 - note_1.strumTime",
+												"lower-bound": "msMargin * -1",
+												"upper-bound": "msMargin * msMarginLowerMult"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "note_1",
+											"sid": 283691963165711,
+											"parameters": {
+												"instance-variable": "canPress",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 131474650448306
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 924812924060578
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "note_1",
+											"sid": 839501895931961,
+											"parameters": {
+												"instance-variable": "canPress",
+												"value": "false"
+											}
+										}
+									],
+									"sid": 908765721799421
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-nearestfurthest",
+									"objectClass": "note_2",
+									"sid": 815603580879636,
+									"parameters": {
+										"which": "nearest",
+										"x": "strum_2_mask.x",
+										"y": "strum_2_mask.y",
+										"z": "0",
+										"pick-all-tied": false
+									}
+								}
+							],
+							"actions": [],
+							"sid": 944408762587238,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-between-values",
+											"objectClass": "System",
+											"sid": 350780885710206,
+											"parameters": {
+												"value": "position * 1000 - note_2.strumTime",
+												"lower-bound": "msMargin * -1",
+												"upper-bound": "msMargin * msMarginLowerMult"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "note_2",
+											"sid": 890833413157599,
+											"parameters": {
+												"instance-variable": "canPress",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 324025146905724
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 150403481308376
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "note_2",
+											"sid": 201369919405953,
+											"parameters": {
+												"instance-variable": "canPress",
+												"value": "false"
+											}
+										}
+									],
+									"sid": 598924987754440
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-nearestfurthest",
+									"objectClass": "note_3",
+									"sid": 469833542540451,
+									"parameters": {
+										"which": "nearest",
+										"x": "strum_3_mask.x",
+										"y": "strum_3_mask.y",
+										"z": "0",
+										"pick-all-tied": false
+									}
+								}
+							],
+							"actions": [],
+							"sid": 768478543577422,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-between-values",
+											"objectClass": "System",
+											"sid": 902487625583487,
+											"parameters": {
+												"value": "position * 1000 - note_3.strumTime",
+												"lower-bound": "msMargin * -1",
+												"upper-bound": "msMargin * msMarginLowerMult"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "note_3",
+											"sid": 146889673184678,
+											"parameters": {
+												"instance-variable": "canPress",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 880274377974354
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 117792662418099
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "note_3",
+											"sid": 535007448453934,
+											"parameters": {
+												"instance-variable": "canPress",
+												"value": "false"
+											}
+										}
+									],
+									"sid": 242396881502668
+								}
+							]
+						}
+					],
+					"sid": 262717577013511
+				}
+			],
+			"sid": 726118642774517
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Events",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"functionName": "createEvent",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [
+						{
+							"name": "loopVar",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"sid": 565123897116150
+						}
+					],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [],
+					"sid": 252598976582564,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 983473537599608,
+									"parameters": {
+										"first-value": "JSON_chart.Get(\"events.\" & loopVar & \".e\")",
+										"comparison": 0,
+										"second-value": "\"FocusCamera\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 844809342624591,
+									"parameters": {
+										"object-to-create": "event_FocusCamera",
+										"layer": "\"L_HUD\"",
+										"x": "0",
+										"y": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "event_FocusCamera",
+									"sid": 681778963551976,
+									"parameters": {
+										"instance-variable": "strumTime",
+										"value": "JSON_chart.Get(\"events.\" & loopVar & \".t\") / 1000"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "event_FocusCamera",
+									"sid": 820446814661333,
+									"parameters": {
+										"instance-variable": "char",
+										"value": "JSON_chart.Get(\"events.\" & loopVar & \".v.char\")"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "event_FocusCamera",
+									"sid": 253590632179447,
+									"parameters": {
+										"instance-variable": "duration",
+										"value": "JSON_chart.Get(\"events.\" & loopVar & \".v.duration\") * (stepDurationMs / 1000)"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "event_FocusCamera",
+									"sid": 968683850986730,
+									"parameters": {
+										"instance-variable": "ease",
+										"value": "JSON_chart.Get(\"events.\" & loopVar & \".v.ease\")"
+									}
+								}
+							],
+							"sid": 917376388913702
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 622272767467522,
+									"parameters": {
+										"first-value": "JSON_chart.Get(\"events.\" & loopVar & \".e\")",
+										"comparison": 0,
+										"second-value": "\"ZoomCamera\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 780551011341946,
+									"parameters": {
+										"object-to-create": "event_ZoomCamera",
+										"layer": "\"L_HUD\"",
+										"x": "0",
+										"y": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "event_ZoomCamera",
+									"sid": 179593328851939,
+									"parameters": {
+										"instance-variable": "strumTime",
+										"value": "JSON_chart.Get(\"events.\" & loopVar & \".t\") / 1000"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "event_ZoomCamera",
+									"sid": 925605265657931,
+									"parameters": {
+										"instance-variable": "zoomPercentage",
+										"value": "JSON_chart.Get(\"events.\" & loopVar & \".v.zoom\")"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "event_ZoomCamera",
+									"sid": 324425288516569,
+									"parameters": {
+										"instance-variable": "duration",
+										"value": "JSON_chart.Get(\"events.\" & loopVar & \".v.duration\") * (stepDurationMs / 1000)"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "event_ZoomCamera",
+									"sid": 602026637910563,
+									"parameters": {
+										"instance-variable": "ease",
+										"value": "JSON_chart.Get(\"events.\" & loopVar & \".v.ease\")"
+									}
+								}
+							],
+							"sid": 887297486063281
+						}
+					]
+				},
+				{
+					"eventType": "comment",
+					"text": "Focus camera event"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "event_FocusCamera",
+							"sid": 193356633291576,
+							"parameters": {
+								"instance-variable": "strumTime",
+								"comparison": 3,
+								"value": "position"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 852787828804174,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "event_FocusCamera",
+									"sid": 230189394811997,
+									"parameters": {
+										"instance-variable": "char",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "event_FocusCamera",
+									"sid": 973317043597394
+								},
+								{
+									"customAction": "targetCam",
+									"objectClass": "camera",
+									"sid": 667044969904371,
+									"parameters": [
+										"event_FocusCamera.duration = 0 ? 0.7 : event_FocusCamera.duration",
+										"event_FocusCamera.ease",
+										"0"
+									]
+								}
+							],
+							"sid": 987403257703797
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "event_FocusCamera",
+									"sid": 604114919593705,
+									"parameters": {
+										"instance-variable": "char",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "event_FocusCamera",
+									"sid": 253990373614390
+								},
+								{
+									"customAction": "targetCam",
+									"objectClass": "camera",
+									"sid": 912027140833188,
+									"parameters": [
+										"event_FocusCamera.duration = 0 ? 0.7 : event_FocusCamera.duration",
+										"event_FocusCamera.ease",
+										"1"
+									]
+								}
+							],
+							"sid": 902006245093921
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "event_FocusCamera",
+									"sid": 291447420223332,
+									"parameters": {
+										"instance-variable": "char",
+										"comparison": 0,
+										"value": "2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "event_FocusCamera",
+									"sid": 209649017434130
+								},
+								{
+									"customAction": "targetCam",
+									"objectClass": "camera",
+									"sid": 226635196509934,
+									"parameters": [
+										"event_FocusCamera.duration = 0 ? 0.7 : event_FocusCamera.duration",
+										"event_FocusCamera.ease",
+										"2"
+									]
+								}
+							],
+							"sid": 720541820052410
+						}
+					]
+				},
+				{
+					"eventType": "comment",
+					"text": "Zoom camera event"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "event_ZoomCamera",
+							"sid": 261054454826747,
+							"parameters": {
+								"instance-variable": "strumTime",
+								"comparison": 3,
+								"value": "position"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "event_ZoomCamera",
+							"sid": 736882923133504
+						},
+						{
+							"customAction": "zoomCam",
+							"objectClass": "camera",
+							"sid": 696854383425191,
+							"parameters": [
+								"event_ZoomCamera.zoomPercentage - 0.4",
+								"event_ZoomCamera.duration",
+								"event_ZoomCamera.ease"
+							]
+						}
+					],
+					"sid": 128422369696791
+				}
+			],
+			"sid": 248927892882036
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "scrollSpeed",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"functionName": "startScrolling",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "set-speed",
+							"objectClass": "playerNotes",
+							"sid": 173377633218553,
+							"behaviorType": "Projétil",
+							"parameters": {
+								"speed": "baseScrollSpeed * JSON_chart.Get(\"scrollSpeed.\" & difficulty)"
+							}
+						},
+						{
+							"id": "set-angle-of-motion",
+							"objectClass": "playerNotes",
+							"sid": 712448017116393,
+							"behaviorType": "Projétil",
+							"parameters": {
+								"angle": "270"
+							}
+						},
+						{
+							"id": "set-speed",
+							"objectClass": "playerHold",
+							"sid": 882020898866692,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"speed": "baseScrollSpeed * JSON_chart.Get(\"scrollSpeed.\" & difficulty)"
+							}
+						},
+						{
+							"id": "set-angle-of-motion",
+							"objectClass": "playerHold",
+							"sid": 358304089410905,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"angle": "270"
+							}
+						},
+						{
+							"id": "set-speed",
+							"objectClass": "opponentNotes",
+							"sid": 359222389901355,
+							"behaviorType": "Projétil",
+							"parameters": {
+								"speed": "baseScrollSpeed * JSON_chart.Get(\"scrollSpeed.\" & difficulty)"
+							}
+						},
+						{
+							"id": "set-angle-of-motion",
+							"objectClass": "opponentNotes",
+							"sid": 286784809154603,
+							"behaviorType": "Projétil",
+							"parameters": {
+								"angle": "270"
+							}
+						},
+						{
+							"id": "set-speed",
+							"objectClass": "opponentHold",
+							"sid": 411682686886912,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"speed": "baseScrollSpeed * JSON_chart.Get(\"scrollSpeed.\" & difficulty)"
+							}
+						},
+						{
+							"id": "set-angle-of-motion",
+							"objectClass": "opponentHold",
+							"sid": 809705733754157,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"angle": "270"
+							}
+						}
+					],
+					"sid": 862899361053968
+				}
+			],
+			"sid": 656493308516055
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "holdNotes",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "variable",
+					"name": "lenghtMultiplier",
+					"type": "number",
+					"initialValue": "4.8",
+					"comment": "",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 642002543615784
+				},
+				{
+					"functionName": "createHoldNote",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [
+						{
+							"name": "loopVar",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"sid": 202451694688922
+						}
+					],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [],
+					"sid": 574026197318961,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 671928183444523,
+									"parameters": {
+										"first-value": "JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopVar & \".d\")",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 379869968559055,
+									"parameters": {
+										"object-to-create": "hold_0",
+										"layer": "\"L_NOTE_\" & JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopVar & \".d\")",
+										"x": "0",
+										"y": "optionsDictionary.Get(\"noteOffset\") + 96 +\n(\n (\n  baseScrollSpeed * JSON_chart.Get(\"scrollSpeed.\" & difficulty)\n )\n*\n (\n  JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopVar  & \".t\")\n  / 1000\n )\n) + (globalOffset)",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-height",
+									"objectClass": "hold_0",
+									"sid": 753733524715016,
+									"parameters": {
+										"height": "baseScrollSpeed * JSON_chart.Get(\"scrollSpeed.\" & difficulty) * JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopVar & \".l\") / 1000"
+									}
+								}
+							],
+							"sid": 884926186519835
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 692124358402460,
+									"parameters": {
+										"first-value": "JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopVar & \".d\")",
+										"comparison": 0,
+										"second-value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 957405035039306,
+									"parameters": {
+										"object-to-create": "hold_1",
+										"layer": "\"L_NOTE_\" & JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopVar & \".d\")",
+										"x": "0",
+										"y": "optionsDictionary.Get(\"noteOffset\") + 96 +\n(\n (\n  baseScrollSpeed * JSON_chart.Get(\"scrollSpeed.\" & difficulty)\n )\n*\n (\n  JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopVar & \".t\")\n  / 1000\n )\n) + (globalOffset)",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-height",
+									"objectClass": "hold_1",
+									"sid": 881759019080805,
+									"parameters": {
+										"height": "baseScrollSpeed * JSON_chart.Get(\"scrollSpeed.\" & difficulty) * JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopVar & \".l\") / 1000"
+									}
+								}
+							],
+							"sid": 972665036649868
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 420266493001400,
+									"parameters": {
+										"first-value": "JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopVar & \".d\")",
+										"comparison": 0,
+										"second-value": "2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 702227459323252,
+									"parameters": {
+										"object-to-create": "hold_2",
+										"layer": "\"L_NOTE_\" & JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopVar & \".d\")",
+										"x": "0",
+										"y": "optionsDictionary.Get(\"noteOffset\") + 96 +\n(\n (\n  baseScrollSpeed * JSON_chart.Get(\"scrollSpeed.\" & difficulty)\n )\n*\n (\n  JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopVar & \".t\")\n  / 1000\n )\n) + (globalOffset)",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-height",
+									"objectClass": "hold_2",
+									"sid": 521728795791236,
+									"parameters": {
+										"height": "baseScrollSpeed * JSON_chart.Get(\"scrollSpeed.\" & difficulty) * JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopVar & \".l\") / 1000"
+									}
+								}
+							],
+							"sid": 991994047310440
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 918172484541845,
+									"parameters": {
+										"first-value": "JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopVar & \".d\")",
+										"comparison": 0,
+										"second-value": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 498586065803534,
+									"parameters": {
+										"object-to-create": "hold_3",
+										"layer": "\"L_NOTE_\" & JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopVar & \".d\")",
+										"x": "0",
+										"y": "optionsDictionary.Get(\"noteOffset\") + 96 +\n(\n (\n  baseScrollSpeed * JSON_chart.Get(\"scrollSpeed.\" & difficulty)\n )\n*\n (\n  JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopVar & \".t\")\n  / 1000\n )\n) + (globalOffset)",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-height",
+									"objectClass": "hold_3",
+									"sid": 317468501081503,
+									"parameters": {
+										"height": "baseScrollSpeed * JSON_chart.Get(\"scrollSpeed.\" & difficulty) * JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopVar & \".l\") / 1000"
+									}
+								}
+							],
+							"sid": 894901231055119
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 968755578584279,
+									"parameters": {
+										"first-value": "JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopVar & \".d\")",
+										"comparison": 0,
+										"second-value": "4"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 214314126801248,
+									"parameters": {
+										"object-to-create": "hold_4",
+										"layer": "\"L_NOTE_\" & JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopVar & \".d\")",
+										"x": "0",
+										"y": "optionsDictionary.Get(\"noteOffset\") + 96 +\n(\n (\n  baseScrollSpeed * JSON_chart.Get(\"scrollSpeed.\" & difficulty)\n )\n*\n (\n  JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopVar  & \".t\")\n  / 1000\n )\n) + (globalOffset)",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-height",
+									"objectClass": "hold_4",
+									"sid": 510665233474337,
+									"parameters": {
+										"height": "baseScrollSpeed * JSON_chart.Get(\"scrollSpeed.\" & difficulty) * JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopVar & \".l\") / 1000"
+									}
+								}
+							],
+							"sid": 914168136580312
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 825809789325933,
+									"parameters": {
+										"first-value": "JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopVar & \".d\")",
+										"comparison": 0,
+										"second-value": "5"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 153225409694154,
+									"parameters": {
+										"object-to-create": "hold_5",
+										"layer": "\"L_NOTE_\" & JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopVar & \".d\")",
+										"x": "0",
+										"y": "optionsDictionary.Get(\"noteOffset\") + 96 +\n(\n (\n  baseScrollSpeed * JSON_chart.Get(\"scrollSpeed.\" & difficulty)\n )\n*\n (\n  JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopVar & \".t\")\n  / 1000\n )\n) + (globalOffset)",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-height",
+									"objectClass": "hold_5",
+									"sid": 931248812823845,
+									"parameters": {
+										"height": "baseScrollSpeed * JSON_chart.Get(\"scrollSpeed.\" & difficulty) * JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopVar & \".l\") / 1000"
+									}
+								}
+							],
+							"sid": 644353913067080
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 431250063826928,
+									"parameters": {
+										"first-value": "JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopVar & \".d\")",
+										"comparison": 0,
+										"second-value": "6"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 126498110116055,
+									"parameters": {
+										"object-to-create": "hold_6",
+										"layer": "\"L_NOTE_\" & JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopVar & \".d\")",
+										"x": "0",
+										"y": "optionsDictionary.Get(\"noteOffset\") + 96 +\n(\n (\n  baseScrollSpeed * JSON_chart.Get(\"scrollSpeed.\" & difficulty)\n )\n*\n (\n  JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopVar & \".t\")\n  / 1000\n )\n) + (globalOffset)",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-height",
+									"objectClass": "hold_6",
+									"sid": 886228051756163,
+									"parameters": {
+										"height": "baseScrollSpeed * JSON_chart.Get(\"scrollSpeed.\" & difficulty) * JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopVar & \".l\") / 1000"
+									}
+								}
+							],
+							"sid": 218322916678644
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 181367173096869,
+									"parameters": {
+										"first-value": "JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopVar & \".d\")",
+										"comparison": 0,
+										"second-value": "7"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 813611263763976,
+									"parameters": {
+										"object-to-create": "hold_7",
+										"layer": "\"L_NOTE_\" & JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopVar & \".d\")",
+										"x": "0",
+										"y": "optionsDictionary.Get(\"noteOffset\") + 96 +\n(\n (\n  baseScrollSpeed * JSON_chart.Get(\"scrollSpeed.\" & difficulty)\n )\n*\n (\n  JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopVar & \".t\")\n  / 1000\n )\n) + (globalOffset)",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-height",
+									"objectClass": "hold_7",
+									"sid": 988122847227916,
+									"parameters": {
+										"height": "baseScrollSpeed * JSON_chart.Get(\"scrollSpeed.\" & difficulty) * JSON_chart.Get(\"notes.\" & difficulty & \".\" & loopVar & \".l\") / 1000"
+									}
+								}
+							],
+							"sid": 221330436359825
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-height",
+							"objectClass": "opponentHold",
+							"sid": 679659775375915,
+							"parameters": {
+								"comparison": 2,
+								"height": "10"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "opponentHold",
+							"sid": 853237372365927
+						}
+					],
+					"sid": 370193012543621
+				}
+			],
+			"sid": 480464394475894
+		}
+	],
+	"sid": 575366896961215
+}

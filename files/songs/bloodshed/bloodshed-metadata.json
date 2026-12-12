@@ -1,0 +1,14 @@
+{
+  "songName": "Bloodshed",
+  "artist": "rxdial",
+  "playData": {
+    "characters": {
+      "player": "BOYFRIEND",
+      "companion": "GIRLFRIEND",
+      "opponent": "PICO"
+    },
+    "stage": "phillyTrainErect"
+  },
+  "bpm": 170,
+  "zoomPercentage": 0.7
+}

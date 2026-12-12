@@ -1,0 +1,23 @@
+{
+	"name": "noteSplash_1",
+	"plugin-id": "Particles",
+	"sid": 764899985837906,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"image": {
+		"width": 7,
+		"height": 7,
+		"originX": 0.5,
+		"originY": 0.5,
+		"originalSource": "",
+		"exportFormat": "lossless",
+		"exportQuality": 0.8,
+		"fileType": "image/png",
+		"imageSpriteId": 1755249,
+		"useCollisionPoly": true,
+		"tag": ""
+	}
+}

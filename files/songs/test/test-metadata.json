@@ -1,0 +1,14 @@
+{
+    "songName": "Test",
+    "artist": "Kawai Sprite",
+    "playData": {
+        "characters": {
+            "player": "BOYFRIEND",
+            "companion": "GIRLFRIEND",
+            "opponent": "BOYFRIEND"
+        },
+        "stage": "phillyTrainErect"
+    },
+    "bpm": 150,
+    "zoomPercentage": 0.7
+}

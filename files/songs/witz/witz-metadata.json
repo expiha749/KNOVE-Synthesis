@@ -1,0 +1,14 @@
+{
+  "songName": "Witz",
+  "artist": "Darei (ft. Comet)",
+  "playData": {
+    "characters": {
+      "player": "PICO",
+      "companion": "GIRLFRIEND",
+      "opponent": "BOYFRIEND"
+    },
+    "stage": "phillyTrainErect"
+  },
+  "bpm": 184,
+  "zoomPercentage": 0.7
+}

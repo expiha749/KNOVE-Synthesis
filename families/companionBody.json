@@ -1,0 +1,12 @@
+{
+	"name": "companionBody",
+	"plugin-id": "Sprite",
+	"sid": 471816702748519,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"members": [
+		"GIRLFRIEND_BODY",
+		"NENE_BODY"
+	]
+}

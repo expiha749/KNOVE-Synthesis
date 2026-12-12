@@ -1,0 +1,56 @@
+{
+	"name": "beam",
+	"plugin-id": "TiledBg",
+	"sid": 438621869313228,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "lastM",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 690144918957687
+		},
+		{
+			"name": "lastS",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 811278607204488
+		},
+		{
+			"name": "lastB",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 827090257013027
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 546339960923546
+		}
+	],
+	"effectTypes": [
+		{
+			"effectId": "hsladjust",
+			"name": "AjustarHSL"
+		}
+	],
+	"image": {
+		"width": 739,
+		"height": 1,
+		"originX": 0.5,
+		"originY": 0.5,
+		"originalSource": "",
+		"exportFormat": "lossless",
+		"exportQuality": 0.8,
+		"fileType": "image/png",
+		"imageSpriteId": 7876503,
+		"useCollisionPoly": true,
+		"tag": ""
+	}
+}

@@ -1,0 +1,21 @@
+{
+	"name": "characters",
+	"plugin-id": "Sprite",
+	"sid": 172083643838579,
+	"instanceVariables": [
+		{
+			"name": "charNum",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 281369876110443
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"members": [
+		"SINGER",
+		"GIRLFRIEND_BODY",
+		"NENE_BODY"
+	]
+}

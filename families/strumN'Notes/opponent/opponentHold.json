@@ -1,0 +1,49 @@
+{
+	"name": "opponentHold",
+	"plugin-id": "NinePatch",
+	"sid": 473380204501616,
+	"instanceVariables": [
+		{
+			"name": "targetX",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 380737534564826
+		},
+		{
+			"name": "strumTime",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 124554114313170
+		},
+		{
+			"name": "canPress",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 280478858841848
+		},
+		{
+			"name": "dir",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 615803075311509
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Bullet",
+			"name": "Bullet",
+			"sid": 769258521260999
+		}
+	],
+	"effectTypes": [],
+	"members": [
+		"hold_7",
+		"hold_6",
+		"hold_5",
+		"hold_4"
+	]
+}

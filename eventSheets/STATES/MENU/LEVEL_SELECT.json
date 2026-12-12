@@ -1,0 +1,1364 @@
+{
+	"name": "LEVEL_SELECT",
+	"events": [
+		{
+			"eventType": "include",
+			"includeSheet": "STICKER_TRANSITION"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "LOAD_VARS"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "SCROLLABLE_IMAGE"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "GLOBAL"
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "levelSelect",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 888966272152525
+						}
+					],
+					"actions": [
+						{
+							"id": "stop-all",
+							"objectClass": "Áudio",
+							"sid": 429519429680945
+						},
+						{
+							"callFunction": "resetMetronome",
+							"sid": 653980772781707
+						},
+						{
+							"callFunction": "resetScore",
+							"sid": 507908189221469
+						},
+						{
+							"id": "save",
+							"objectClass": "System",
+							"sid": 334237308003038,
+							"parameters": {
+								"slot": "\"menu\""
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Áudio",
+							"sid": 882004657254487,
+							"parameters": {
+								"audio-file": {
+									"path": "knove synthesis level select"
+								},
+								"loop": "looping",
+								"volume": "0",
+								"stereo-pan": "0",
+								"tag-optional": "\"levelSelect\""
+							}
+						},
+						{
+							"id": "request-project-file",
+							"objectClass": "AJAX",
+							"sid": 900366990563906,
+							"parameters": {
+								"tag": "\"lvl\"",
+								"file": {
+									"path": "levelSelectArray.json"
+								}
+							}
+						},
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 943134548230415,
+							"parameters": {
+								"variable": "hasSelectedLevel",
+								"value": "false"
+							}
+						}
+					],
+					"sid": 270865486004549
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Teclado",
+							"sid": 150551715009033,
+							"parameters": {
+								"key": 55
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 701606457635562,
+							"parameters": {
+								"variable": "canChangeLayout"
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "stickerTransition",
+							"sid": 348787417412524
+						},
+						{
+							"id": "fade-volume",
+							"objectClass": "Áudio",
+							"sid": 362504598137116,
+							"parameters": {
+								"tag": "\"levelSelect\"",
+								"db": "-100",
+								"duration": "0.2",
+								"ending": "stop"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 833583936840379,
+							"parameters": {
+								"seconds": "1.0",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "go-to-layout",
+							"objectClass": "System",
+							"sid": 221570049219232,
+							"parameters": {
+								"layout": "CHART_EDITOR_LAYOUT"
+							}
+						}
+					],
+					"sid": 986521986874117
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Teclado",
+							"sid": 340259031941238,
+							"parameters": {
+								"key": 56
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 333889249089753,
+							"parameters": {
+								"variable": "canChangeLayout"
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "stickerTransition",
+							"sid": 285187327170040
+						},
+						{
+							"id": "fade-volume",
+							"objectClass": "Áudio",
+							"sid": 536151472644390,
+							"parameters": {
+								"tag": "\"levelSelect\"",
+								"db": "-100",
+								"duration": "0.2",
+								"ending": "stop"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 616158320567787,
+							"parameters": {
+								"seconds": "1.0",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "go-to-layout",
+							"objectClass": "System",
+							"sid": 722070003374988,
+							"parameters": {
+								"layout": "EVENT_EDITOR_LAYOUT"
+							}
+						}
+					],
+					"sid": 452842788317190
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-completed",
+							"objectClass": "AJAX",
+							"sid": 294661206062247,
+							"parameters": {
+								"tag": "\"lvl\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "load",
+							"objectClass": "levelsArray",
+							"sid": 410670141832555,
+							"parameters": {
+								"json": "AJAX.LastData"
+							}
+						},
+						{
+							"callFunction": "loadLevelArray",
+							"sid": 475288170711774
+						}
+					],
+					"sid": 382463820855420
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-x",
+							"objectClass": "charNames",
+							"sid": 834975954812140,
+							"parameters": {
+								"comparison": 4,
+								"x-co-ordinate": "1280"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-x",
+							"objectClass": "charNames",
+							"sid": 807422933555255,
+							"parameters": {
+								"x": "-968"
+							}
+						}
+					],
+					"sid": 768328496553244
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "CharStuffLVL",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-key-pressed",
+									"objectClass": "Teclado",
+									"sid": 250568492482428,
+									"parameters": {
+										"key": 49
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 958929642597501,
+									"parameters": {
+										"variable": "charLevelSelect",
+										"value": "\"BOYFRIEND\""
+									}
+								}
+							],
+							"sid": 292954529543716
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-key-pressed",
+									"objectClass": "Teclado",
+									"sid": 321807428207097,
+									"parameters": {
+										"key": 50
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 706832575670630,
+									"parameters": {
+										"variable": "charLevelSelect",
+										"value": "\"PICO\""
+									}
+								}
+							],
+							"sid": 809779126810101
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 202687900422434,
+									"parameters": {
+										"variable": "charLevelSelect",
+										"comparison": 0,
+										"value": "\"BOYFRIEND\""
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 213331949567007
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "player_lvselect",
+									"sid": 736903131447889,
+									"parameters": {
+										"frame-number": "0"
+									}
+								},
+								{
+									"id": "set-text",
+									"objectClass": "charNames",
+									"sid": 543711861330606,
+									"parameters": {
+										"text": "\"- Boyfriend & Girlfriend -\""
+									}
+								},
+								{
+									"callFunction": "changeBeamColor",
+									"sid": 624810887945343,
+									"parameters": [
+										"51",
+										"58",
+										"90"
+									]
+								}
+							],
+							"sid": 617498052997060
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 649524498037356,
+									"parameters": {
+										"variable": "charLevelSelect",
+										"comparison": 0,
+										"value": "\"PICO\""
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 712254255255432
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "player_lvselect",
+									"sid": 887333498768889,
+									"parameters": {
+										"frame-number": "1"
+									}
+								},
+								{
+									"id": "set-text",
+									"objectClass": "charNames",
+									"sid": 121018189596126,
+									"parameters": {
+										"text": "\"- Pico & Nene -\""
+									}
+								},
+								{
+									"callFunction": "changeBeamColor",
+									"sid": 859441505638059,
+									"parameters": [
+										"19",
+										"30",
+										"78"
+									]
+								}
+							],
+							"sid": 627311982571670
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-playing",
+									"objectClass": "beam",
+									"sid": 323696504314140,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"M\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "beam",
+									"sid": 981510704091738,
+									"parameters": {
+										"instance-variable": "lastM",
+										"value": "Self.Tween.Value(\"M\")"
+									}
+								},
+								{
+									"id": "set-effect-parameter",
+									"objectClass": "beam",
+									"sid": 730202107460927,
+									"parameters": {
+										"effect": "\"AjustarHSL\"",
+										"parameter-index": "0",
+										"value": "Self.Tween.Value(\"M\")"
+									}
+								}
+							],
+							"sid": 198860046294366
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-playing",
+									"objectClass": "beam",
+									"sid": 259326548304267,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"S\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "beam",
+									"sid": 510464006784829,
+									"parameters": {
+										"instance-variable": "lastS",
+										"value": "Self.Tween.Value(\"S\")"
+									}
+								},
+								{
+									"id": "set-effect-parameter",
+									"objectClass": "beam",
+									"sid": 819754587397288,
+									"parameters": {
+										"effect": "\"AjustarHSL\"",
+										"parameter-index": "1",
+										"value": "Self.Tween.Value(\"S\")"
+									}
+								}
+							],
+							"sid": 218223617276196
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-playing",
+									"objectClass": "beam",
+									"sid": 870581759215089,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"B\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "beam",
+									"sid": 762118982049512,
+									"parameters": {
+										"instance-variable": "lastB",
+										"value": "Self.Tween.Value(\"B\")"
+									}
+								},
+								{
+									"id": "set-effect-parameter",
+									"objectClass": "beam",
+									"sid": 710021494643978,
+									"parameters": {
+										"effect": "\"AjustarHSL\"",
+										"parameter-index": "2",
+										"value": "Self.Tween.Value(\"B\")"
+									}
+								}
+							],
+							"sid": 421662662212146
+						},
+						{
+							"functionName": "changeBeamColor",
+							"functionDescription": "",
+							"functionCategory": "",
+							"functionReturnType": "none",
+							"functionCopyPicked": false,
+							"functionIsAsync": false,
+							"functionParameters": [
+								{
+									"name": "M",
+									"type": "number",
+									"initialValue": "0",
+									"comment": "",
+									"sid": 960960486269437
+								},
+								{
+									"name": "S",
+									"type": "number",
+									"initialValue": "0",
+									"comment": "",
+									"sid": 848472990912346
+								},
+								{
+									"name": "B",
+									"type": "number",
+									"initialValue": "0",
+									"comment": "",
+									"sid": 353150304766844
+								}
+							],
+							"eventType": "function-block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "tween-value",
+									"objectClass": "beam",
+									"sid": 359078718561539,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"M\"",
+										"start-value": "beam.lastM",
+										"end-value": "M",
+										"time": "0.1",
+										"ease": "default",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "tween-value",
+									"objectClass": "beam",
+									"sid": 902867427747358,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"S\"",
+										"start-value": "beam.lastS",
+										"end-value": "S",
+										"time": "0.1",
+										"ease": "default",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "tween-value",
+									"objectClass": "beam",
+									"sid": 169394093040852,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"B\"",
+										"start-value": "beam.lastB",
+										"end-value": "B",
+										"time": "0.1",
+										"ease": "default",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 110421199614922
+						}
+					],
+					"sid": 260657220767194
+				},
+				{
+					"functionName": "loadLevelArray",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 799660857759110,
+							"parameters": {
+								"variable": "songName",
+								"value": "levelsArray.At(0,selectedLevel)"
+							}
+						}
+					],
+					"sid": 625876219792849,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "for",
+									"objectClass": "System",
+									"sid": 889988691973859,
+									"parameters": {
+										"name": "\"lvl\"",
+										"start-index": "0",
+										"end-index": "levelsArray.Height - 1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 749845189465946,
+									"parameters": {
+										"object-to-create": "levelNameShadow",
+										"layer": "\"L_SONGNAME\"",
+										"x": "272 - 10",
+										"y": "loopindex(\"lvl\") * 720 + 10",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 711962227174876,
+									"parameters": {
+										"object-to-create": "levelName",
+										"layer": "\"L_SONGNAME\"",
+										"x": "272",
+										"y": "loopindex(\"lvl\") * 720",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-text",
+									"objectClass": "levelName",
+									"sid": 944294635210256,
+									"parameters": {
+										"text": "levelsArray.At(0,loopindex(\"lvl\"))"
+									}
+								},
+								{
+									"id": "set-text",
+									"objectClass": "levelNameShadow",
+									"sid": 221804694672304,
+									"parameters": {
+										"text": "levelsArray.At(0,loopindex(\"lvl\"))"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "levelName",
+									"sid": 894905450905153,
+									"parameters": {
+										"instance-variable": "id",
+										"value": "loopindex(\"lvl\")"
+									}
+								}
+							],
+							"sid": 861412384329716
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Teclado",
+							"sid": 690496158506405,
+							"parameters": {
+								"key": 38
+							}
+						},
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "selectArrow",
+							"sid": 402904178931315,
+							"parameters": {
+								"instance-variable": "dir"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "signal",
+							"objectClass": "System",
+							"sid": 238778373486395,
+							"parameters": {
+								"tag": "\"changeSongSelection\""
+							}
+						},
+						{
+							"id": "set-size",
+							"objectClass": "selectArrow",
+							"sid": 407178953081513,
+							"parameters": {
+								"width": "45",
+								"height": "24"
+							}
+						},
+						{
+							"id": "tween-two-properties",
+							"objectClass": "selectArrow",
+							"sid": 866312915758686,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "size",
+								"end-x": "57",
+								"end-y": "36",
+								"time": "0.2",
+								"ease": "easeoutcubic",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						}
+					],
+					"sid": 135866861850495,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 623954992494740,
+									"parameters": {
+										"variable": "selectedLevel",
+										"comparison": 4,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 130971643914158,
+									"parameters": {
+										"seconds": "dt",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "subtract-from-eventvar",
+									"objectClass": "System",
+									"sid": 245151264185796,
+									"parameters": {
+										"variable": "selectedLevel",
+										"value": "1"
+									}
+								},
+								{
+									"id": "signal",
+									"objectClass": "System",
+									"sid": 934012857918197,
+									"parameters": {
+										"tag": "\"changeSongSelection\""
+									}
+								}
+							],
+							"sid": 924411985487428
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 390747567241008,
+									"parameters": {
+										"variable": "selectedLevel",
+										"comparison": 3,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 603670332094803,
+									"parameters": {
+										"seconds": "dt",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 975636857631795,
+									"parameters": {
+										"variable": "selectedLevel",
+										"value": "levelsArray.Height - 1"
+									}
+								},
+								{
+									"id": "signal",
+									"objectClass": "System",
+									"sid": 226249313452068,
+									"parameters": {
+										"tag": "\"changeSongSelection\""
+									}
+								}
+							],
+							"sid": 135665889009110
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Teclado",
+							"sid": 438022500723730,
+							"parameters": {
+								"key": 40
+							}
+						},
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "selectArrow",
+							"sid": 403962720546264,
+							"parameters": {
+								"instance-variable": "dir"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-size",
+							"objectClass": "selectArrow",
+							"sid": 736537101250823,
+							"parameters": {
+								"width": "45",
+								"height": "24"
+							}
+						},
+						{
+							"id": "tween-two-properties",
+							"objectClass": "selectArrow",
+							"sid": 801699409285258,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "size",
+								"end-x": "57",
+								"end-y": "36",
+								"time": "0.2",
+								"ease": "easeoutcubic",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						}
+					],
+					"sid": 896237632903338,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 946665607426958,
+									"parameters": {
+										"variable": "selectedLevel",
+										"comparison": 2,
+										"value": "levelsArray.Height - 1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 381689437545190,
+									"parameters": {
+										"seconds": "dt",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 304518289619823,
+									"parameters": {
+										"variable": "selectedLevel",
+										"value": "1"
+									}
+								},
+								{
+									"id": "signal",
+									"objectClass": "System",
+									"sid": 528226782905672,
+									"parameters": {
+										"tag": "\"changeSongSelection\""
+									}
+								}
+							],
+							"sid": 172369782892984
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 938271429808564,
+									"parameters": {
+										"variable": "selectedLevel",
+										"comparison": 5,
+										"value": "levelsArray.Height - 1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 763831038156492,
+									"parameters": {
+										"seconds": "dt",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 493406567398727,
+									"parameters": {
+										"variable": "selectedLevel",
+										"value": "0"
+									}
+								},
+								{
+									"id": "signal",
+									"objectClass": "System",
+									"sid": 201901879960965,
+									"parameters": {
+										"tag": "\"changeSongSelection\""
+									}
+								}
+							],
+							"sid": 986951010388824
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-signal",
+							"objectClass": "System",
+							"sid": 386683093948947,
+							"parameters": {
+								"tag": "\"changeSongSelection\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-height",
+							"objectClass": "player_lvselect",
+							"sid": 388818052003381,
+							"parameters": {
+								"height": "680"
+							}
+						},
+						{
+							"id": "set-width",
+							"objectClass": "player_lvselect",
+							"sid": 630247952397805,
+							"parameters": {
+								"width": "740"
+							}
+						},
+						{
+							"id": "tween-two-properties",
+							"objectClass": "player_lvselect",
+							"sid": 138989269229969,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"bump\"",
+								"property": "size",
+								"end-x": "700",
+								"end-y": "700",
+								"time": "0.2",
+								"ease": "easeoutcubic",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "stop",
+							"objectClass": "Áudio",
+							"sid": 285801030764354,
+							"parameters": {
+								"tag": "\"sel\""
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Áudio",
+							"sid": 625723984281521,
+							"parameters": {
+								"audio-file": {
+									"path": "sounds/CS_select"
+								},
+								"loop": "not-looping",
+								"volume": "0",
+								"stereo-pan": "0",
+								"tag-optional": "\"sel\""
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 386549228044662,
+							"parameters": {
+								"variable": "songName",
+								"value": "levelsArray.At(0,selectedLevel)"
+							}
+						}
+					],
+					"sid": 369947088363042
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 138695043908776
+						}
+					],
+					"actions": [
+						{
+							"id": "set-y",
+							"objectClass": "camera",
+							"sid": 782999737043573,
+							"parameters": {
+								"y": "lerp(Self.Y,selectedLevel * 720,0.3)"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 293077382782852,
+							"parameters": {
+								"variable": "charLevelSelect",
+								"value": "levelsArray.At(1,selectedLevel)"
+							}
+						}
+					],
+					"sid": 383852151052025,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "levelNameShadow",
+									"sid": 343365195830751,
+									"parameters": {
+										"instance-variable": "id",
+										"comparison": 0,
+										"value": "levelName.id"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-x",
+									"objectClass": "levelNameShadow",
+									"sid": 987624801816392,
+									"parameters": {
+										"x": "levelName.X - 20"
+									}
+								}
+							],
+							"sid": 265130478911413
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "levelName",
+							"sid": 650718735595147,
+							"parameters": {
+								"instance-variable": "id",
+								"comparison": 0,
+								"value": "selectedLevel"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "stop-tweens",
+							"objectClass": "levelName",
+							"sid": 598942770124906,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"Xlvl\""
+							}
+						},
+						{
+							"id": "stop-tweens",
+							"objectClass": "levelName",
+							"sid": 972025283835399,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"Alvl\""
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "levelName",
+							"sid": 772922766337472,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"Xlvl\"",
+								"property": "offsetX",
+								"end-value": "272",
+								"time": "0.3",
+								"ease": "easeoutexpo",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "levelName",
+							"sid": 551360071909028,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"Alvl\"",
+								"property": "offsetOpacity",
+								"end-value": "100",
+								"time": "0.3",
+								"ease": "easeoutexpo",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						}
+					],
+					"sid": 309211039890484
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "levelName",
+							"sid": 840001431169059,
+							"parameters": {
+								"instance-variable": "id",
+								"comparison": 1,
+								"value": "selectedLevel"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "stop-tweens",
+							"objectClass": "levelName",
+							"sid": 108815095380079,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"Xlvl\""
+							}
+						},
+						{
+							"id": "stop-tweens",
+							"objectClass": "levelName",
+							"sid": 450181487539830,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"Alvl\""
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "levelName",
+							"sid": 414305947834275,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"Xlvl\"",
+								"property": "offsetX",
+								"end-value": "0",
+								"time": "0.8",
+								"ease": "easeoutexpo",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "levelName",
+							"sid": 957046199199667,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"Alvl\"",
+								"property": "offsetOpacity",
+								"end-value": "0",
+								"time": "0.1",
+								"ease": "easeoutexpo",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						}
+					],
+					"sid": 474477853672350
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-code-pressed",
+							"objectClass": "Teclado",
+							"sid": 914892838918565,
+							"parameters": {
+								"keycode": "optionsDictionary.Get(\"inputAccept\")"
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 587950133092484,
+							"parameters": {
+								"variable": "hasSelectedLevel"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 387731926317686,
+							"parameters": {
+								"variable": "canChangeLayout",
+								"value": "true"
+							}
+						},
+						{
+							"id": "stop",
+							"objectClass": "Áudio",
+							"sid": 409868868366246,
+							"parameters": {
+								"tag": "\"sel\""
+							}
+						},
+						{
+							"id": "fade-volume",
+							"objectClass": "Áudio",
+							"sid": 288179275201455,
+							"parameters": {
+								"tag": "\"levelSelect\"",
+								"db": "-100",
+								"duration": "0.5",
+								"ending": "stop"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Áudio",
+							"sid": 738721240389788,
+							"parameters": {
+								"audio-file": {
+									"path": "sounds/CS_confirm"
+								},
+								"loop": "not-looping",
+								"volume": "0",
+								"stereo-pan": "0",
+								"tag-optional": "\"sel\""
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 174390284842584,
+							"parameters": {
+								"seconds": "1.0",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "go-to-layout",
+							"objectClass": "System",
+							"sid": 638245203053949,
+							"parameters": {
+								"layout": "STATE_GAME_LAYOUT"
+							}
+						}
+					],
+					"sid": 923862146921576
+				}
+			],
+			"sid": 996136563398206
+		}
+	],
+	"sid": 237077481583205
+}

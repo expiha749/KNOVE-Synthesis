@@ -1,0 +1,14 @@
+{
+  "songName": "Faceshoppe",
+  "artist": "rxdialmusic, Bunchie",
+  "playData": {
+    "characters": {
+      "player": "BOYFRIEND",
+      "companion": "GIRLFRIEND",
+      "opponent": "BOYFRIEND"
+    },
+    "stage": "phillyTrainErect"
+  },
+  "bpm": 160,
+  "zoomPercentage": 0.7
+}

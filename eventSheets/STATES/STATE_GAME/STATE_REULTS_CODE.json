@@ -1,0 +1,869 @@
+{
+	"name": "STATE_REULTS_CODE",
+	"events": [
+		{
+			"eventType": "include",
+			"includeSheet": "SCROLLABLE_IMAGE"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "GLOBAL"
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "results",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "variable",
+					"name": "showedPercentage",
+					"type": "boolean",
+					"initialValue": "false",
+					"comment": "",
+					"isStatic": true,
+					"isConstant": false,
+					"sid": 680166293452075
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "Puddles",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-created",
+									"objectClass": "puddle",
+									"sid": 664301738539144
+								}
+							],
+							"actions": [
+								{
+									"id": "tween-two-properties",
+									"objectClass": "puddle",
+									"sid": 149788098093230,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "size",
+										"end-x": "Self.Width * Self.size",
+										"end-y": "Self.Height * Self.size",
+										"time": "2",
+										"ease": "easeoutexpo",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "puddle",
+									"sid": 699851437795965,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetOpacity",
+										"end-value": "0",
+										"time": "2",
+										"ease": "easeoutexpo",
+										"destroy-on-complete": "yes",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 511799602245721
+						},
+						{
+							"functionName": "makePuddle",
+							"functionDescription": "",
+							"functionCategory": "",
+							"functionReturnType": "none",
+							"functionCopyPicked": false,
+							"functionIsAsync": false,
+							"functionParameters": [
+								{
+									"name": "xPos",
+									"type": "number",
+									"initialValue": "0",
+									"comment": "",
+									"sid": 977702814461446
+								},
+								{
+									"name": "yPos",
+									"type": "number",
+									"initialValue": "0",
+									"comment": "",
+									"sid": 869173369226800
+								},
+								{
+									"name": "timeBetween",
+									"type": "number",
+									"initialValue": "0",
+									"comment": "",
+									"sid": 737610696802546
+								},
+								{
+									"name": "color",
+									"type": "number",
+									"initialValue": "0",
+									"comment": "",
+									"sid": 122761235322134
+								},
+								{
+									"name": "simple",
+									"type": "boolean",
+									"initialValue": "false",
+									"comment": "",
+									"sid": 588582565811669
+								}
+							],
+							"eventType": "function-block",
+							"conditions": [],
+							"actions": [],
+							"sid": 459168911138749,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 481313897503020,
+											"parameters": {
+												"variable": "simple"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 521215351217391,
+											"parameters": {
+												"object-to-create": "puddle",
+												"layer": "\"L_BACKGROUND\"",
+												"x": "xPos",
+												"y": "yPos",
+												"create-hierarchy": false,
+												"template-name": "\"big\""
+											}
+										},
+										{
+											"id": "set-animation-frame",
+											"objectClass": "puddle",
+											"sid": 757327960902111,
+											"parameters": {
+												"frame-number": "color"
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 228485360264510,
+											"parameters": {
+												"seconds": "timeBetween",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 546564477170296,
+											"parameters": {
+												"object-to-create": "puddle",
+												"layer": "\"L_BACKGROUND\"",
+												"x": "xPos",
+												"y": "yPos",
+												"create-hierarchy": false,
+												"template-name": "\"mid\""
+											}
+										},
+										{
+											"id": "set-animation-frame",
+											"objectClass": "puddle",
+											"sid": 246936989645654,
+											"parameters": {
+												"frame-number": "color"
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 654472100735972,
+											"parameters": {
+												"seconds": "timeBetween",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 835749088061705,
+											"parameters": {
+												"object-to-create": "puddle",
+												"layer": "\"L_BACKGROUND\"",
+												"x": "xPos",
+												"y": "yPos",
+												"create-hierarchy": false,
+												"template-name": "\"small\""
+											}
+										},
+										{
+											"id": "set-animation-frame",
+											"objectClass": "puddle",
+											"sid": 443912714599131,
+											"parameters": {
+												"frame-number": "color"
+											}
+										}
+									],
+									"sid": 700869301277473
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 386996521624444,
+											"parameters": {
+												"variable": "simple"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 235726418901507,
+											"parameters": {
+												"object-to-create": "puddle",
+												"layer": "\"L_BACKGROUND\"",
+												"x": "xPos",
+												"y": "yPos",
+												"create-hierarchy": false,
+												"template-name": "\"big\""
+											}
+										},
+										{
+											"id": "set-animation-frame",
+											"objectClass": "puddle",
+											"sid": 564711861353638,
+											"parameters": {
+												"frame-number": "color"
+											}
+										}
+									],
+									"sid": 463565827198474
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "every-x-seconds",
+									"objectClass": "System",
+									"sid": 236011007468491,
+									"parameters": {
+										"interval-seconds": "random(0.02,0.4)"
+									}
+								},
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 581481424582216,
+									"parameters": {
+										"variable": "showedPercentage"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "makePuddle",
+									"sid": 388603926184676,
+									"parameters": [
+										"random(0,1280)",
+										"random(0,720)",
+										"random(0.07,0.7)",
+										"int(random(0,puddle.AnimationFrameCount))",
+										false
+									]
+								}
+							],
+							"sid": 410034704693321
+						}
+					],
+					"sid": 561794370048550
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "buildEverythin",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 674866675076764,
+									"parameters": {
+										"variable": "showedPercentage"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 527141566985451
+								}
+							],
+							"actions": [
+								{
+									"id": "tween-one-property",
+									"objectClass": "setasResults",
+									"sid": 733257324574288,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetX",
+										"end-value": "-1",
+										"time": "0.4",
+										"ease": "easeoutexpo",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 846612798879758,
+									"parameters": {
+										"seconds": "0.07",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "redline",
+									"sid": 593189555713972,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetY",
+										"end-value": "0",
+										"time": "1.2",
+										"ease": "easeoutexpo",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 901244741610626,
+									"parameters": {
+										"seconds": "0.2",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "squareSpr",
+									"sid": 154085842818189,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetX",
+										"end-value": "0",
+										"time": "0.1",
+										"ease": "noease",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 242082249653936,
+									"parameters": {
+										"seconds": "0.2",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "typewriter-text",
+									"objectClass": "textResults",
+									"sid": 422407995312747,
+									"parameters": {
+										"text": "\"score\"",
+										"duration": "0.1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 806030992575134,
+									"parameters": {
+										"seconds": "0.2",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "typewriter-text",
+									"objectClass": "scoreResults",
+									"sid": 231445316069092,
+									"parameters": {
+										"text": "score",
+										"duration": "0.3"
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "gradesResults",
+									"sid": 597144167676962,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetX",
+										"end-value": "40",
+										"time": "0.08",
+										"ease": "noease",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 177141195262384,
+									"parameters": {
+										"seconds": "0.08",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "tween-value",
+									"objectClass": "gradesResults",
+									"sid": 885032426631559,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"boing\"",
+										"start-value": "-45",
+										"end-value": "1",
+										"time": "0.6",
+										"ease": "easeoutelastic",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "typewriter-text",
+									"objectClass": "quantResults",
+									"sid": 670116953266673,
+									"parameters": {
+										"text": "\"[color=#FFBFBE]\" & str(totalNotes) & \"[/color]\" & newline &\n\"[color=#FFB6CF]\" & str(maxCombo) & \"[/color]\" & newline &\n\"[color=#FFB1DB]\" & str(perfect) & \"[/color]\" & newline &\n\"[color=#FFAFE8]\" & str(neat) & \"[/color]\" & newline &\n\"[color=#FFA9FE]\" & str(great) & \"[/color]\" & newline &\n\"[color=#E9B0FF]\" & str(okay) & \"[/color]\" & newline &\n\"[color=#D9B2FF]\" & str(bad) & \"[/color]\" & newline &\n\"[color=#C9B2FF]\" & str(terrible) & \"[/color]\" & newline &\n\"[color=#BEB2FF]\" & str(miss) & \"[/color]\" & newline\n",
+										"duration": "0.5"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 516543720593815,
+									"parameters": {
+										"seconds": "0.5",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "resultsChar",
+									"sid": 769118577661479,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"up\"",
+										"property": "offsetY",
+										"end-value": "720",
+										"time": "0.4",
+										"ease": "easeoutback",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 333799321551101
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-playing",
+									"objectClass": "gradesResults",
+									"sid": 343804017262252,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"boing\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-line-height",
+									"objectClass": "gradesResults",
+									"sid": 763830173148076,
+									"parameters": {
+										"line-height": "Self.Tween.Value(\"boing\")"
+									}
+								}
+							],
+							"sid": 290380283544462
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-tweens-finished",
+									"objectClass": "resultsChar",
+									"sid": 374478447671886,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"up\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-active",
+									"objectClass": "resultsChar",
+									"sid": 124467017114021,
+									"behaviorType": "Sine",
+									"parameters": {
+										"state": "active"
+									}
+								}
+							],
+							"sid": 916418593664537
+						}
+					],
+					"sid": 198860429102107
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "percentage",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "variable",
+							"name": "lastText",
+							"type": "string",
+							"initialValue": "",
+							"comment": "",
+							"isStatic": true,
+							"isConstant": false,
+							"sid": 458228848752520
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-start-of-layout",
+									"objectClass": "System",
+									"sid": 435437512093954
+								}
+							],
+							"actions": [
+								{
+									"id": "tween-one-property",
+									"objectClass": "percentage",
+									"sid": 777737398201404,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetY",
+										"end-value": "360",
+										"time": "0.4",
+										"ease": "easeoutback",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 591255375608973,
+									"parameters": {
+										"seconds": "0.4",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "tween-value",
+									"objectClass": "percentage",
+									"sid": 116876178145298,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"P\"",
+										"start-value": "0",
+										"end-value": "int(clearPercentage * 100)",
+										"time": "max(clearPercentage * 3,1)",
+										"ease": "easeoutexpo",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "tween-value",
+									"objectClass": "percentage",
+									"sid": 842710796109817,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"S\"",
+										"start-value": "2",
+										"end-value": "1",
+										"time": "max(clearPercentage * 3,1)",
+										"ease": "easeoutexpo",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Áudio",
+									"sid": 730726457872343,
+									"parameters": {
+										"audio-file": {
+											"path": "resultsNormal-intro"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"resultsIntro\""
+									}
+								}
+							],
+							"sid": 636274037255972
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-playing",
+									"objectClass": "percentage",
+									"sid": 254180528945947,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"P\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "percentage",
+									"sid": 626038240532031,
+									"parameters": {
+										"text": "int(Self.Tween.Value(\"P\")) & \"%\""
+									}
+								}
+							],
+							"sid": 720070229030573,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 181238474766353,
+											"parameters": {
+												"variable": "lastText",
+												"comparison": 1,
+												"value": "percentage.Text"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 245311145728876,
+											"parameters": {
+												"variable": "lastText",
+												"value": "percentage.Text"
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Áudio",
+											"sid": 655022861858689,
+											"parameters": {
+												"audio-file": {
+													"path": "sounds/roleta"
+												},
+												"loop": "not-looping",
+												"volume": "0",
+												"stereo-pan": "0",
+												"tag-optional": "\"roleta\""
+											}
+										},
+										{
+											"id": "set-playback-rate",
+											"objectClass": "Áudio",
+											"sid": 932057351645326,
+											"parameters": {
+												"tag": "\"roleta\"",
+												"playback-rate": "percentage.Tween.Value(\"S\")"
+											}
+										},
+										{
+											"callFunction": "makePuddle",
+											"sid": 670384471713819,
+											"parameters": [
+												"random(0,1280)",
+												"random(0,720)",
+												"0",
+												"int(random(0,puddle.AnimationFrameCount))",
+												true
+											]
+										}
+									],
+									"sid": 698988446880895
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-tweens-finished",
+									"objectClass": "percentage",
+									"sid": 845063084361114,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"P\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "play",
+									"objectClass": "Áudio",
+									"sid": 628851156197468,
+									"parameters": {
+										"audio-file": {
+											"path": "sounds/confirmMenu"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 174855128894751,
+									"parameters": {
+										"seconds": "0.5",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "percentage",
+									"sid": 777717241672814,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetY",
+										"end-value": "1000",
+										"time": "0.4",
+										"ease": "easeinback",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 884525170644590,
+									"parameters": {
+										"variable": "showedPercentage",
+										"value": "true"
+									}
+								}
+							],
+							"sid": 515231422321628
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-ended",
+									"objectClass": "Áudio",
+									"sid": 913150486880264,
+									"parameters": {
+										"tag": "\"resultsIntro\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "play",
+									"objectClass": "Áudio",
+									"sid": 630417087326680,
+									"parameters": {
+										"audio-file": {
+											"path": "resultsNormal"
+										},
+										"loop": "looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"results\""
+									}
+								}
+							],
+							"sid": 930695900289009
+						}
+					],
+					"sid": 677861370158783
+				}
+			],
+			"sid": 328629128373258
+		}
+	],
+	"sid": 762946318690257
+}

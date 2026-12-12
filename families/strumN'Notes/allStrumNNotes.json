@@ -1,0 +1,26 @@
+{
+	"name": "allStrumNNotes",
+	"plugin-id": "Sprite",
+	"sid": 754359844499311,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"members": [
+		"strum_7_sprite",
+		"strum_6_sprite",
+		"strum_5_sprite",
+		"strum_4_sprite",
+		"strum_3_sprite",
+		"strum_2_sprite",
+		"strum_1_sprite",
+		"strum_0_sprite",
+		"note_0",
+		"note_1",
+		"note_2",
+		"note_3",
+		"note_4",
+		"note_5",
+		"note_6",
+		"note_7"
+	]
+}

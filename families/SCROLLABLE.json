@@ -1,0 +1,34 @@
+{
+	"name": "SCROLLABLE",
+	"plugin-id": "TiledBg",
+	"sid": 738410736256855,
+	"instanceVariables": [
+		{
+			"name": "scrollFactor",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 473724986712893
+		},
+		{
+			"name": "scrollDir",
+			"type": "string",
+			"desc": "",
+			"show": true,
+			"sid": 911127837985899
+		},
+		{
+			"name": "scrollTime",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 147891165748534
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"members": [
+		"setasResults",
+		"light"
+	]
+}

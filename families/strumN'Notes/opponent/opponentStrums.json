@@ -1,0 +1,32 @@
+{
+	"name": "opponentStrums",
+	"plugin-id": "Sprite",
+	"sid": 779286921609423,
+	"instanceVariables": [
+		{
+			"name": "dir",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 472805921649477
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 694908705345996
+		}
+	],
+	"effectTypes": [],
+	"members": [
+		"strum_7_mask",
+		"strum_6_mask",
+		"strum_5_mask",
+		"strum_4_mask",
+		"strum_7_sprite",
+		"strum_6_sprite",
+		"strum_5_sprite",
+		"strum_4_sprite"
+	]
+}

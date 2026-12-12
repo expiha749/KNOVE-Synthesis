@@ -1,0 +1,63 @@
+{
+	"name": "positionBar",
+	"plugin-id": "Sprite",
+	"sid": 130541328383175,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "DragnDrop",
+			"name": "DragDrop",
+			"sid": 839045639768970
+		},
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 474980583762124
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 474,
+						"height": 66,
+						"originX": 0.189873417721519,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 3339084,
+						"collisionPoly": {
+							"points": [
+								0.010548523206751039,
+								0,
+								0.18776371308016881,
+								0,
+								0.18776371308016881,
+								1,
+								0.010548523206751039,
+								1
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 888034366363876,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

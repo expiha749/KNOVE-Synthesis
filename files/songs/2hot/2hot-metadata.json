@@ -1,0 +1,14 @@
+{
+  "songName": "2hot",
+  "artist": "Kawai Sprite",
+  "playData": {
+    "characters": {
+      "player": "PICO",
+      "companion": "NENE",
+      "opponent": "PICO"
+    },
+    "stage": "phillyTrainErect"
+  },
+  "bpm": 182,
+  "zoomPercentage": 0.7
+}

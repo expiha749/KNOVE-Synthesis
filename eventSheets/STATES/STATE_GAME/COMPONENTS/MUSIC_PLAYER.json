@@ -1,0 +1,531 @@
+{
+	"name": "MUSIC_PLAYER",
+	"events": [
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-signal",
+					"objectClass": "System",
+					"sid": 862315035492235,
+					"parameters": {
+						"tag": "\"setUpSong\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "preload-by-name",
+					"objectClass": "Áudio",
+					"sid": 114382676159160,
+					"parameters": {
+						"folder": "sounds",
+						"audio-file-name": "\"songs/\" & songName & \"/Inst\""
+					}
+				},
+				{
+					"id": "preload-by-name",
+					"objectClass": "Áudio",
+					"sid": 385419899314786,
+					"parameters": {
+						"folder": "sounds",
+						"audio-file-name": "\"songs/\" & songName & \"/Voices-bf\""
+					}
+				},
+				{
+					"id": "preload-by-name",
+					"objectClass": "Áudio",
+					"sid": 888937471802970,
+					"parameters": {
+						"folder": "sounds",
+						"audio-file-name": "\"songs/\" & songName & \"/Voices-dad\""
+					}
+				},
+				{
+					"id": "wait-for-previous-actions",
+					"objectClass": "System",
+					"sid": 931010807144151
+				},
+				{
+					"id": "add-to-eventvar",
+					"objectClass": "System",
+					"sid": 723450737806383,
+					"parameters": {
+						"variable": "componentsFinished",
+						"value": "1"
+					}
+				}
+			],
+			"sid": 387838997635918
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-eventvar",
+					"objectClass": "System",
+					"sid": 506156538099502,
+					"parameters": {
+						"variable": "componentsFinished",
+						"comparison": 0,
+						"value": "5"
+					}
+				},
+				{
+					"id": "trigger-once-while-true",
+					"objectClass": "System",
+					"sid": 980130631010519
+				}
+			],
+			"actions": [
+				{
+					"callFunction": "countdown",
+					"sid": 692157374081845
+				}
+			],
+			"sid": 412084365210413
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-signal",
+					"objectClass": "System",
+					"sid": 746269759943152,
+					"parameters": {
+						"tag": "\"startSong\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "stop-all",
+					"objectClass": "Áudio",
+					"sid": 948110758214011
+				},
+				{
+					"id": "play-by-name",
+					"objectClass": "Áudio",
+					"sid": 347406579672204,
+					"parameters": {
+						"folder": "sounds",
+						"audio-file-name": "\"songs/\" & songName & \"/Inst\"",
+						"loop": "not-looping",
+						"volume": "0",
+						"stereo-pan": "0",
+						"tag-optional": "\"Inst\""
+					}
+				},
+				{
+					"id": "play-by-name",
+					"objectClass": "Áudio",
+					"sid": 920422925406447,
+					"parameters": {
+						"folder": "sounds",
+						"audio-file-name": "\"songs/\" & songName & \"/Voices-bf\"",
+						"loop": "not-looping",
+						"volume": "0",
+						"stereo-pan": "0",
+						"tag-optional": "\"Voices-bf\""
+					}
+				},
+				{
+					"id": "play-by-name",
+					"objectClass": "Áudio",
+					"sid": 416166514906691,
+					"parameters": {
+						"folder": "sounds",
+						"audio-file-name": "\"songs/\" & songName & \"/Voices-dad\"",
+						"loop": "not-looping",
+						"volume": "0",
+						"stereo-pan": "0",
+						"tag-optional": "\"Voices-dad\""
+					}
+				},
+				{
+					"id": "add-analyser-effect",
+					"objectClass": "Áudio",
+					"sid": 254420333249850,
+					"parameters": {
+						"tag": "\"Inst\"",
+						"fft-size": "32",
+						"smoothing": "0"
+					}
+				},
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 596351007344192,
+					"parameters": {
+						"variable": "songHasStarted",
+						"value": "true"
+					}
+				},
+				{
+					"callFunction": "startScrolling",
+					"sid": 677737724198175
+				}
+			],
+			"sid": 489490646019125
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-ended",
+					"objectClass": "Áudio",
+					"sid": 716911136377310,
+					"parameters": {
+						"tag": "\"Inst\""
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 117210615891549,
+					"parameters": {
+						"variable": "isOnDeathScreen"
+					},
+					"isInverted": true
+				}
+			],
+			"actions": [
+				{
+					"id": "signal",
+					"objectClass": "System",
+					"sid": 193714016637087,
+					"parameters": {
+						"tag": "\"endSong\""
+					}
+				}
+			],
+			"sid": 672831865774631
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-signal",
+					"objectClass": "System",
+					"sid": 812830964256479,
+					"parameters": {
+						"tag": "\"endSong\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-fade-out-time",
+					"objectClass": "FADE",
+					"sid": 195256236648381,
+					"behaviorType": "Esmaecer",
+					"parameters": {
+						"fade-out-time": "0"
+					}
+				},
+				{
+					"id": "set-fade-in-time",
+					"objectClass": "FADE",
+					"sid": 477414905172219,
+					"behaviorType": "Esmaecer",
+					"parameters": {
+						"fade-in-time": "1"
+					}
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 645856044693738,
+					"parameters": {
+						"seconds": "1.5",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "start-fade",
+					"objectClass": "FADE",
+					"sid": 256407032811209,
+					"behaviorType": "Esmaecer"
+				},
+				{
+					"id": "tween-one-property",
+					"objectClass": "camera",
+					"sid": 209626379598494,
+					"behaviorType": "Interpolação",
+					"parameters": {
+						"tags": "\"up\"",
+						"property": "offsetY",
+						"end-value": "Self.Y - 140",
+						"time": "1",
+						"ease": "easeinback",
+						"destroy-on-complete": "no",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				},
+				{
+					"id": "tween-one-property",
+					"objectClass": "camera",
+					"sid": 989881204607679,
+					"behaviorType": "Interpolação",
+					"parameters": {
+						"tags": "\"sides\"",
+						"property": "offsetX",
+						"end-value": "Self.X + choose(-30,30)",
+						"time": "1.5",
+						"ease": "easeinback",
+						"destroy-on-complete": "no",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 855181880574313,
+					"parameters": {
+						"variable": "componentsFinished",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 669235307791532,
+					"parameters": {
+						"variable": "songHasStarted",
+						"value": "false"
+					}
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 422935452450407,
+					"parameters": {
+						"seconds": "1.5",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "go-to-layout",
+					"objectClass": "System",
+					"sid": 312694303751190,
+					"parameters": {
+						"layout": "STATE_RESULTS"
+					}
+				}
+			],
+			"sid": 294598778185046
+		},
+		{
+			"eventType": "comment",
+			"text": "Ajustar tempo da musica em relação à posição"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 740703957183164,
+					"parameters": {
+						"variable": "isOnDeathScreen"
+					},
+					"isInverted": true
+				}
+			],
+			"actions": [],
+			"sid": 110013665346940,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 152143867217265,
+							"parameters": {
+								"first-value": "round(Áudio.PlaybackTime(\"Inst\") / 10)",
+								"comparison": 1,
+								"second-value": "round(position / 10)"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "seek-to",
+							"objectClass": "Áudio",
+							"sid": 804320310794948,
+							"parameters": {
+								"tag": "\"Inst\"",
+								"position": "position"
+							}
+						}
+					],
+					"sid": 591134763528737
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 389007279777727,
+							"parameters": {
+								"first-value": "round(position / 10)",
+								"comparison": 1,
+								"second-value": "round(Áudio.PlaybackTime(\"Voices-bf\") / 10)"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "seek-to",
+							"objectClass": "Áudio",
+							"sid": 660934465103693,
+							"parameters": {
+								"tag": "\"Voices-bf\"",
+								"position": "position"
+							}
+						}
+					],
+					"sid": 967427159724981
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 199753789874799,
+							"parameters": {
+								"first-value": "round(position / 10)",
+								"comparison": 1,
+								"second-value": "round(Áudio.PlaybackTime(\"Voices-dad\") / 10)"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "seek-to",
+							"objectClass": "Áudio",
+							"sid": 943875798615887,
+							"parameters": {
+								"tag": "\"Voices-dad\"",
+								"position": "position"
+							}
+						}
+					],
+					"sid": 304270555806173
+				}
+			]
+		},
+		{
+			"eventType": "comment",
+			"text": "Panning"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 722025445240060,
+					"parameters": {
+						"variable": "isOnDeathScreen"
+					},
+					"isInverted": true
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 116528733993064,
+					"parameters": {
+						"variable": "songHasStarted"
+					}
+				},
+				{
+					"id": "every-tick",
+					"objectClass": "System",
+					"sid": 489857864039183
+				}
+			],
+			"actions": [],
+			"sid": 430089702148903,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "SINGER",
+							"sid": 619295976340146,
+							"parameters": {
+								"instance-variable": "isPlayer"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-stereo-pan",
+							"objectClass": "Áudio",
+							"sid": 522979109077675,
+							"parameters": {
+								"tag": "\"Voices-bf\"",
+								"stereo-pan": "round((camera.X - SINGER.ImagePointX(1)) * -1 / 30)"
+							}
+						},
+						{
+							"id": "set-volume",
+							"objectClass": "Áudio",
+							"sid": 472828084793393,
+							"parameters": {
+								"tag": "\"Voices-bf\"",
+								"db": "round((camera.X - SINGER.ImagePointX(1)) / 300)"
+							}
+						}
+					],
+					"sid": 719235021337583
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "SINGER",
+							"sid": 454461699354385,
+							"parameters": {
+								"instance-variable": "isPlayer"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-stereo-pan",
+							"objectClass": "Áudio",
+							"sid": 977283353523590,
+							"parameters": {
+								"tag": "\"Voices-dad\"",
+								"stereo-pan": "round((camera.X - SINGER.ImagePointX(1)) *-1 / 30)"
+							}
+						},
+						{
+							"id": "set-volume",
+							"objectClass": "Áudio",
+							"sid": 161033072325612,
+							"parameters": {
+								"tag": "\"Voices-dad\"",
+								"db": "round((camera.X - SINGER.ImagePointX(1)) * -1 / 300)"
+							}
+						}
+					],
+					"sid": 554568770656746
+				}
+			]
+		}
+	],
+	"sid": 871358863969572
+}

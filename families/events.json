@@ -1,0 +1,20 @@
+{
+	"name": "events",
+	"plugin-id": "Sprite",
+	"sid": 609870652189174,
+	"instanceVariables": [
+		{
+			"name": "strumTime",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 275894345700468
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"members": [
+		"event_FocusCamera",
+		"event_ZoomCamera"
+	]
+}

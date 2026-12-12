@@ -1,0 +1,353 @@
+{
+	"name": "METRONOME",
+	"events": [
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-signal",
+					"objectClass": "System",
+					"sid": 299087432808602,
+					"parameters": {
+						"tag": "\"setUpSong\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 462915681890200,
+					"parameters": {
+						"variable": "BPM",
+						"value": "JSON_metadata.get(\"bpm\")"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 860916196327924,
+					"parameters": {
+						"variable": "sectionDurationMs",
+						"value": "240 / BPM * 1000"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 820079029274417,
+					"parameters": {
+						"variable": "beatDurationMs",
+						"value": "60 / BPM * 1000"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 218008157995314,
+					"parameters": {
+						"variable": "stepDurationMs",
+						"value": "15 / BPM * 1000"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 862808119823914,
+					"parameters": {
+						"variable": "nextBeatPosition",
+						"value": "beatDurationMs"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 733573867570400,
+					"parameters": {
+						"variable": "nextStepPosition",
+						"value": "stepDurationMs"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 536829390496524,
+					"parameters": {
+						"variable": "nextSectionPosition",
+						"value": "sectionDurationMs"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 290704491894611,
+					"parameters": {
+						"variable": "globalOffset",
+						"value": "(globalOffset * stepDurationMs) / 1000"
+					}
+				},
+				{
+					"id": "add-to-eventvar",
+					"objectClass": "System",
+					"sid": 752883261913936,
+					"parameters": {
+						"variable": "componentsFinished",
+						"value": "1"
+					}
+				}
+			],
+			"sid": 980701378317149
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "metronome",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 549904035649459
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 273741267580735,
+							"parameters": {
+								"variable": "isOnDeathScreen"
+							},
+							"isInverted": true
+						},
+						{
+							"id": "is-tag-playing",
+							"objectClass": "Áudio",
+							"sid": 425638448101500,
+							"parameters": {
+								"tag": "\"Inst\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 538762960066770,
+							"parameters": {
+								"variable": "position",
+								"value": "dt"
+							}
+						}
+					],
+					"sid": 234629801080607
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 143403276802139,
+							"parameters": {
+								"variable": "position",
+								"comparison": 1,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 175112061785468,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 560325192574119,
+									"parameters": {
+										"variable": "position",
+										"comparison": 5,
+										"value": "nextBeatPosition / 1000"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 727508399445574,
+									"parameters": {
+										"variable": "curBeat",
+										"value": "1"
+									}
+								},
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 116237493758078,
+									"parameters": {
+										"variable": "nextBeatPosition",
+										"value": "beatDurationMs"
+									}
+								},
+								{
+									"id": "signal",
+									"objectClass": "System",
+									"sid": 157874262252625,
+									"parameters": {
+										"tag": "\"beatHit\""
+									}
+								}
+							],
+							"sid": 360513697477870
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 260153778842355,
+									"parameters": {
+										"variable": "position",
+										"comparison": 5,
+										"value": "nextStepPosition / 1000"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 642796926883960,
+									"parameters": {
+										"variable": "curStep",
+										"value": "1"
+									}
+								},
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 787734144347844,
+									"parameters": {
+										"variable": "nextStepPosition",
+										"value": "stepDurationMs"
+									}
+								},
+								{
+									"id": "signal",
+									"objectClass": "System",
+									"sid": 855101113814279,
+									"parameters": {
+										"tag": "\"stepHit\""
+									}
+								}
+							],
+							"sid": 743455473012838
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 679111954238742,
+									"parameters": {
+										"variable": "position",
+										"comparison": 5,
+										"value": "nextSectionPosition / 1000"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 526120426877318,
+									"parameters": {
+										"variable": "curSection",
+										"value": "1"
+									}
+								},
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 237926799930181,
+									"parameters": {
+										"variable": "nextSectionPosition",
+										"value": "sectionDurationMs"
+									}
+								},
+								{
+									"id": "signal",
+									"objectClass": "System",
+									"sid": 907289312434703,
+									"parameters": {
+										"tag": "\"sectionHit\""
+									}
+								}
+							],
+							"sid": 558893221324533
+						}
+					]
+				},
+				{
+					"functionName": "resetMetronome",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 914660501969375,
+							"parameters": {
+								"variable": "curBeat",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 444416233969058,
+							"parameters": {
+								"variable": "curSection",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 173630790073601,
+							"parameters": {
+								"variable": "curStep",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 961430277176841,
+							"parameters": {
+								"variable": "position",
+								"value": "0"
+							}
+						}
+					],
+					"sid": 160919214406587
+				}
+			],
+			"sid": 590264618856227
+		}
+	],
+	"sid": 933884529587675
+}

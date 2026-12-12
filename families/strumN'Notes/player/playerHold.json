@@ -1,0 +1,72 @@
+{
+	"name": "playerHold",
+	"plugin-id": "NinePatch",
+	"sid": 347940875626115,
+	"instanceVariables": [
+		{
+			"name": "targetX",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 122908450524140
+		},
+		{
+			"name": "canPress",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 492429209692118
+		},
+		{
+			"name": "strumTime",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 881854239616809
+		},
+		{
+			"name": "isPressing",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 496077597794023
+		},
+		{
+			"name": "baseHue",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 385465143080145
+		},
+		{
+			"name": "dir",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 708525713565822
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Bullet",
+			"name": "Bullet",
+			"sid": 750621405916182
+		}
+	],
+	"effectTypes": [
+		{
+			"effectId": "brightness",
+			"name": "Brightness"
+		},
+		{
+			"effectId": "hsladjust",
+			"name": "AdjustHSL"
+		}
+	],
+	"members": [
+		"hold_0",
+		"hold_1",
+		"hold_2",
+		"hold_3"
+	]
+}

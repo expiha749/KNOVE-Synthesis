@@ -1,0 +1,51 @@
+{
+	"name": "playerStrums",
+	"plugin-id": "Sprite",
+	"sid": 434147450303675,
+	"instanceVariables": [
+		{
+			"name": "dir",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 604170943794314
+		},
+		{
+			"name": "pressin",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 814717516818945
+		},
+		{
+			"name": "sustainin",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 964905347484952
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween2",
+			"sid": 504473117962569
+		},
+		{
+			"behaviorId": "Timer",
+			"name": "Timer",
+			"sid": 357730199678417
+		}
+	],
+	"effectTypes": [],
+	"members": [
+		"strum_3_mask",
+		"strum_2_sprite",
+		"strum_2_mask",
+		"strum_1_sprite",
+		"strum_1_mask",
+		"strum_0_sprite",
+		"strum_0_mask",
+		"strum_3_sprite"
+	]
+}

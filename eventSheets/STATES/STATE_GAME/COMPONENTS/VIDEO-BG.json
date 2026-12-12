@@ -1,0 +1,98 @@
+{
+	"name": "VIDEO-BG",
+	"events": [
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-signal",
+					"objectClass": "System",
+					"sid": 271507583754175,
+					"parameters": {
+						"tag": "\"setUpSong\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-source-2",
+					"objectClass": "Video",
+					"sid": 639012790504418,
+					"parameters": {
+						"primary-source": "songName & \".mp4\"",
+						"primary-format": "mp4-h264",
+						"secondary-source": "\"\"",
+						"secondary-format": "webm-vp9"
+					}
+				}
+			],
+			"sid": 614700252627992
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-signal",
+					"objectClass": "System",
+					"sid": 542430568139789,
+					"parameters": {
+						"tag": "\"startSong\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "play",
+					"objectClass": "Video",
+					"sid": 780077780764495
+				}
+			],
+			"sid": 336914558537483
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 591980614028127,
+					"parameters": {
+						"variable": "isOnDeathScreen"
+					},
+					"isInverted": true
+				}
+			],
+			"actions": [],
+			"sid": 318639263848363,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 138147764949089,
+							"parameters": {
+								"first-value": "round(Video.PlaybackTime / 10)",
+								"comparison": 1,
+								"second-value": "round(position / 10)"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-playback-time",
+							"objectClass": "Video",
+							"sid": 180728991884299,
+							"parameters": {
+								"time": "position"
+							}
+						}
+					],
+					"sid": 594738945848760
+				}
+			]
+		}
+	],
+	"sid": 473973265383899
+}

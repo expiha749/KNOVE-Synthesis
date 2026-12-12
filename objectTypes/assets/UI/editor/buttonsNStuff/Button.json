@@ -1,0 +1,17 @@
+{
+	"name": "Button",
+	"plugin-id": "Button",
+	"sid": 342703311153426,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "control",
+			"type": "string",
+			"desc": "",
+			"show": true,
+			"sid": 494406060472848
+		}
+	],
+	"behaviorTypes": []
+}

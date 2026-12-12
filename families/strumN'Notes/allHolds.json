@@ -1,0 +1,18 @@
+{
+	"name": "allHolds",
+	"plugin-id": "NinePatch",
+	"sid": 203366831627247,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"members": [
+		"hold_7",
+		"hold_6",
+		"hold_5",
+		"hold_4",
+		"hold_3",
+		"hold_2",
+		"hold_1",
+		"hold_0"
+	]
+}

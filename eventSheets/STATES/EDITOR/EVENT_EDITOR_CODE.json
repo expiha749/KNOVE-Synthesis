@@ -1,0 +1,62 @@
+{
+	"name": "EVENT_EDITOR_CODE",
+	"events": [
+		{
+			"eventType": "include",
+			"includeSheet": "EDITOR"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-mouse-wheel",
+					"objectClass": "Mouse",
+					"sid": 578547612589551,
+					"parameters": {
+						"direction": "up"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-layer-scroll",
+					"objectClass": "System",
+					"sid": 140543329290334,
+					"parameters": {
+						"layer": "\"L_CHECKERBOARD\"",
+						"scroll-x": "LayerScrollX(\"L_CHECKERBOARD\") + mouseScrollFactor",
+						"scroll-y": "360"
+					}
+				}
+			],
+			"sid": 778767278234094
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-mouse-wheel",
+					"objectClass": "Mouse",
+					"sid": 445021291777605,
+					"parameters": {
+						"direction": "down"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-layer-scroll",
+					"objectClass": "System",
+					"sid": 216872039968538,
+					"parameters": {
+						"layer": "\"L_CHECKERBOARD\"",
+						"scroll-x": "LayerScrollX(\"L_CHECKERBOARD\") - mouseScrollFactor",
+						"scroll-y": "360"
+					}
+				}
+			],
+			"sid": 614628420595550
+		}
+	],
+	"sid": 618346604563891
+}

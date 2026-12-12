@@ -1,0 +1,58 @@
+{
+	"name": "NENE_BODY",
+	"plugin-id": "Sprite",
+	"sid": 580063599110344,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 479877925922148
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 323,
+						"height": 543,
+						"originX": 0.5,
+						"originY": 1,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 427549,
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "Ponto de Imagem 1",
+								"x": 0.30340557275541796,
+								"y": 0.04419889502762431
+							},
+							{
+								"name": "Ponto de Imagem 2",
+								"x": 0.5510835913312694,
+								"y": 0.15469613259668508
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 784284262496958,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

@@ -1,0 +1,27 @@
+{
+	"name": "playerStrumsSprite",
+	"plugin-id": "Sprite",
+	"sid": 135515285049346,
+	"instanceVariables": [
+		{
+			"name": "baseHue",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 837234784819251
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [
+		{
+			"effectId": "hsladjust",
+			"name": "AdjustHSL"
+		}
+	],
+	"members": [
+		"strum_3_sprite",
+		"strum_2_sprite",
+		"strum_1_sprite",
+		"strum_0_sprite"
+	]
+}

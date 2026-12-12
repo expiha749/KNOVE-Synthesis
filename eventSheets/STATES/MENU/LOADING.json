@@ -1,0 +1,172 @@
+{
+	"name": "LOADING",
+	"events": [
+		{
+			"eventType": "include",
+			"includeSheet": "LOAD_VARS"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "GLOBAL"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-loader-layout-complete",
+					"objectClass": "System",
+					"sid": 341260572463620
+				}
+			],
+			"actions": [
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 791519986056209,
+					"parameters": {
+						"seconds": "0.3",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "set-animation-frame",
+					"objectClass": "loadBf",
+					"sid": 538567795605239,
+					"parameters": {
+						"frame-number": "1"
+					}
+				},
+				{
+					"id": "set-scale",
+					"objectClass": "loadBf",
+					"sid": 465104067805263,
+					"parameters": {
+						"scale": "0.85"
+					}
+				},
+				{
+					"id": "tween-two-properties",
+					"objectClass": "loadBf",
+					"sid": 372416849714138,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"\"",
+						"property": "scale",
+						"end-x": "0.8",
+						"end-y": "0.8",
+						"time": "0.5",
+						"ease": "easeoutcubic",
+						"destroy-on-complete": "no",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				}
+			],
+			"sid": 770121159080901
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-click",
+					"objectClass": "Mouse",
+					"sid": 728977578341872,
+					"parameters": {
+						"mouse-button": "left",
+						"click-type": "clicked"
+					}
+				},
+				{
+					"id": "compare-animation-frame",
+					"objectClass": "loadBf",
+					"sid": 512176887844084,
+					"parameters": {
+						"comparison": 0,
+						"number": "1"
+					}
+				},
+				{
+					"id": "is-boolean-instance-variable-set",
+					"objectClass": "loadBf",
+					"sid": 629035307520441,
+					"parameters": {
+						"instance-variable": "clicked"
+					},
+					"isInverted": true
+				}
+			],
+			"actions": [
+				{
+					"id": "start-fade",
+					"objectClass": "loadBf",
+					"sid": 972608074842348,
+					"behaviorType": "Fade"
+				},
+				{
+					"id": "set-boolean-instvar",
+					"objectClass": "loadBf",
+					"sid": 118346827857980,
+					"parameters": {
+						"instance-variable": "clicked",
+						"value": "true"
+					}
+				}
+			],
+			"sid": 392153559304058
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-fade-out-finished",
+					"objectClass": "loadBf",
+					"sid": 871326017731635,
+					"behaviorType": "Fade"
+				}
+			],
+			"actions": [
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 635512490014205,
+					"parameters": {
+						"seconds": "0.2",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "go-to-layout",
+					"objectClass": "System",
+					"sid": 340430473666485,
+					"parameters": {
+						"layout": "BOTABOTA_LOGO"
+					}
+				}
+			],
+			"sid": 663544566405612
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-tick",
+					"objectClass": "System",
+					"sid": 258717335974034
+				}
+			],
+			"actions": [
+				{
+					"id": "set-opacity",
+					"objectClass": "infoTextLoad",
+					"sid": 384836934573539,
+					"parameters": {
+						"opacity": "loadBf.Opacity"
+					}
+				}
+			],
+			"sid": 402533631765954
+		}
+	],
+	"sid": 591086688592489
+}

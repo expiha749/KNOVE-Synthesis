@@ -1,0 +1,17 @@
+{
+	"name": "volumeSlider",
+	"plugin-id": "sliderbar",
+	"sid": 207961089144242,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "control",
+			"type": "string",
+			"desc": "",
+			"show": true,
+			"sid": 264172760899822
+		}
+	],
+	"behaviorTypes": []
+}

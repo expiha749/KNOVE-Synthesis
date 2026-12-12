@@ -1,0 +1,824 @@
+{
+	"name": "GLOBAL_VARIABLES",
+	"events": [
+		{
+			"eventType": "comment",
+			"text": "HP"
+		},
+		{
+			"eventType": "variable",
+			"name": "health",
+			"type": "number",
+			"initialValue": "50",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 305167392102201
+		},
+		{
+			"eventType": "variable",
+			"name": "maxHealth",
+			"type": "number",
+			"initialValue": "100",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 622799809869336
+		},
+		{
+			"eventType": "comment",
+			"text": "Editors"
+		},
+		{
+			"eventType": "variable",
+			"name": "clipboardHeight",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": true,
+			"isConstant": false,
+			"sid": 175105669937764
+		},
+		{
+			"eventType": "variable",
+			"name": "previewingSongChartEd",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 213472746805766
+		},
+		{
+			"eventType": "variable",
+			"name": "snap",
+			"type": "number",
+			"initialValue": "48",
+			"comment": "",
+			"isStatic": true,
+			"isConstant": false,
+			"sid": 797126083244448
+		},
+		{
+			"eventType": "variable",
+			"name": "mouseScrollFactor",
+			"type": "number",
+			"initialValue": "48",
+			"comment": "",
+			"isStatic": true,
+			"isConstant": false,
+			"sid": 822518235494950
+		},
+		{
+			"eventType": "comment",
+			"text": "Sticker transition"
+		},
+		{
+			"eventType": "variable",
+			"name": "willTransition",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 520192105718324
+		},
+		{
+			"eventType": "variable",
+			"name": "canChangeLayout",
+			"type": "boolean",
+			"initialValue": "true",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 684385672778744
+		},
+		{
+			"eventType": "variable",
+			"name": "stickerCount",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 237172123350660
+		},
+		{
+			"eventType": "comment",
+			"text": "Composer"
+		},
+		{
+			"eventType": "variable",
+			"name": "baseScrollSpeed",
+			"type": "number",
+			"initialValue": "450",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": true,
+			"sid": 195383070986047
+		},
+		{
+			"eventType": "variable",
+			"name": "scrollSpeedPPS",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "(Pixels per second)",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 924011878693273
+		},
+		{
+			"eventType": "variable",
+			"name": "msMargin",
+			"type": "number",
+			"initialValue": "200",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 873994309005749
+		},
+		{
+			"eventType": "variable",
+			"name": "msMarginLowerMult",
+			"type": "number",
+			"initialValue": "0.8",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 264218215044629
+		},
+		{
+			"eventType": "variable",
+			"name": "lateDivider",
+			"type": "number",
+			"initialValue": "2",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 956544335576816
+		},
+		{
+			"eventType": "variable",
+			"name": "globalOffset",
+			"type": "number",
+			"initialValue": "1300",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 264522848469606
+		},
+		{
+			"eventType": "comment",
+			"text": "Metronome"
+		},
+		{
+			"eventType": "variable",
+			"name": "beatDurationMs",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 547031304193204
+		},
+		{
+			"eventType": "variable",
+			"name": "stepDurationMs",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 693354617675929
+		},
+		{
+			"eventType": "variable",
+			"name": "sectionDurationMs",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 170842873747766
+		},
+		{
+			"eventType": "variable",
+			"name": "nextBeatPosition",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 140300448312600
+		},
+		{
+			"eventType": "variable",
+			"name": "nextStepPosition",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 258677947165010
+		},
+		{
+			"eventType": "variable",
+			"name": "nextSectionPosition",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 283193726938788
+		},
+		{
+			"eventType": "variable",
+			"name": "position",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 694973066390399
+		},
+		{
+			"eventType": "variable",
+			"name": "curBeat",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 659320711413819
+		},
+		{
+			"eventType": "variable",
+			"name": "curStep",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 842727310748705
+		},
+		{
+			"eventType": "variable",
+			"name": "curSection",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 931785939059806
+		},
+		{
+			"eventType": "variable",
+			"name": "BPM",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 667510817738855
+		},
+		{
+			"eventType": "comment",
+			"text": "Scoring"
+		},
+		{
+			"eventType": "variable",
+			"name": "score",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 389896257779812
+		},
+		{
+			"eventType": "variable",
+			"name": "perfect",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 790451431754797
+		},
+		{
+			"eventType": "variable",
+			"name": "neat",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 203725502512974
+		},
+		{
+			"eventType": "variable",
+			"name": "great",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 315930894341276
+		},
+		{
+			"eventType": "variable",
+			"name": "okay",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 757153846353756
+		},
+		{
+			"eventType": "variable",
+			"name": "bad",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 956718828405481
+		},
+		{
+			"eventType": "variable",
+			"name": "terrible",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 167312257457263
+		},
+		{
+			"eventType": "variable",
+			"name": "miss",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 780888767325769
+		},
+		{
+			"eventType": "variable",
+			"name": "combo",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 405344649399871
+		},
+		{
+			"eventType": "variable",
+			"name": "totalNotes",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 135291907176058
+		},
+		{
+			"eventType": "variable",
+			"name": "maxCombo",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 889836212645884
+		},
+		{
+			"eventType": "variable",
+			"name": "clearPercentage",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 790264868712455
+		},
+		{
+			"eventType": "comment",
+			"text": "Song info"
+		},
+		{
+			"eventType": "variable",
+			"name": "songName",
+			"type": "string",
+			"initialValue": "test",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 107307007272652
+		},
+		{
+			"eventType": "variable",
+			"name": "difficulty",
+			"type": "string",
+			"initialValue": "hard",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 761118105176943
+		},
+		{
+			"eventType": "comment",
+			"text": "Gameplay"
+		},
+		{
+			"eventType": "variable",
+			"name": "songHasStarted",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 776618130968408
+		},
+		{
+			"eventType": "variable",
+			"name": "componentsFinished",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 170408713213733
+		},
+		{
+			"eventType": "variable",
+			"name": "isOnDeathScreen",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 575614681420321
+		},
+		{
+			"eventType": "variable",
+			"name": "finishedDeathAnimation",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 542484991029581
+		},
+		{
+			"eventType": "variable",
+			"name": "camZoom",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 157410845030352
+		},
+		{
+			"eventType": "variable",
+			"name": "practiceMode",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 546945172400982
+		},
+		{
+			"eventType": "variable",
+			"name": "noteColorRainbow",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 208195497047531
+		},
+		{
+			"eventType": "variable",
+			"name": "rainbowNotes",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 479494867325903
+		},
+		{
+			"eventType": "comment",
+			"text": "Level Select"
+		},
+		{
+			"eventType": "variable",
+			"name": "charLevelSelect",
+			"type": "string",
+			"initialValue": "BOYFRIEND",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 714020987431851
+		},
+		{
+			"eventType": "variable",
+			"name": "selectedLevel",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 142249689517950
+		},
+		{
+			"eventType": "variable",
+			"name": "hasSelectedLevel",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 895534643790394
+		},
+		{
+			"eventType": "comment",
+			"text": "General"
+		},
+		{
+			"eventType": "variable",
+			"name": "q",
+			"type": "string",
+			"initialValue": "\"",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 455417132595911
+		},
+		{
+			"eventType": "variable",
+			"name": "volumeBarCount",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 536991446469616
+		},
+		{
+			"eventType": "comment",
+			"text": "Metadata"
+		},
+		{
+			"eventType": "variable",
+			"name": "songNameMeta",
+			"type": "string",
+			"initialValue": "Test",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 614511106042142
+		},
+		{
+			"eventType": "variable",
+			"name": "artistMeta",
+			"type": "string",
+			"initialValue": "Kawai Sprite",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 992235677081422
+		},
+		{
+			"eventType": "variable",
+			"name": "playerMeta",
+			"type": "string",
+			"initialValue": "BOYFRIEND",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 863142227191153
+		},
+		{
+			"eventType": "variable",
+			"name": "companionMeta",
+			"type": "string",
+			"initialValue": "GIRLFRIEND",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 211851576885210
+		},
+		{
+			"eventType": "variable",
+			"name": "opponentMeta",
+			"type": "string",
+			"initialValue": "BOYFRIEND",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 612472370407874
+		},
+		{
+			"eventType": "variable",
+			"name": "stageMeta",
+			"type": "string",
+			"initialValue": "phillyTrainErect",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 914872074203120
+		},
+		{
+			"eventType": "variable",
+			"name": "zoomPercentageMeta",
+			"type": "number",
+			"initialValue": "0.7",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 854636863333167
+		},
+		{
+			"eventType": "variable",
+			"name": "scrollEasy",
+			"type": "number",
+			"initialValue": "1.6",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 601405021340397
+		},
+		{
+			"eventType": "variable",
+			"name": "scrollNormal",
+			"type": "number",
+			"initialValue": "2",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 475308407421071
+		},
+		{
+			"eventType": "variable",
+			"name": "scrollHard",
+			"type": "number",
+			"initialValue": "2.6",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 874614680372088
+		},
+		{
+			"eventType": "comment",
+			"text": "Input"
+		},
+		{
+			"eventType": "variable",
+			"name": "inputingLeft",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 706030922251879
+		},
+		{
+			"eventType": "variable",
+			"name": "inputingDown",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 223137064105973
+		},
+		{
+			"eventType": "variable",
+			"name": "inputingUp",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 130703351754834
+		},
+		{
+			"eventType": "variable",
+			"name": "inputingRight",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 332845009973869
+		},
+		{
+			"eventType": "variable",
+			"name": "HPgain",
+			"type": "number",
+			"initialValue": "2",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 940209298364062
+		},
+		{
+			"eventType": "variable",
+			"name": "HPloss",
+			"type": "number",
+			"initialValue": "5",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 125452773687560
+		},
+		{
+			"eventType": "variable",
+			"name": "perfectMargin",
+			"type": "number",
+			"initialValue": "0.03",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 238549007704438
+		},
+		{
+			"eventType": "variable",
+			"name": "neatMargin",
+			"type": "number",
+			"initialValue": "0.25",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 160853492163767
+		},
+		{
+			"eventType": "variable",
+			"name": "greatMargin",
+			"type": "number",
+			"initialValue": "0.4",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 172608755829322
+		},
+		{
+			"eventType": "variable",
+			"name": "okayMargin",
+			"type": "number",
+			"initialValue": "0.5",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 880902535479692
+		},
+		{
+			"eventType": "variable",
+			"name": "badMargin",
+			"type": "number",
+			"initialValue": "0.65",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 261634680012988
+		},
+		{
+			"eventType": "variable",
+			"name": "terribleMargin",
+			"type": "number",
+			"initialValue": "0.8",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 129457886365119
+		},
+		{
+			"eventType": "variable",
+			"name": "sustainHPgain",
+			"type": "number",
+			"initialValue": "0.5",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 348247823669332
+		},
+		{
+			"eventType": "variable",
+			"name": "heightFactor",
+			"type": "number",
+			"initialValue": "64",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 295313562325827
+		}
+	],
+	"sid": 323704742356357
+}

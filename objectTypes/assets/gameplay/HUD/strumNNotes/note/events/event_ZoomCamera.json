@@ -1,0 +1,74 @@
+{
+	"name": "event_ZoomCamera",
+	"plugin-id": "Sprite",
+	"sid": 162014470962125,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "zoomPercentage",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 912960089836848
+		},
+		{
+			"name": "duration",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 668970156057057
+		},
+		{
+			"name": "ease",
+			"type": "string",
+			"desc": "",
+			"show": true,
+			"sid": 889098024842112
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 211,
+						"height": 211,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 4548871,
+						"collisionPoly": {
+							"points": [
+								0.02843601895734597,
+								0,
+								0.9715639810426541,
+								0,
+								0.9715639810426541,
+								1,
+								0.02843601895734597,
+								1
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 682466126085974,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

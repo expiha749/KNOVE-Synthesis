@@ -1,0 +1,60 @@
+{
+	"name": "neneTv",
+	"plugin-id": "Sprite",
+	"sid": 215008961950565,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 393,
+						"height": 318,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 5776656,
+						"collisionPoly": {
+							"points": [
+								0.6980443475099966,
+								0,
+								1,
+								0,
+								1,
+								0.5852912118364298,
+								0,
+								1,
+								0,
+								1,
+								0,
+								0.40061206294127566,
+								0,
+								0,
+								0.10439840058160679,
+								0
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 333308761729058,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}
