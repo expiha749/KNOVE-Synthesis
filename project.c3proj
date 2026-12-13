@@ -15,6 +15,13 @@
 		},
 		{
 			"type": "plugin",
+			"id": "AdvancedRandom",
+			"name": "Advanced Random",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
 			"id": "Arr",
 			"name": "Array",
 			"author": "Scirra",
@@ -262,7 +269,8 @@
 					"debugText3",
 					"Browser",
 					"Video",
-					"ms"
+					"ms",
+					"AdvancedRandom"
 				],
 				"subfolders": [],
 				"name": "Plugins"
@@ -372,6 +380,14 @@
 								],
 								"subfolders": [],
 								"name": "results"
+							},
+							{
+								"items": [
+									"bgcoisa",
+									"noteBg"
+								],
+								"subfolders": [],
+								"name": "options"
 							}
 						],
 						"name": "UI"
@@ -677,7 +693,8 @@
 			"BOTABOTA_LOGO",
 			"LEVEL_SELECT",
 			"STATE_GAME_LAYOUT",
-			"STATE_RESULTS"
+			"STATE_RESULTS",
+			"OPTIONS"
 		],
 		"subfolders": [
 			{
@@ -693,7 +710,9 @@
 		]
 	},
 	"eventSheets": {
-		"items": [],
+		"items": [
+			"OPTIONS"
+		],
 		"subfolders": [
 			{
 				"items": [

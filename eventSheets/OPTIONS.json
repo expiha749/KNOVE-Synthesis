@@ -1,0 +1,457 @@
+{
+	"name": "OPTIONS",
+	"events": [
+		{
+			"eventType": "variable",
+			"name": "snakeDir",
+			"type": "number",
+			"initialValue": "1",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 662974907904187
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "GLOBAL"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "LOAD_VARS"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-timer",
+					"objectClass": "bgcoisa",
+					"sid": 659524322652438,
+					"behaviorType": "Timer",
+					"parameters": {
+						"tag": "\"a\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-animation-frame",
+					"objectClass": "bgcoisa",
+					"sid": 585588769943712,
+					"parameters": {
+						"frame-number": "int(random(0,3.9))"
+					}
+				},
+				{
+					"id": "start-timer",
+					"objectClass": "bgcoisa",
+					"sid": 872135782424192,
+					"behaviorType": "Timer",
+					"parameters": {
+						"duration": "random(0.5,2)",
+						"type": "once",
+						"tag": "\"a\""
+					}
+				},
+				{
+					"id": "set-effect-parameter",
+					"objectClass": "bgcoisa",
+					"sid": 769808408959447,
+					"parameters": {
+						"effect": "\"AdjustHSL\"",
+						"parameter-index": "0",
+						"value": "0"
+					}
+				}
+			],
+			"sid": 726881131651769,
+			"isOrBlock": true
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 804989106129378
+				}
+			],
+			"actions": [
+				{
+					"id": "set-animation-frame",
+					"objectClass": "bgcoisa",
+					"sid": 823589475413158,
+					"parameters": {
+						"frame-number": "int(random(0,3.9))"
+					}
+				},
+				{
+					"id": "start-timer",
+					"objectClass": "bgcoisa",
+					"sid": 903344712822705,
+					"behaviorType": "Timer",
+					"parameters": {
+						"duration": "random(0.5,2)",
+						"type": "once",
+						"tag": "\"a\""
+					}
+				},
+				{
+					"id": "octaves",
+					"objectClass": "AdvancedRandom",
+					"sid": 139411493916336,
+					"parameters": {
+						"count": "16"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 113329265301629,
+					"parameters": {
+						"variable": "snakeDir",
+						"value": "int(random(0,3.9))"
+					}
+				},
+				{
+					"id": "set-at-xyz",
+					"objectClass": "noteBg",
+					"sid": 913821995024598,
+					"parameters": {
+						"x": "int(random(0,noteBg.Width))",
+						"y": "int(random(0,noteBg.Height))",
+						"z": "1",
+						"value": "snakeDir"
+					}
+				}
+			],
+			"sid": 791459375091579,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "for-each-element",
+							"objectClass": "noteBg",
+							"sid": 987562020227901,
+							"parameters": {
+								"axes": "xy"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 457910105056385,
+							"parameters": {
+								"object-to-create": "bgcoisa",
+								"layer": "0",
+								"x": "noteBg.CurX * 64",
+								"y": "noteBg.CurY * 64",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "seed",
+							"objectClass": "AdvancedRandom",
+							"sid": 905952616985678,
+							"parameters": {
+								"seed": "str(random(0,100))"
+							}
+						},
+						{
+							"id": "set-at-xyz",
+							"objectClass": "noteBg",
+							"sid": 765456993667408,
+							"parameters": {
+								"x": "noteBg.CurX",
+								"y": "noteBg.CurY",
+								"z": "0",
+								"value": "AdvancedRandom.Classic2d(noteBg.CurX,noteBg.CurY) * 100"
+							}
+						}
+					],
+					"sid": 320889300904208
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-tick",
+					"objectClass": "System",
+					"sid": 791759185566511
+				}
+			],
+			"actions": [
+				{
+					"id": "set-effect-parameter",
+					"objectClass": "bgcoisa",
+					"sid": 949237762026858,
+					"parameters": {
+						"effect": "\"AdjustHSL\"",
+						"parameter-index": "0",
+						"value": "(noteBg.At(Self.X/64,Self.Y/64, 0))"
+					}
+				},
+				{
+					"id": "set-animation-frame",
+					"objectClass": "bgcoisa",
+					"sid": 812225204927007,
+					"parameters": {
+						"frame-number": "noteBg.At(Self.X / 64, Self.y / 64, 1)"
+					}
+				}
+			],
+			"sid": 703495956975455,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "for-each-element",
+							"objectClass": "noteBg",
+							"sid": 170643732711966,
+							"parameters": {
+								"axes": "xy"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-at-xyz",
+							"objectClass": "noteBg",
+							"sid": 768731887582465,
+							"parameters": {
+								"x": "noteBg.CurX",
+								"y": "noteBg.CurY",
+								"z": "0",
+								"value": "noteBg.CurValue + 0.3"
+							}
+						}
+					],
+					"sid": 519532217665463,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-current-value",
+									"objectClass": "noteBg",
+									"sid": 868679964682144,
+									"parameters": {
+										"comparison": 4,
+										"value": "100"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-at-xyz",
+									"objectClass": "noteBg",
+									"sid": 166695874626428,
+									"parameters": {
+										"x": "noteBg.CurX",
+										"y": "noteBg.CurY",
+										"z": "0",
+										"value": "0"
+									}
+								}
+							],
+							"sid": 335297980295459
+						}
+					]
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-x-seconds",
+					"objectClass": "System",
+					"sid": 355357359459036,
+					"parameters": {
+						"interval-seconds": "0.6"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 240905859709762,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "for-each-element",
+							"objectClass": "noteBg",
+							"sid": 956705819723240,
+							"parameters": {
+								"axes": "xy"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 592091198998566,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-at-xyz",
+									"objectClass": "noteBg",
+									"sid": 396215478771416,
+									"parameters": {
+										"x": "noteBg.CurX",
+										"y": "noteBg.CurY",
+										"z": "1",
+										"comparison": 0,
+										"value": "snakeDir"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 345657940123866,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 598692604384922,
+											"parameters": {
+												"variable": "snakeDir",
+												"comparison": 0,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-at-xyz",
+											"objectClass": "noteBg",
+											"sid": 609369920875656,
+											"parameters": {
+												"x": "noteBg.CurX = 0 ? noteBg.Width : noteBg.CurX - 1",
+												"y": "noteBg.CurY",
+												"z": "1",
+												"value": "snakeDir"
+											}
+										}
+									],
+									"sid": 844201639749418
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 432392570832660,
+											"parameters": {
+												"variable": "snakeDir",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-at-xyz",
+											"objectClass": "noteBg",
+											"sid": 511156782554402,
+											"parameters": {
+												"x": "noteBg.CurX",
+												"y": "noteBg.CurY = noteBg.Height ? 0 : noteBg.CurY + 1",
+												"z": "1",
+												"value": "snakeDir"
+											}
+										}
+									],
+									"sid": 274726482161650
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 586833659800268,
+											"parameters": {
+												"variable": "snakeDir",
+												"comparison": 0,
+												"value": "2"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-at-xyz",
+											"objectClass": "noteBg",
+											"sid": 731806314103438,
+											"parameters": {
+												"x": "noteBg.CurX",
+												"y": "noteBg.CurY = 0 ? noteBg.Height : noteBg.CurX - 1",
+												"z": "1",
+												"value": "snakeDir"
+											}
+										}
+									],
+									"sid": 270291333149056
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 564218817511401,
+											"parameters": {
+												"variable": "snakeDir",
+												"comparison": 0,
+												"value": "3"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-at-xyz",
+											"objectClass": "noteBg",
+											"sid": 184117083299458,
+											"parameters": {
+												"x": "noteBg.CurX = noteBg.Width ? 0 : noteBg.CurX + 1",
+												"y": "noteBg.CurY",
+												"z": "1",
+												"value": "snakeDir"
+											}
+										}
+									],
+									"sid": 546027744627280
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-x-seconds",
+					"objectClass": "System",
+					"sid": 408087639331945,
+					"parameters": {
+						"interval-seconds": "1.0"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 549098138947988
+		}
+	],
+	"sid": 325722216643568
+}

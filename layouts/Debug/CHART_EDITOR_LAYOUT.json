@@ -5721,7 +5721,20 @@
 		}
 	],
 	"sid": 274334508942106,
-	"nonworld-instances": [],
+	"nonworld-instances": [
+		{
+			"type": "noteBg",
+			"properties": {
+				"width": 21,
+				"height": 13,
+				"depth": 2
+			},
+			"uid": 432,
+			"sid": 289672645473348,
+			"tags": "",
+			"instanceVariables": {}
+		}
+	],
 	"effectTypes": [],
 	"width": 1280,
 	"height": 720,
