@@ -485,16 +485,6 @@
 		},
 		{
 			"eventType": "variable",
-			"name": "practiceMode",
-			"type": "boolean",
-			"initialValue": "false",
-			"comment": "",
-			"isStatic": false,
-			"isConstant": false,
-			"sid": 546945172400982
-		},
-		{
-			"eventType": "variable",
 			"name": "noteColorRainbow",
 			"type": "number",
 			"initialValue": "0",
@@ -560,16 +550,6 @@
 			"isStatic": false,
 			"isConstant": false,
 			"sid": 455417132595911
-		},
-		{
-			"eventType": "variable",
-			"name": "volumeBarCount",
-			"type": "number",
-			"initialValue": "0",
-			"comment": "",
-			"isStatic": false,
-			"isConstant": false,
-			"sid": 536991446469616
 		},
 		{
 			"eventType": "comment",
@@ -818,6 +798,30 @@
 			"isStatic": false,
 			"isConstant": false,
 			"sid": 295313562325827
+		},
+		{
+			"eventType": "comment",
+			"text": "[h1] Options"
+		},
+		{
+			"eventType": "variable",
+			"name": "practiceMode",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 190463901848255
+		},
+		{
+			"eventType": "variable",
+			"name": "volumeBarCount",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 151602942341796
 		}
 	],
 	"sid": 323704742356357
