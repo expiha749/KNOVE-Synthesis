@@ -102,13 +102,24 @@
 							"eventType": "block",
 							"conditions": [
 								{
-									"id": "compare-y",
+									"id": "is-playing",
 									"objectClass": "volumetray",
-									"sid": 212904416126734,
+									"sid": 547510477129120,
+									"behaviorType": "Tween",
 									"parameters": {
-										"comparison": 5,
-										"y-co-ordinate": "40"
-									}
+										"tags": "\"a\""
+									},
+									"isInverted": true
+								},
+								{
+									"id": "is-playing",
+									"objectClass": "volumetray",
+									"sid": 348369023026225,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"b\""
+									},
+									"isInverted": true
 								}
 							],
 							"actions": [
@@ -215,13 +226,24 @@
 							"eventType": "block",
 							"conditions": [
 								{
-									"id": "compare-y",
+									"id": "is-playing",
 									"objectClass": "volumetray",
-									"sid": 611808512687941,
+									"sid": 317185461999935,
+									"behaviorType": "Tween",
 									"parameters": {
-										"comparison": 5,
-										"y-co-ordinate": "40"
-									}
+										"tags": "\"a\""
+									},
+									"isInverted": true
+								},
+								{
+									"id": "is-playing",
+									"objectClass": "volumetray",
+									"sid": 144516553353052,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"b\""
+									},
+									"isInverted": true
 								}
 							],
 							"actions": [
@@ -414,25 +436,183 @@
 					"sid": 353083961604455
 				},
 				{
-					"eventType": "block",
-					"conditions": [
+					"eventType": "group",
+					"disabled": true,
+					"title": "fazer depois",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
 						{
-							"id": "on-start-of-layout",
-							"objectClass": "System",
-							"sid": 210893888594852
+							"eventType": "variable",
+							"name": "lastY",
+							"type": "number",
+							"initialValue": "-49",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 582928940277088
+						},
+						{
+							"eventType": "variable",
+							"name": "lastMovement",
+							"type": "string",
+							"initialValue": "a",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 269913922995681
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-start-of-layout",
+									"objectClass": "System",
+									"sid": 205922947705402
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "volumetray",
+									"sid": 372791416518802,
+									"parameters": {
+										"frame-number": "volumeBarCount"
+									}
+								}
+							],
+							"sid": 974308035081554,
+							"disabled": true,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 923585341998916,
+											"parameters": {
+												"variable": "lastMovement",
+												"comparison": 0,
+												"value": "\"a\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-y",
+											"objectClass": "volumetray",
+											"sid": 818338966399588,
+											"parameters": {
+												"y": "lastY"
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "volumetray",
+											"sid": 918855028836377,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"a\"",
+												"property": "offsetY",
+												"end-value": "52",
+												"time": "(lastY + 49 / 91) * -0.3",
+												"ease": "noease",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 865927886635927,
+									"disabled": true
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 308184683466254,
+											"parameters": {
+												"variable": "lastMovement",
+												"comparison": 0,
+												"value": "\"b\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-y",
+											"objectClass": "volumetray",
+											"sid": 941016875924351,
+											"parameters": {
+												"y": "lastY"
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "volumetray",
+											"sid": 847029583288636,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"b\"",
+												"property": "offsetY",
+												"end-value": "-49",
+												"time": "(lastY + 49 / 91) * -0.3",
+												"ease": "noease",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 404740534861027,
+									"disabled": true
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-playing",
+									"objectClass": "volumetray",
+									"sid": 511660301251835,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"a\""
+									}
+								},
+								{
+									"id": "is-playing",
+									"objectClass": "volumetray",
+									"sid": 938196716726607,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"b\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 964282574290597,
+									"parameters": {
+										"variable": "lastY",
+										"value": "volumetray.Y"
+									}
+								}
+							],
+							"sid": 788733556206590,
+							"disabled": true,
+							"isOrBlock": true
 						}
 					],
-					"actions": [
-						{
-							"id": "set-animation-frame",
-							"objectClass": "volumetray",
-							"sid": 481385095879724,
-							"parameters": {
-								"frame-number": "volumeBarCount"
-							}
-						}
-					],
-					"sid": 234386258726894
+					"sid": 301231894314878
 				}
 			],
 			"sid": 753548559920746
