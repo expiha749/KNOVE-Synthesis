@@ -3,7 +3,7 @@
 	"events": [
 		{
 			"eventType": "comment",
-			"text": "HP"
+			"text": "[h1] HP"
 		},
 		{
 			"eventType": "variable",
@@ -27,7 +27,7 @@
 		},
 		{
 			"eventType": "comment",
-			"text": "Editors"
+			"text": "[h1] Editors"
 		},
 		{
 			"eventType": "variable",
@@ -71,7 +71,7 @@
 		},
 		{
 			"eventType": "comment",
-			"text": "Sticker transition"
+			"text": "[h1] Sticker transition"
 		},
 		{
 			"eventType": "variable",
@@ -105,7 +105,7 @@
 		},
 		{
 			"eventType": "comment",
-			"text": "Composer"
+			"text": "[h1] Composer"
 		},
 		{
 			"eventType": "variable",
@@ -131,7 +131,7 @@
 			"eventType": "variable",
 			"name": "msMargin",
 			"type": "number",
-			"initialValue": "200",
+			"initialValue": "300",
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
@@ -169,7 +169,7 @@
 		},
 		{
 			"eventType": "comment",
-			"text": "Metronome"
+			"text": "[h1] Metronome"
 		},
 		{
 			"eventType": "variable",
@@ -283,7 +283,7 @@
 		},
 		{
 			"eventType": "comment",
-			"text": "Scoring"
+			"text": "[h1] Scoring"
 		},
 		{
 			"eventType": "variable",
@@ -407,7 +407,7 @@
 		},
 		{
 			"eventType": "comment",
-			"text": "Song info"
+			"text": "[h1] Song info"
 		},
 		{
 			"eventType": "variable",
@@ -431,7 +431,7 @@
 		},
 		{
 			"eventType": "comment",
-			"text": "Gameplay"
+			"text": "[h1] Gameplay"
 		},
 		{
 			"eventType": "variable",
@@ -515,7 +515,7 @@
 		},
 		{
 			"eventType": "comment",
-			"text": "Level Select"
+			"text": "[h1] Level Select"
 		},
 		{
 			"eventType": "variable",
@@ -549,7 +549,7 @@
 		},
 		{
 			"eventType": "comment",
-			"text": "General"
+			"text": "[h1] General"
 		},
 		{
 			"eventType": "variable",
@@ -573,7 +573,7 @@
 		},
 		{
 			"eventType": "comment",
-			"text": "Metadata"
+			"text": "[h1] Metadata"
 		},
 		{
 			"eventType": "variable",
@@ -677,7 +677,7 @@
 		},
 		{
 			"eventType": "comment",
-			"text": "Input"
+			"text": "[h1] Input"
 		},
 		{
 			"eventType": "variable",
