@@ -141,6 +141,15 @@
 		},
 		{
 			"type": "plugin",
+			"id": "ppstudio_newgroundsio_plugin",
+			"name": "NGIO",
+			"author": "Pixel Perfect Studio",
+			"bundled": true,
+			"version": "0.0.0.4",
+			"sdkVersion": 2
+		},
+		{
+			"type": "plugin",
 			"id": "sliderbar",
 			"name": "Slider bar",
 			"author": "Scirra",
@@ -270,7 +279,8 @@
 					"Browser",
 					"Video",
 					"ms",
-					"AdvancedRandom"
+					"AdvancedRandom",
+					"NGIO"
 				],
 				"subfolders": [],
 				"name": "Plugins"

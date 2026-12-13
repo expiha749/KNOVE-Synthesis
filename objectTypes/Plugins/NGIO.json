@@ -1,0 +1,21 @@
+{
+	"name": "NGIO",
+	"plugin-id": "ppstudio_newgroundsio_plugin",
+	"sid": 383522098976630,
+	"singleglobal-inst": {
+		"type": "NGIO",
+		"properties": {
+			"game-version": "1.0.0",
+			"appID": "",
+			"aesKey": "",
+			"checkHostLicense": false,
+			"autoLogNewView": true,
+			"native-notifications": true,
+			"native-suspend": true,
+			"prevent-default": true
+		},
+		"uid": 218,
+		"sid": 603622416299794,
+		"tags": ""
+	}
+}
