@@ -109,7 +109,7 @@
 						{
 							"id": "tween-value",
 							"objectClass": "GENERALTWEEN",
-							"sid": 391428761482041,
+							"sid": 953575994759465,
 							"behaviorType": "Tween",
 							"parameters": {
 								"tags": "\"zoomNoteArray\"",
@@ -472,13 +472,13 @@
 						{
 							"id": "tween-two-properties",
 							"objectClass": "bola",
-							"sid": 424464203900487,
+							"sid": 605661058796219,
 							"behaviorType": "Tween",
 							"parameters": {
 								"tags": "\"\"",
 								"property": "scale",
-								"end-x": "4",
-								"end-y": "4",
+								"end-x": "6",
+								"end-y": "6",
 								"time": "random(2,5)",
 								"ease": "default",
 								"destroy-on-complete": "no",
@@ -543,12 +543,12 @@
 						{
 							"id": "tween-value",
 							"objectClass": "GENERALTWEEN",
-							"sid": 397666200672424,
+							"sid": 570630288620971,
 							"behaviorType": "Tween",
 							"parameters": {
 								"tags": "\"XposNoteArray\"",
 								"start-value": "LayerScrollX(\"L_NOTEARRAY\")",
-								"end-value": "random(0,1280)",
+								"end-value": "random(256,960)",
 								"time": "2",
 								"ease": "default",
 								"destroy-on-complete": "no",
@@ -560,12 +560,12 @@
 						{
 							"id": "tween-value",
 							"objectClass": "GENERALTWEEN",
-							"sid": 688624113773805,
+							"sid": 886923475146188,
 							"behaviorType": "Tween",
 							"parameters": {
 								"tags": "\"YposNoteArray\"",
 								"start-value": "LayerScrollY(\"L_NOTEARRAY\")",
-								"end-value": "random(0,720)",
+								"end-value": "random(-24,680)",
 								"time": "2",
 								"ease": "default",
 								"destroy-on-complete": "no",

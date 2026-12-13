@@ -50,6 +50,10 @@
 		{
 			"effectId": "pixellate",
 			"name": "Pixellate"
+		},
+		{
+			"effectId": "posterize",
+			"name": "Posterize"
 		}
 	],
 	"animations": {

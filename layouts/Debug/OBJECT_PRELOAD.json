@@ -4477,6 +4477,12 @@
 							"parameters": {
 								"size": 8
 							}
+						},
+						"Posterize": {
+							"isEnabled": true,
+							"parameters": {
+								"levels": 4
+							}
 						}
 					},
 					"materialSurfaceType": "smooth",

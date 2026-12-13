@@ -262,6 +262,13 @@
 		},
 		{
 			"type": "effect",
+			"id": "posterize",
+			"name": "Posterize",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "effect",
 			"id": "skymen_BetterOutline",
 			"name": "Better Outline",
 			"author": "skymen",
