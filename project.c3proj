@@ -234,8 +234,29 @@
 		},
 		{
 			"type": "effect",
+			"id": "crystalball",
+			"name": "Crystal ball",
+			"author": "Brad Larson",
+			"bundled": false
+		},
+		{
+			"type": "effect",
 			"id": "hsladjust",
 			"name": "Adjust HSL",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "effect",
+			"id": "lens2",
+			"name": "Lens2",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "effect",
+			"id": "pixellate",
+			"name": "Pixellate",
 			"author": "Scirra",
 			"bundled": false
 		},
@@ -286,7 +307,12 @@
 				"name": "Plugins"
 			},
 			{
-				"items": [],
+				"items": [
+					"GENERALTWEEN",
+					"camera",
+					"FADE",
+					"Flash"
+				],
 				"subfolders": [
 					{
 						"items": [
@@ -394,7 +420,8 @@
 							{
 								"items": [
 									"bgcoisa",
-									"noteBg"
+									"noteBg",
+									"bola"
 								],
 								"subfolders": [],
 								"name": "options"
@@ -403,12 +430,7 @@
 						"name": "UI"
 					},
 					{
-						"items": [
-							"camera",
-							"FADE",
-							"GENERALTWEEN",
-							"Flash"
-						],
+						"items": [],
 						"subfolders": [
 							{
 								"items": [
@@ -1488,6 +1510,14 @@
 					"name": "resultsNormal-intro.webm",
 					"type": "audio/webm; codecs=opus",
 					"sid": 361709039103369,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "knove options.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 916700334185336,
 					"file-info": {
 						"purpose": "none"
 					}

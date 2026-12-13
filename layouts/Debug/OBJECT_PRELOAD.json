@@ -4412,10 +4412,83 @@
 					"world": {
 						"x": 1472,
 						"y": 549,
-						"width": 64,
-						"height": 64,
+						"width": 6.153846153846154,
+						"height": 6.153846153846154,
 						"originX": 0,
 						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "bola",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 460,
+					"sid": 790754208193683,
+					"tags": "",
+					"instanceVariables": {
+						"xsped": 0,
+						"ysped": 0,
+						"sped": 10
+					},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"effects": {
+						"Lens2": {
+							"isEnabled": true,
+							"parameters": {
+								"magnification": 0.01
+							}
+						},
+						"AdjustHSL": {
+							"isEnabled": true,
+							"parameters": {
+								"hue": 0,
+								"saturation": 1,
+								"luminosity": 1
+							}
+						},
+						"CrystalBall": {
+							"isEnabled": true,
+							"parameters": {
+								"radius": 0.5,
+								"refractive-index": 0.7
+							}
+						},
+						"Pixellate": {
+							"isEnabled": true,
+							"parameters": {
+								"size": 8
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1408,
+						"y": 706,
+						"width": 64,
+						"height": 64,
+						"originX": 0.5,
+						"originY": 0.5,
 						"color": [
 							1,
 							1,

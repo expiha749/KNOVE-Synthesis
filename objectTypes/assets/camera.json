@@ -1,0 +1,120 @@
+{
+	"name": "camera",
+	"plugin-id": "Sprite",
+	"sid": 260819892063065,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "target",
+			"type": "string",
+			"desc": "",
+			"show": true,
+			"sid": 322378111665879
+		},
+		{
+			"name": "targetTweenMode",
+			"type": "string",
+			"desc": "",
+			"show": true,
+			"sid": 615307351978253
+		},
+		{
+			"name": "targetX",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 961780324007726
+		},
+		{
+			"name": "targetY",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 795634454926458
+		},
+		{
+			"name": "targetTweenTime",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 561959286540838
+		},
+		{
+			"name": "zoomTweenMode",
+			"type": "string",
+			"desc": "",
+			"show": true,
+			"sid": 465771457595654
+		},
+		{
+			"name": "zoomPercentage",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 419645105712939
+		},
+		{
+			"name": "zoomTweenTime",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 931854700530286
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "scrollto",
+			"name": "CentrarEm",
+			"sid": 480469208029646
+		},
+		{
+			"behaviorId": "Tween",
+			"name": "Interpolação",
+			"sid": 850624196451211
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 1280,
+						"height": 720,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 6057389,
+						"collisionPoly": {
+							"points": [
+								0.3160000000000002,
+								0.3760000000000003,
+								0.6799999999999997,
+								0.3760000000000003,
+								0.6799999999999997,
+								0.6639999999999997,
+								0.3160000000000002,
+								0.6639999999999997
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 782461731169321,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}
