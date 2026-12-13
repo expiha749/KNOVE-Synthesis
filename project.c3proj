@@ -16,35 +16,35 @@
 		{
 			"type": "plugin",
 			"id": "Arr",
-			"name": "Matriz",
+			"name": "Array",
 			"author": "Scirra",
 			"bundled": false
 		},
 		{
 			"type": "plugin",
 			"id": "Audio",
-			"name": "Áudio",
+			"name": "Audio",
 			"author": "Scirra",
 			"bundled": false
 		},
 		{
 			"type": "plugin",
 			"id": "Browser",
-			"name": "Navegador",
+			"name": "Browser",
 			"author": "Scirra",
 			"bundled": false
 		},
 		{
 			"type": "plugin",
 			"id": "Button",
-			"name": "Botão",
+			"name": "Button",
 			"author": "Scirra",
 			"bundled": false
 		},
 		{
 			"type": "plugin",
 			"id": "Dictionary",
-			"name": "Dicionário",
+			"name": "Dictionary",
 			"author": "Scirra",
 			"bundled": false
 		},
@@ -58,14 +58,14 @@
 		{
 			"type": "plugin",
 			"id": "Keyboard",
-			"name": "Teclado",
+			"name": "Keyboard",
 			"author": "Scirra",
 			"bundled": false
 		},
 		{
 			"type": "plugin",
 			"id": "List",
-			"name": "Lista",
+			"name": "List",
 			"author": "Scirra",
 			"bundled": false
 		},
@@ -79,14 +79,14 @@
 		{
 			"type": "plugin",
 			"id": "NinePatch",
-			"name": "9-secções",
+			"name": "9-patch",
 			"author": "Scirra",
 			"bundled": false
 		},
 		{
 			"type": "plugin",
 			"id": "Particles",
-			"name": "Partículas",
+			"name": "Particles",
 			"author": "Scirra",
 			"bundled": false
 		},
@@ -100,28 +100,28 @@
 		{
 			"type": "plugin",
 			"id": "Spritefont2",
-			"name": "Fonte de sprites",
+			"name": "Sprite font",
 			"author": "Scirra",
 			"bundled": false
 		},
 		{
 			"type": "plugin",
 			"id": "Text",
-			"name": "Texto",
+			"name": "Text",
 			"author": "Scirra",
 			"bundled": false
 		},
 		{
 			"type": "plugin",
 			"id": "TextBox",
-			"name": "Entrada de texto",
+			"name": "Text input",
 			"author": "Scirra",
 			"bundled": false
 		},
 		{
 			"type": "plugin",
 			"id": "TiledBg",
-			"name": "Plano de Fundo em Blocos",
+			"name": "Tiled Background",
 			"author": "Scirra",
 			"bundled": false
 		},
@@ -135,98 +135,98 @@
 		{
 			"type": "plugin",
 			"id": "sliderbar",
-			"name": "Barra deslizante",
+			"name": "Slider bar",
 			"author": "Scirra",
 			"bundled": false
 		},
 		{
 			"type": "plugin",
 			"id": "video",
-			"name": "Vídeo",
+			"name": "Video",
 			"author": "Scirra",
 			"bundled": false
 		},
 		{
 			"type": "behavior",
 			"id": "Bullet",
-			"name": "Projétil",
+			"name": "Bullet",
 			"author": "Scirra",
 			"bundled": false
 		},
 		{
 			"type": "behavior",
 			"id": "DragnDrop",
-			"name": "Arrastar & Soltar",
+			"name": "Drag & Drop",
 			"author": "Scirra",
 			"bundled": false
 		},
 		{
 			"type": "behavior",
 			"id": "Fade",
-			"name": "Esmaecer",
+			"name": "Fade",
 			"author": "Scirra",
 			"bundled": false
 		},
 		{
 			"type": "behavior",
 			"id": "Sin",
-			"name": "Senóide",
+			"name": "Sine",
 			"author": "Scirra",
 			"bundled": false
 		},
 		{
 			"type": "behavior",
 			"id": "Timer",
-			"name": "Cronômetro",
+			"name": "Timer",
 			"author": "Scirra",
 			"bundled": false
 		},
 		{
 			"type": "behavior",
 			"id": "Tween",
-			"name": "Interpolação",
+			"name": "Tween",
 			"author": "Scirra",
 			"bundled": false
 		},
 		{
 			"type": "behavior",
 			"id": "scrollto",
-			"name": "Centrar em",
+			"name": "Scroll To",
 			"author": "Scirra",
 			"bundled": false
 		},
 		{
 			"type": "effect",
 			"id": "blacknwhite",
-			"name": "Preto & branco",
+			"name": "Black & white",
 			"author": "Scirra",
 			"bundled": false
 		},
 		{
 			"type": "effect",
 			"id": "brightness",
-			"name": "Brilho",
+			"name": "Brightness",
 			"author": "Scirra",
 			"bundled": false
 		},
 		{
 			"type": "effect",
 			"id": "bulge",
-			"name": "Bojo",
+			"name": "Bulge",
 			"author": "Brad Larson",
 			"bundled": false
 		},
 		{
 			"type": "effect",
 			"id": "hsladjust",
-			"name": "Ajustar HSL",
+			"name": "Adjust HSL",
 			"author": "Scirra",
 			"bundled": false
 		},
 		{
 			"type": "effect",
 			"id": "skymen_BetterOutline",
-			"name": "[Better Outline]",
+			"name": "Better Outline",
 			"author": "skymen",
 			"bundled": true,
 			"version": "2.1.0.1"
@@ -234,14 +234,14 @@
 		{
 			"type": "effect",
 			"id": "warpobject",
-			"name": "Deformar objeto",
+			"name": "Warp object",
 			"author": "Scirra",
 			"bundled": false
 		},
 		{
 			"type": "effect",
 			"id": "water",
-			"name": "Água",
+			"name": "Water",
 			"author": "Viktor Korsun",
 			"bundled": false
 		}
@@ -1960,7 +1960,7 @@
 		"authorEmail": "",
 		"authorWebsite": "https://knove.straw.page/",
 		"appId": "com.botabota.knove",
-		"saveLLMContextFile": true,
+		"saveLLMContextFile": false,
 		"pixelRounding": false,
 		"fov": 0.7853981633974483,
 		"useLoaderLayout": true,
