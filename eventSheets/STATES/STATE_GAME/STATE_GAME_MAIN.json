@@ -19,6 +19,23 @@
 					],
 					"actions": [
 						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 991001002004150,
+							"parameters": {
+								"variable": "isPaused",
+								"value": "false"
+							}
+						},
+						{
+							"id": "set-time-scale",
+							"objectClass": "System",
+							"sid": 991001002004151,
+							"parameters": {
+								"time-scale": "1"
+							}
+						},
+						{
 							"id": "set-eventvar-value",
 							"objectClass": "System",
 							"sid": 711330707813282,
@@ -63,15 +80,6 @@
 							}
 						},
 						{
-							"id": "request-url",
-							"objectClass": "AJAX",
-							"sid": 866022476300228,
-							"parameters": {
-								"tag": "\"metadata\"",
-								"url": "\"songs/\" & songName & \"/\" & songName & \"-metadata.json\""
-							}
-						},
-						{
 							"id": "create-object",
 							"objectClass": "System",
 							"sid": 153156027285884,
@@ -86,6 +94,146 @@
 						}
 					],
 					"sid": 989855508180037
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 991001002004160
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 991001002004161,
+							"parameters": {
+								"variable": "playtestMode"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 991001002004162,
+							"parameters": {
+								"variable": "songNameMeta",
+								"value": "JSON_metadata.Get(\"songName\")"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 991001002004163,
+							"parameters": {
+								"variable": "artistMeta",
+								"value": "JSON_metadata.Get(\"artist\")"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 991001002004164,
+							"parameters": {
+								"variable": "playerMeta",
+								"value": "JSON_metadata.Get(\"playData.characters.player\")"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 991001002004165,
+							"parameters": {
+								"variable": "companionMeta",
+								"value": "JSON_metadata.Get(\"playData.characters.companion\")"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 991001002004166,
+							"parameters": {
+								"variable": "opponentMeta",
+								"value": "JSON_metadata.Get(\"playData.characters.opponent\")"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 991001002004167,
+							"parameters": {
+								"variable": "stageMeta",
+								"value": "JSON_metadata.Get(\"playData.stage\")"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 991001002004168,
+							"parameters": {
+								"variable": "BPM",
+								"value": "JSON_metadata.Get(\"bpm\")"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 991001002004169,
+							"parameters": {
+								"variable": "zoomPercentageMeta",
+								"value": "JSON_metadata.Get(\"zoomPercentage\")"
+							}
+						},
+						{
+							"id": "signal",
+							"objectClass": "System",
+							"sid": 991001002004170,
+							"parameters": {
+								"tag": "\"setUpSong\""
+							}
+						},
+						{
+							"id": "signal",
+							"objectClass": "System",
+							"sid": 991001002004171,
+							"parameters": {
+								"tag": "\"setUpCharacters\""
+							}
+						}
+					],
+					"sid": 991001002004172
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 991001002004180
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 991001002004181,
+							"parameters": {
+								"variable": "playtestMode"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "request-url",
+							"objectClass": "AJAX",
+							"sid": 866022476300228,
+							"parameters": {
+								"tag": "\"metadata\"",
+								"url": "\"songs/\" & songName & \"/\" & songName & \"-metadata.json\""
+							}
+						}
+					],
+					"sid": 991001002004182
 				},
 				{
 					"eventType": "block",
@@ -1941,6 +2089,379 @@
 		{
 			"eventType": "include",
 			"includeSheet": "GLOBAL"
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "playtestNav",
+			"description": "Pause menu (ESC), 7 chart editor, M level select",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Teclado",
+							"sid": 991001002004100,
+							"parameters": {
+								"key": 27
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 991001002004102,
+							"parameters": {
+								"variable": "isOnDeathScreen"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [],
+					"sid": 991001002004109,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 991001002004111,
+									"parameters": {
+										"variable": "isPaused"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 991001002004112,
+									"parameters": {
+										"variable": "isPaused",
+										"value": "false"
+									}
+								},
+								{
+									"id": "set-time-scale",
+									"objectClass": "System",
+									"sid": 991001002004113,
+									"parameters": {
+										"time-scale": "1"
+									}
+								},
+								{
+									"id": "set-paused",
+									"objectClass": "Áudio",
+									"sid": 158757412070380,
+									"parameters": {
+										"tag": "\"Inst\"",
+										"state": "resume"
+									}
+								},
+								{
+									"id": "set-paused",
+									"objectClass": "Áudio",
+									"sid": 514992160470860,
+									"parameters": {
+										"tag": "\"Voices-bf\"",
+										"state": "resume"
+									}
+								},
+								{
+									"id": "set-paused",
+									"objectClass": "Áudio",
+									"sid": 638276898456464,
+									"parameters": {
+										"tag": "\"Voices-dad\"",
+										"state": "resume"
+									}
+								}
+							],
+							"sid": 991001002004118
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 991001002004101
+								}
+							],
+							"actions": [
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 991001002004103,
+									"parameters": {
+										"variable": "isPaused",
+										"value": "true"
+									}
+								},
+								{
+									"id": "set-time-scale",
+									"objectClass": "System",
+									"sid": 991001002004104,
+									"parameters": {
+										"time-scale": "0"
+									}
+								},
+								{
+									"id": "set-paused",
+									"objectClass": "Áudio",
+									"sid": 991001002004105,
+									"parameters": {
+										"tag": "\"Inst\"",
+										"state": "pause"
+									}
+								},
+								{
+									"id": "set-paused",
+									"objectClass": "Áudio",
+									"sid": 991001002004106,
+									"parameters": {
+										"tag": "\"Voices-bf\"",
+										"state": "pause"
+									}
+								},
+								{
+									"id": "set-paused",
+									"objectClass": "Áudio",
+									"sid": 991001002004107,
+									"parameters": {
+										"tag": "\"Voices-dad\"",
+										"state": "pause"
+									}
+								}
+							],
+							"sid": 991001002004119
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Teclado",
+							"sid": 991001002004120,
+							"parameters": {
+								"key": 13
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 991001002004121,
+							"parameters": {
+								"variable": "isPaused"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 991001002004122,
+							"parameters": {
+								"variable": "isPaused",
+								"value": "false"
+							}
+						},
+						{
+							"id": "set-time-scale",
+							"objectClass": "System",
+							"sid": 757080747110798,
+							"parameters": {
+								"time-scale": "1"
+							}
+						},
+						{
+							"id": "set-paused",
+							"objectClass": "Áudio",
+							"sid": 744321080428067,
+							"parameters": {
+								"tag": "\"Inst\"",
+								"state": "resume"
+							}
+						},
+						{
+							"id": "set-paused",
+							"objectClass": "Áudio",
+							"sid": 673950401340940,
+							"parameters": {
+								"tag": "\"Voices-bf\"",
+								"state": "resume"
+							}
+						},
+						{
+							"id": "set-paused",
+							"objectClass": "Áudio",
+							"sid": 991001002004126,
+							"parameters": {
+								"tag": "\"Voices-dad\"",
+								"state": "pause"
+							}
+						}
+					],
+					"sid": 991001002004128
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Teclado",
+							"sid": 991001002004130,
+							"parameters": {
+								"key": 77
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 991001002004131,
+							"parameters": {
+								"variable": "isPaused"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 991001002004132,
+							"parameters": {
+								"variable": "isPaused",
+								"value": "false"
+							}
+						},
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 991001002004133,
+							"parameters": {
+								"variable": "playtestMode",
+								"value": "false"
+							}
+						},
+						{
+							"id": "set-time-scale",
+							"objectClass": "System",
+							"sid": 991001002004134,
+							"parameters": {
+								"time-scale": "1"
+							}
+						},
+						{
+							"callFunction": "stickerTransition",
+							"sid": 991001002004135
+						},
+						{
+							"id": "stop-all",
+							"objectClass": "Áudio",
+							"sid": 991001002004136
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 991001002004137,
+							"parameters": {
+								"seconds": "1.0",
+								"use-timescale": false
+							}
+						},
+						{
+							"id": "go-to-layout",
+							"objectClass": "System",
+							"sid": 991001002004138,
+							"parameters": {
+								"layout": "LEVEL_SELECT"
+							}
+						}
+					],
+					"sid": 991001002004139
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Teclado",
+							"sid": 991001002004140,
+							"parameters": {
+								"key": 55
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 991001002004141,
+							"parameters": {
+								"variable": "canChangeLayout"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 991001002004142,
+							"parameters": {
+								"variable": "isPaused",
+								"value": "false"
+							}
+						},
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 991001002004143,
+							"parameters": {
+								"variable": "playtestMode",
+								"value": "false"
+							}
+						},
+						{
+							"id": "set-time-scale",
+							"objectClass": "System",
+							"sid": 991001002004144,
+							"parameters": {
+								"time-scale": "1"
+							}
+						},
+						{
+							"callFunction": "stickerTransition",
+							"sid": 991001002004145
+						},
+						{
+							"id": "stop-all",
+							"objectClass": "Áudio",
+							"sid": 991001002004146
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 991001002004147,
+							"parameters": {
+								"seconds": "1.0",
+								"use-timescale": false
+							}
+						},
+						{
+							"id": "go-to-layout",
+							"objectClass": "System",
+							"sid": 991001002004148,
+							"parameters": {
+								"layout": "CHART_EDITOR_LAYOUT"
+							}
+						}
+					],
+					"sid": 991001002004149
+				}
+			],
+			"sid": 991001002003039
 		}
 	],
 	"sid": 317322826558453

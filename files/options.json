@@ -18,8 +18,8 @@
         "ratingPosY": 250,
         "comboPosX": 500,
         "comboPosY": 312,
-        "downscroll": 0,
-        "practiceMode": 1,
+        "downscroll": 1,
+        "practiceMode": 0,
         "showMs": 0,
         "inputVolUp": 187,
         "inputVolDown": 189

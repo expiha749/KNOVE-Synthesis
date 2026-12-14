@@ -7,10 +7,56 @@
 				{
 					"id": "on-signal",
 					"objectClass": "System",
+					"sid": 991001002003031,
+					"parameters": {
+						"tag": "\"setUpSong\""
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 991001002003032,
+					"parameters": {
+						"variable": "playtestMode"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 991001002003033,
+					"parameters": {
+						"variable": "scrollSpeedPPS",
+						"value": "baseScrollSpeed * JSON_chart.Get(\"scrollSpeed.\" & difficulty)"
+					}
+				},
+				{
+					"callFunction": "generateSongChart",
+					"sid": 991001002003034
+				}
+			],
+			"sid": 991001002003035
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-signal",
+					"objectClass": "System",
 					"sid": 634077629862098,
 					"parameters": {
 						"tag": "\"setUpSong\""
 					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 991001002003030,
+					"parameters": {
+						"variable": "playtestMode"
+					},
+					"isInverted": true
 				}
 			],
 			"actions": [
@@ -1720,7 +1766,7 @@
 							"id": "set-speed",
 							"objectClass": "playerNotes",
 							"sid": 173377633218553,
-							"behaviorType": "Projétil",
+							"behaviorType": "Proj\u00e9til",
 							"parameters": {
 								"speed": "baseScrollSpeed * JSON_chart.Get(\"scrollSpeed.\" & difficulty)"
 							}
@@ -1729,7 +1775,7 @@
 							"id": "set-angle-of-motion",
 							"objectClass": "playerNotes",
 							"sid": 712448017116393,
-							"behaviorType": "Projétil",
+							"behaviorType": "Proj\u00e9til",
 							"parameters": {
 								"angle": "270"
 							}
@@ -1756,7 +1802,7 @@
 							"id": "set-speed",
 							"objectClass": "opponentNotes",
 							"sid": 359222389901355,
-							"behaviorType": "Projétil",
+							"behaviorType": "Proj\u00e9til",
 							"parameters": {
 								"speed": "baseScrollSpeed * JSON_chart.Get(\"scrollSpeed.\" & difficulty)"
 							}
@@ -1765,7 +1811,7 @@
 							"id": "set-angle-of-motion",
 							"objectClass": "opponentNotes",
 							"sid": 286784809154603,
-							"behaviorType": "Projétil",
+							"behaviorType": "Proj\u00e9til",
 							"parameters": {
 								"angle": "270"
 							}

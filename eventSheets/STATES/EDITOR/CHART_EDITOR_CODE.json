@@ -122,7 +122,7 @@
 						},
 						{
 							"id": "preload-by-name",
-							"objectClass": "Áudio",
+							"objectClass": "\u00c1udio",
 							"sid": 874513544611661,
 							"parameters": {
 								"folder": "sounds",
@@ -411,7 +411,7 @@
 					"actions": [
 						{
 							"id": "play-by-name",
-							"objectClass": "Áudio",
+							"objectClass": "\u00c1udio",
 							"sid": 959068605569529,
 							"parameters": {
 								"folder": "sounds",
@@ -427,12 +427,12 @@
 							"objectClass": "checkerboard",
 							"sid": 460327920783702,
 							"parameters": {
-								"height": "int(Áudio.Duration(\"Inst\") / stepDurationMs * 1000) * 48"
+								"height": "int(\u00c1udio.Duration(\"Inst\") / stepDurationMs * 1000) * 48"
 							}
 						},
 						{
 							"id": "stop-all",
-							"objectClass": "Áudio",
+							"objectClass": "\u00c1udio",
 							"sid": 685429025659780
 						}
 					],
@@ -653,6 +653,149 @@
 							"sid": 815894100266340
 						}
 					]
+				},
+				{
+					"functionName": "syncChartForPlaytest",
+					"functionDescription": "Rebuild JSON_chart + JSON_metadata from editor for playtest (supports empty chart)",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [],
+					"sid": 991001002003020,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "TextJSON",
+									"sid": 991001002005001,
+									"parameters": {
+										"text": "\"{\" & newline &\n\"  \" & q & \"scrollSpeed\" & q & \": {\" & q & \"easy\" & q & \":\" & scrollEasy & \",\" & q & \"normal\" & q & \":\" & scrollNormal & \",\" & q & \"hard\" & q & \":\" & scrollHard & \"},\" & newline &\n\"  \" & q & \"notes\" & q & \": {\" & newline &\n\"      \" & q & difficulty & q & \": [\""
+									}
+								}
+							],
+							"sid": 991001002005002
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 991001002005003,
+									"parameters": {
+										"first-value": "chartEditorNotes.Count",
+										"comparison": 4,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "append-text",
+									"objectClass": "TextJSON",
+									"sid": 991001002005004,
+									"parameters": {
+										"text": "newline"
+									}
+								}
+							],
+							"sid": 991001002005005,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "for-each",
+											"objectClass": "System",
+											"sid": 991001002005006,
+											"parameters": {
+												"object": "chartEditorNotes"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "append-text",
+											"objectClass": "TextJSON",
+											"sid": 991001002005007,
+											"parameters": {
+												"text": "\"          {\" & q & \"d\" & q & \": \" & chartEditorNotes.AnimationFrame & \",\" & q & \"t\" & q & \": \" & chartEditorNotes.strumTime & \",\" & q & \"l\" & q & \": \" & chartEditorNotes.length & \"},\" & newline"
+											}
+										}
+									],
+									"sid": 991001002005008
+								},
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "set-text",
+											"objectClass": "TextJSON",
+											"sid": 991001002005009,
+											"parameters": {
+												"text": "left(Self.Text, len(Self.Text) - 2)"
+											}
+										}
+									],
+									"sid": 991001002005010
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "append-text",
+									"objectClass": "TextJSON",
+									"sid": 991001002005011,
+									"parameters": {
+										"text": "newline & \"      ]\" & newline & \"  },\" & newline & \"  \" & q & \"events\" & q & \": []\" & newline & \"}\""
+									}
+								},
+								{
+									"id": "parse",
+									"objectClass": "JSON_chart",
+									"sid": 991001002005012,
+									"parameters": {
+										"data": "TextJSON.Text"
+									}
+								}
+							],
+							"sid": 991001002005013
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "TextJSON",
+									"sid": 991001002005020,
+									"parameters": {
+										"text": "\"{\" & newline &\n\"  \" & q & \"songName\" & q & \": \" & q & songNameMeta & q & \",\" & newline &\n\"  \" & q & \"artist\" & q & \": \" & q & artistMeta & q & \",\" & newline &\n\"  \" & q & \"playData\" & q & \": {\" & newline &\n\"      \" & q & \"characters\" & q & \": {\" & newline &\n\"          \" & q & \"player\" & q & \": \" & q & playerMeta & q & \",\" & newline &\n\"          \" & q & \"companion\" & q & \": \" & q & companionMeta & q & \",\" & newline &\n\"          \" & q & \"opponent\" & q & \": \" & q & opponentMeta & q & newline &\n\"       },\" & newline &\n\"      \" & q & \"stage\" & q & \": \" & q & stageMeta & q & newline &\n\"  },\" & newline &\n\"  \" & q & \"bpm\" & q & \": \" & BPM & \",\" & newline &\n\"  \" & q & \"zoomPercentage\" & q & \": \" & zoomPercentageMeta & newline &\n\"}\""
+									}
+								},
+								{
+									"id": "parse",
+									"objectClass": "JSON_metadata",
+									"sid": 991001002005021,
+									"parameters": {
+										"data": "TextJSON.Text"
+									}
+								}
+							],
+							"sid": 991001002005022
+						}
+					]
 				}
 			],
 			"sid": 364103796881344
@@ -684,7 +827,7 @@
 							"conditions": [
 								{
 									"id": "is-tag-playing",
-									"objectClass": "Áudio",
+									"objectClass": "\u00c1udio",
 									"sid": 665460834029918,
 									"parameters": {
 										"tag": "\"Inst\""
@@ -704,7 +847,7 @@
 							"conditions": [
 								{
 									"id": "is-tag-playing",
-									"objectClass": "Áudio",
+									"objectClass": "\u00c1udio",
 									"sid": 625793968164980,
 									"parameters": {
 										"tag": "\"Inst\""
@@ -764,7 +907,7 @@
 									"actions": [
 										{
 											"id": "play-by-name",
-											"objectClass": "Áudio",
+											"objectClass": "\u00c1udio",
 											"sid": 215962421915848,
 											"parameters": {
 												"folder": "sounds",
@@ -777,7 +920,7 @@
 										},
 										{
 											"id": "seek-to",
-											"objectClass": "Áudio",
+											"objectClass": "\u00c1udio",
 											"sid": 437698281379006,
 											"parameters": {
 												"tag": "\"Inst\"",
@@ -804,7 +947,7 @@
 									"actions": [
 										{
 											"id": "play-by-name",
-											"objectClass": "Áudio",
+											"objectClass": "\u00c1udio",
 											"sid": 512564079374050,
 											"parameters": {
 												"folder": "sounds",
@@ -817,7 +960,7 @@
 										},
 										{
 											"id": "seek-to",
-											"objectClass": "Áudio",
+											"objectClass": "\u00c1udio",
 											"sid": 737571027912275,
 											"parameters": {
 												"tag": "\"Voices-bf\"",
@@ -844,7 +987,7 @@
 									"actions": [
 										{
 											"id": "play-by-name",
-											"objectClass": "Áudio",
+											"objectClass": "\u00c1udio",
 											"sid": 560638220071744,
 											"parameters": {
 												"folder": "sounds",
@@ -857,7 +1000,7 @@
 										},
 										{
 											"id": "seek-to",
-											"objectClass": "Áudio",
+											"objectClass": "\u00c1udio",
 											"sid": 964558985735875,
 											"parameters": {
 												"tag": "\"Voices-dad\"",
@@ -968,7 +1111,7 @@
 							"actions": [
 								{
 									"id": "play",
-									"objectClass": "Áudio",
+									"objectClass": "\u00c1udio",
 									"sid": 460518984003758,
 									"parameters": {
 										"audio-file": {
@@ -1193,7 +1336,7 @@
 						},
 						{
 							"id": "stop",
-							"objectClass": "Áudio",
+							"objectClass": "\u00c1udio",
 							"sid": 406945130626237,
 							"parameters": {
 								"tag": "\"Inst\""
@@ -1201,7 +1344,7 @@
 						},
 						{
 							"id": "stop",
-							"objectClass": "Áudio",
+							"objectClass": "\u00c1udio",
 							"sid": 143360618363708,
 							"parameters": {
 								"tag": "\"Voices-bf\""
@@ -1209,7 +1352,7 @@
 						},
 						{
 							"id": "stop",
-							"objectClass": "Áudio",
+							"objectClass": "\u00c1udio",
 							"sid": 797731899894786,
 							"parameters": {
 								"tag": "\"Voices-dad\""
@@ -1300,7 +1443,7 @@
 					"conditions": [
 						{
 							"id": "on-ended",
-							"objectClass": "Áudio",
+							"objectClass": "\u00c1udio",
 							"sid": 825081671747687,
 							"parameters": {
 								"tag": "\"Inst\""
@@ -1392,6 +1535,17 @@
 									"id": "on-clicked",
 									"objectClass": "Button",
 									"sid": 918906537679898
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "Button",
+									"sid": 999931898639896,
+									"parameters": {
+										"instance-variable": "control",
+										"comparison": 0,
+										"value": "\"goGame\""
+									},
+									"isInverted": true
 								}
 							],
 							"actions": [],
@@ -1430,7 +1584,7 @@
 										},
 										{
 											"id": "stop",
-											"objectClass": "Áudio",
+											"objectClass": "\u00c1udio",
 											"sid": 549314212355447,
 											"parameters": {
 												"tag": "\"window\""
@@ -1438,7 +1592,7 @@
 										},
 										{
 											"id": "play",
-											"objectClass": "Áudio",
+											"objectClass": "\u00c1udio",
 											"sid": 782317869601004,
 											"parameters": {
 												"audio-file": {
@@ -1483,7 +1637,7 @@
 										},
 										{
 											"id": "stop",
-											"objectClass": "Áudio",
+											"objectClass": "\u00c1udio",
 											"sid": 524302067251895,
 											"parameters": {
 												"tag": "\"window\""
@@ -1491,7 +1645,7 @@
 										},
 										{
 											"id": "play",
-											"objectClass": "Áudio",
+											"objectClass": "\u00c1udio",
 											"sid": 258495601961770,
 											"parameters": {
 												"audio-file": {
@@ -1556,13 +1710,13 @@
 									"id": "stop-all-tweens",
 									"objectClass": "windowSelectBox",
 									"sid": 474156059112366,
-									"behaviorType": "Interpolação"
+									"behaviorType": "Interpola\u00e7\u00e3o"
 								},
 								{
 									"id": "tween-one-property",
 									"objectClass": "windowSelectBox",
 									"sid": 955710812879163,
-									"behaviorType": "Interpolação",
+									"behaviorType": "Interpola\u00e7\u00e3o",
 									"parameters": {
 										"tags": "\"\"",
 										"property": "offsetY",
@@ -1601,13 +1755,13 @@
 									"id": "stop-all-tweens",
 									"objectClass": "windowSelectBox",
 									"sid": 724952312788202,
-									"behaviorType": "Interpolação"
+									"behaviorType": "Interpola\u00e7\u00e3o"
 								},
 								{
 									"id": "tween-one-property",
 									"objectClass": "windowSelectBox",
 									"sid": 493609234056368,
-									"behaviorType": "Interpolação",
+									"behaviorType": "Interpola\u00e7\u00e3o",
 									"parameters": {
 										"tags": "\"\"",
 										"property": "offsetY",
@@ -1939,7 +2093,7 @@
 									"actions": [
 										{
 											"id": "set-volume",
-											"objectClass": "Áudio",
+											"objectClass": "\u00c1udio",
 											"sid": 153174134706020,
 											"parameters": {
 												"tag": "\"Inst\"",
@@ -1966,7 +2120,7 @@
 									"actions": [
 										{
 											"id": "set-volume",
-											"objectClass": "Áudio",
+											"objectClass": "\u00c1udio",
 											"sid": 474148931201499,
 											"parameters": {
 												"tag": "\"Voices-bf\"",
@@ -1993,7 +2147,7 @@
 									"actions": [
 										{
 											"id": "set-volume",
-											"objectClass": "Áudio",
+											"objectClass": "\u00c1udio",
 											"sid": 422044975132450,
 											"parameters": {
 												"tag": "\"Voices-dad\"",
@@ -2745,7 +2899,7 @@
 							"actions": [
 								{
 									"id": "play",
-									"objectClass": "Áudio",
+									"objectClass": "\u00c1udio",
 									"sid": 498369051968044,
 									"parameters": {
 										"audio-file": {
@@ -2902,7 +3056,7 @@
 					"actions": [
 						{
 							"id": "play",
-							"objectClass": "Áudio",
+							"objectClass": "\u00c1udio",
 							"sid": 686970956089245,
 							"parameters": {
 								"audio-file": {
@@ -3595,7 +3749,7 @@
 								},
 								{
 									"id": "stop",
-									"objectClass": "Áudio",
+									"objectClass": "\u00c1udio",
 									"sid": 922569214966577,
 									"parameters": {
 										"tag": "\"stretch\""
@@ -3603,7 +3757,7 @@
 								},
 								{
 									"id": "play",
-									"objectClass": "Áudio",
+									"objectClass": "\u00c1udio",
 									"sid": 336590337789774,
 									"parameters": {
 										"audio-file": {
@@ -3744,7 +3898,7 @@
 									"actions": [
 										{
 											"id": "stop",
-											"objectClass": "Áudio",
+											"objectClass": "\u00c1udio",
 											"sid": 830102117960946,
 											"parameters": {
 												"tag": "\"stretch\""
@@ -3752,7 +3906,7 @@
 										},
 										{
 											"id": "play",
-											"objectClass": "Áudio",
+											"objectClass": "\u00c1udio",
 											"sid": 904621055119591,
 											"parameters": {
 												"audio-file": {
@@ -3766,7 +3920,7 @@
 										},
 										{
 											"id": "set-playback-rate",
-											"objectClass": "Áudio",
+											"objectClass": "\u00c1udio",
 											"sid": 461651944666374,
 											"parameters": {
 												"tag": "\"stretch\"",
@@ -3875,7 +4029,7 @@
 					"actions": [
 						{
 							"id": "stop",
-							"objectClass": "Áudio",
+							"objectClass": "\u00c1udio",
 							"sid": 276116785289581,
 							"parameters": {
 								"tag": "\"lay\""
@@ -3883,7 +4037,7 @@
 						},
 						{
 							"id": "stop",
-							"objectClass": "Áudio",
+							"objectClass": "\u00c1udio",
 							"sid": 707016202923055,
 							"parameters": {
 								"tag": "\"erase\""
@@ -3891,7 +4045,7 @@
 						},
 						{
 							"id": "play",
-							"objectClass": "Áudio",
+							"objectClass": "\u00c1udio",
 							"sid": 999931898639895,
 							"parameters": {
 								"audio-file": {
@@ -4071,7 +4225,7 @@
 							"actions": [
 								{
 									"id": "stop",
-									"objectClass": "Áudio",
+									"objectClass": "\u00c1udio",
 									"sid": 766048832444742,
 									"parameters": {
 										"tag": "\"lay\""
@@ -4079,7 +4233,7 @@
 								},
 								{
 									"id": "play",
-									"objectClass": "Áudio",
+									"objectClass": "\u00c1udio",
 									"sid": 241761393775239,
 									"parameters": {
 										"audio-file": {
@@ -4274,6 +4428,145 @@
 				}
 			],
 			"sid": 255566248709547
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-clicked",
+					"objectClass": "Button",
+					"sid": 999931898639897
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Button",
+					"sid": 999931898639898,
+					"parameters": {
+						"instance-variable": "control",
+						"comparison": 0,
+						"value": "\"goGame\""
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 999931898639899,
+					"parameters": {
+						"variable": "canChangeLayout"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 991001002003010,
+					"parameters": {
+						"variable": "playtestMode",
+						"value": "true"
+					}
+				},
+				{
+					"callFunction": "syncChartForPlaytest",
+					"sid": 991001002003011
+				},
+				{
+					"callFunction": "stickerTransition",
+					"sid": 999931898639900
+				},
+				{
+					"callFunction": "stopSongChartEd",
+					"sid": 999931898639901
+				},
+				{
+					"callFunction": "resetMetronome",
+					"sid": 999931898639902
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 999931898639903,
+					"parameters": {
+						"seconds": "1.0",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "go-to-layout",
+					"objectClass": "System",
+					"sid": 999931898639904,
+					"parameters": {
+						"layout": "STATE_GAME_LAYOUT"
+					}
+				}
+			],
+			"sid": 999931898639905
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-key-pressed",
+					"objectClass": "Teclado",
+					"sid": 991001002005030,
+					"parameters": {
+						"key": 13
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 991001002005031,
+					"parameters": {
+						"variable": "canChangeLayout"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 991001002003010,
+					"parameters": {
+						"variable": "playtestMode",
+						"value": "true"
+					}
+				},
+				{
+					"callFunction": "syncChartForPlaytest",
+					"sid": 991001002003011
+				},
+				{
+					"callFunction": "stickerTransition",
+					"sid": 999931898639900
+				},
+				{
+					"callFunction": "stopSongChartEd",
+					"sid": 999931898639901
+				},
+				{
+					"callFunction": "resetMetronome",
+					"sid": 999931898639902
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 999931898639903,
+					"parameters": {
+						"seconds": "1.0",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "go-to-layout",
+					"objectClass": "System",
+					"sid": 999931898639904,
+					"parameters": {
+						"layout": "STATE_GAME_LAYOUT"
+					}
+				}
+			],
+			"sid": 991001002005032
 		}
 	],
 	"sid": 699624764264349

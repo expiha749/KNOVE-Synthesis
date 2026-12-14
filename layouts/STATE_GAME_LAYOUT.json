@@ -240,12 +240,12 @@
 								"isPlayer": true
 							},
 							"behaviors": {
-								"Interpolação": {
+								"Interpola\u00e7\u00e3o": {
 									"properties": {
 										"enabled": true
 									}
 								},
-								"Cronômetro": {
+								"Cron\u00f4metro": {
 									"properties": {}
 								}
 							},
@@ -287,12 +287,12 @@
 								"isPlayer": false
 							},
 							"behaviors": {
-								"Interpolação": {
+								"Interpola\u00e7\u00e3o": {
 									"properties": {
 										"enabled": true
 									}
 								},
-								"Cronômetro": {
+								"Cron\u00f4metro": {
 									"properties": {}
 								}
 							},
@@ -380,7 +380,7 @@
 										"enabled": true
 									}
 								},
-								"Interpolação": {
+								"Interpola\u00e7\u00e3o": {
 									"properties": {
 										"enabled": true
 									}
