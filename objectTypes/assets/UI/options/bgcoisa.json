@@ -1,0 +1,197 @@
+{
+	"name": "bgcoisa",
+	"plugin-id": "Sprite",
+	"sid": 972819910872266,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Timer",
+			"name": "Timer",
+			"sid": 456979420200052
+		}
+	],
+	"effectTypes": [
+		{
+			"effectId": "hsladjust",
+			"name": "AdjustHSL"
+		}
+	],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 20,
+						"height": 20,
+						"originX": 0,
+						"originY": 0,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 3007703,
+						"collisionPoly": {
+							"points": [
+								0.9783653846153846,
+								0,
+								0.9783653846153846,
+								0,
+								0.9783653846153846,
+								0,
+								0.9783653846153846,
+								1,
+								0.9783653846153846,
+								1,
+								0.9783653846153846,
+								1,
+								0.9783653846153846,
+								1,
+								0.2860576923076923,
+								1,
+								0.021634615384615384,
+								0.5649038461538463,
+								0.3485576923076922,
+								0,
+								0.9783653846153846,
+								0
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 20,
+						"height": 20,
+						"originX": 0,
+						"originY": 0,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 8138523,
+						"collisionPoly": {
+							"points": [
+								0.8533653846153846,
+								0.021634615384615384,
+								1,
+								0.021634615384615384,
+								1,
+								0.021634615384615384,
+								1,
+								0.9783653846153846,
+								1,
+								0.9783653846153846,
+								1,
+								0.9783653846153846,
+								1,
+								0.9783653846153846,
+								0,
+								0.9783653846153846,
+								0,
+								0.5120192307692307,
+								0,
+								0.021634615384615384,
+								0.07451923076923077,
+								0.021634615384615384
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 20,
+						"height": 20,
+						"originX": 0,
+						"originY": 0,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 2394843,
+						"collisionPoly": {
+							"points": [
+								0,
+								0.021634615384615384,
+								1,
+								0.021634615384615384,
+								1,
+								0.021634615384615384,
+								1,
+								0.9783653846153846,
+								1,
+								0.9783653846153846,
+								1,
+								0.9783653846153846,
+								0.6514423076923077,
+								0.9783653846153846,
+								0,
+								0.9783653846153846,
+								0,
+								0.5745192307692307,
+								0,
+								0.021634615384615384,
+								0,
+								0.021634615384615384
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 20,
+						"height": 20,
+						"originX": 0,
+						"originY": 0,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 3460889,
+						"collisionPoly": {
+							"points": [
+								0.021634615384615384,
+								0,
+								0.9783653846153846,
+								0,
+								0.9783653846153846,
+								0,
+								0.9783653846153846,
+								1,
+								0.9783653846153846,
+								1,
+								0.9783653846153846,
+								1,
+								0.021634615384615384,
+								1,
+								0.021634615384615384,
+								1,
+								0.021634615384615384,
+								0.5649038461538463,
+								0.021634615384615384,
+								0,
+								0.021634615384615384,
+								0
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 998694994678949,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			}
+		],
+		"subfolders": []
+	}
+}

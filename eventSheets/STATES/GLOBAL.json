@@ -135,20 +135,20 @@
 								{
 									"id": "set-y",
 									"objectClass": "volumetray",
-									"sid": 111310765660088,
+									"sid": 852582027665190,
 									"parameters": {
-										"y": "771"
+										"y": "59"
 									}
 								},
 								{
 									"id": "tween-one-property",
 									"objectClass": "volumetray",
-									"sid": 289895573035639,
+									"sid": 571114846002339,
 									"behaviorType": "Tween",
 									"parameters": {
 										"tags": "\"c\"",
 										"property": "offsetY",
-										"end-value": "110",
+										"end-value": "52",
 										"time": "0.3",
 										"ease": "easeoutback",
 										"destroy-on-complete": "no",
@@ -259,20 +259,20 @@
 								{
 									"id": "set-y",
 									"objectClass": "volumetray",
-									"sid": 901585548995590,
+									"sid": 713604960097761,
 									"parameters": {
-										"y": "771"
+										"y": "59"
 									}
 								},
 								{
 									"id": "tween-one-property",
 									"objectClass": "volumetray",
-									"sid": 277026046069729,
+									"sid": 229223401129838,
 									"behaviorType": "Tween",
 									"parameters": {
 										"tags": "\"c\"",
 										"property": "offsetY",
-										"end-value": "110",
+										"end-value": "52",
 										"time": "0.3",
 										"ease": "easeoutback",
 										"destroy-on-complete": "no",
@@ -373,12 +373,12 @@
 								{
 									"id": "tween-one-property",
 									"objectClass": "volumetray",
-									"sid": 585326406480003,
+									"sid": 602838903160462,
 									"behaviorType": "Tween",
 									"parameters": {
 										"tags": "\"a\"",
 										"property": "offsetY",
-										"end-value": "661",
+										"end-value": "52",
 										"time": "0.3",
 										"ease": "noease",
 										"destroy-on-complete": "no",
@@ -418,12 +418,12 @@
 						{
 							"id": "tween-one-property",
 							"objectClass": "volumetray",
-							"sid": 509754826929633,
+							"sid": 637310965797262,
 							"behaviorType": "Tween",
 							"parameters": {
 								"tags": "\"b\"",
 								"property": "offsetY",
-								"end-value": "900",
+								"end-value": "-49",
 								"time": "0.3",
 								"ease": "noease",
 								"destroy-on-complete": "no",
@@ -446,7 +446,7 @@
 							"eventType": "variable",
 							"name": "lastY",
 							"type": "number",
-							"initialValue": "600",
+							"initialValue": "-49",
 							"comment": "",
 							"isStatic": false,
 							"isConstant": false,

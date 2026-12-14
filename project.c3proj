@@ -1,15 +1,22 @@
 {
 	"projectFormatVersion": 1,
-	"savedWithRelease": 51500,
+	"savedWithRelease": 50604,
 	"name": "KNOVE SYNTHESIS",
 	"runtime": "c3",
 	"useWorker": "auto",
-	"bundleAddons": false,
+	"bundleAddons": true,
 	"usedAddons": [
 		{
 			"type": "plugin",
 			"id": "AJAX",
 			"name": "AJAX",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "AdvancedRandom",
+			"name": "Advanced Random",
 			"author": "Scirra",
 			"bundled": false
 		},
@@ -134,6 +141,15 @@
 		},
 		{
 			"type": "plugin",
+			"id": "ppstudio_newgroundsio_plugin",
+			"name": "NGIO",
+			"author": "Pixel Perfect Studio",
+			"bundled": true,
+			"version": "0.0.0.4",
+			"sdkVersion": 2
+		},
+		{
+			"type": "plugin",
 			"id": "sliderbar",
 			"name": "Slider bar",
 			"author": "Scirra",
@@ -218,8 +234,29 @@
 		},
 		{
 			"type": "effect",
+			"id": "crystalball",
+			"name": "Crystal ball",
+			"author": "Brad Larson",
+			"bundled": false
+		},
+		{
+			"type": "effect",
 			"id": "hsladjust",
 			"name": "Adjust HSL",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "effect",
+			"id": "lens2",
+			"name": "Lens2",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "effect",
+			"id": "pixellate",
+			"name": "Pixellate",
 			"author": "Scirra",
 			"bundled": false
 		},
@@ -228,7 +265,7 @@
 			"id": "skymen_BetterOutline",
 			"name": "Better Outline",
 			"author": "skymen",
-			"bundled": false,
+			"bundled": true,
 			"version": "2.1.0.1"
 		},
 		{
@@ -262,13 +299,20 @@
 					"debugText3",
 					"Browser",
 					"Video",
-					"ms"
+					"ms",
+					"AdvancedRandom",
+					"NGIO"
 				],
 				"subfolders": [],
 				"name": "Plugins"
 			},
 			{
-				"items": [],
+				"items": [
+					"GENERALTWEEN",
+					"camera",
+					"FADE",
+					"Flash"
+				],
 				"subfolders": [
 					{
 						"items": [
@@ -372,17 +416,21 @@
 								],
 								"subfolders": [],
 								"name": "results"
+							},
+							{
+								"items": [
+									"bgcoisa",
+									"noteBg",
+									"bola"
+								],
+								"subfolders": [],
+								"name": "options"
 							}
 						],
 						"name": "UI"
 					},
 					{
-						"items": [
-							"camera",
-							"FADE",
-							"GENERALTWEEN",
-							"Flash"
-						],
+						"items": [],
 						"subfolders": [
 							{
 								"items": [
@@ -677,7 +725,8 @@
 			"BOTABOTA_LOGO",
 			"LEVEL_SELECT",
 			"STATE_GAME_LAYOUT",
-			"STATE_RESULTS"
+			"STATE_RESULTS",
+			"OPTIONS"
 		],
 		"subfolders": [
 			{
@@ -693,7 +742,9 @@
 		]
 	},
 	"eventSheets": {
-		"items": [],
+		"items": [
+			"OPTIONS"
+		],
 		"subfolders": [
 			{
 				"items": [
@@ -1462,6 +1513,14 @@
 					"file-info": {
 						"purpose": "none"
 					}
+				},
+				{
+					"name": "knove options.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 916700334185336,
+					"file-info": {
+						"purpose": "none"
+					}
 				}
 			],
 			"subfolders": [
@@ -1960,7 +2019,6 @@
 		"authorEmail": "",
 		"authorWebsite": "https://knove.straw.page/",
 		"appId": "com.botabota.knove",
-		"androidAppCategory": "game",
 		"saveLLMContextFile": false,
 		"pixelRounding": false,
 		"fov": 0.7853981633974483,
@@ -2003,7 +2061,6 @@
 		"loaderStyle": "progress-logo",
 		"preloadSounds": true,
 		"uidAllocationMode": "increment",
-		"collisionsMode": "2d",
 		"zAxisScale": "regular",
 		"cordovaiOSScheme": "app",
 		"cordovaAndroidScheme": "https",

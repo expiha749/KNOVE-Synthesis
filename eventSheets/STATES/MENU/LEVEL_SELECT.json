@@ -36,7 +36,7 @@
 					"actions": [
 						{
 							"id": "stop-all",
-							"objectClass": "\u00c1udio",
+							"objectClass": "Áudio",
 							"sid": 429519429680945
 						},
 						{
@@ -57,7 +57,7 @@
 						},
 						{
 							"id": "play",
-							"objectClass": "\u00c1udio",
+							"objectClass": "Áudio",
 							"sid": 882004657254487,
 							"parameters": {
 								"audio-file": {
@@ -119,7 +119,7 @@
 						},
 						{
 							"id": "fade-volume",
-							"objectClass": "\u00c1udio",
+							"objectClass": "Áudio",
 							"sid": 362504598137116,
 							"parameters": {
 								"tag": "\"levelSelect\"",
@@ -175,7 +175,7 @@
 						},
 						{
 							"id": "fade-volume",
-							"objectClass": "\u00c1udio",
+							"objectClass": "Áudio",
 							"sid": 536151472644390,
 							"parameters": {
 								"tag": "\"levelSelect\"",
@@ -1042,7 +1042,7 @@
 						},
 						{
 							"id": "stop",
-							"objectClass": "\u00c1udio",
+							"objectClass": "Áudio",
 							"sid": 285801030764354,
 							"parameters": {
 								"tag": "\"sel\""
@@ -1050,7 +1050,7 @@
 						},
 						{
 							"id": "play",
-							"objectClass": "\u00c1udio",
+							"objectClass": "Áudio",
 							"sid": 625723984281521,
 							"parameters": {
 								"audio-file": {
@@ -1297,15 +1297,6 @@
 						{
 							"id": "set-boolean-eventvar",
 							"objectClass": "System",
-							"sid": 991001002003060,
-							"parameters": {
-								"variable": "playtestMode",
-								"value": "false"
-							}
-						},
-						{
-							"id": "set-boolean-eventvar",
-							"objectClass": "System",
 							"sid": 387731926317686,
 							"parameters": {
 								"variable": "canChangeLayout",
@@ -1314,7 +1305,7 @@
 						},
 						{
 							"id": "stop",
-							"objectClass": "\u00c1udio",
+							"objectClass": "Áudio",
 							"sid": 409868868366246,
 							"parameters": {
 								"tag": "\"sel\""
@@ -1322,7 +1313,7 @@
 						},
 						{
 							"id": "fade-volume",
-							"objectClass": "\u00c1udio",
+							"objectClass": "Áudio",
 							"sid": 288179275201455,
 							"parameters": {
 								"tag": "\"levelSelect\"",
@@ -1333,7 +1324,7 @@
 						},
 						{
 							"id": "play",
-							"objectClass": "\u00c1udio",
+							"objectClass": "Áudio",
 							"sid": 738721240389788,
 							"parameters": {
 								"audio-file": {
