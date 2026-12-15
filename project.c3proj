@@ -739,7 +739,8 @@
 			},
 			{
 				"items": [
-					"LEVEL_SELECT"
+					"LEVEL_SELECT",
+					"OPTIONS"
 				],
 				"subfolders": [
 					{
@@ -766,7 +767,9 @@
 		]
 	},
 	"eventSheets": {
-		"items": [],
+		"items": [
+			"OPTIONS"
+		],
 		"subfolders": [
 			{
 				"items": [
@@ -1482,7 +1485,8 @@
 					],
 					"name": "songs"
 				}
-			]
+			],
+			"autoReloadOnPreview": true
 		},
 		"music": {
 			"items": [
@@ -2038,9 +2042,7 @@
 		]
 	},
 	"flowcharts": {
-		"items": [
-			"Fluxograma 1"
-		],
+		"items": [],
 		"subfolders": []
 	},
 	"models3d": {
