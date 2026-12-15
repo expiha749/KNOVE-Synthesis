@@ -268,56 +268,6 @@
 							"eventType": "block",
 							"conditions": [
 								{
-									"id": "on-key-pressed",
-									"objectClass": "Teclado",
-									"sid": 250568492482428,
-									"parameters": {
-										"key": 49
-									}
-								}
-							],
-							"actions": [
-								{
-									"id": "set-eventvar-value",
-									"objectClass": "System",
-									"sid": 958929642597501,
-									"parameters": {
-										"variable": "charLevelSelect",
-										"value": "\"BOYFRIEND\""
-									}
-								}
-							],
-							"sid": 292954529543716
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "on-key-pressed",
-									"objectClass": "Teclado",
-									"sid": 321807428207097,
-									"parameters": {
-										"key": 50
-									}
-								}
-							],
-							"actions": [
-								{
-									"id": "set-eventvar-value",
-									"objectClass": "System",
-									"sid": 706832575670630,
-									"parameters": {
-										"variable": "charLevelSelect",
-										"value": "\"PICO\""
-									}
-								}
-							],
-							"sid": 809779126810101
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
 									"id": "compare-eventvar",
 									"objectClass": "System",
 									"sid": 202687900422434,

@@ -727,31 +727,46 @@
 		]
 	},
 	"layouts": {
-		"items": [
-			"LOADING",
-			"BOTABOTA_LOGO",
-			"LEVEL_SELECT",
-			"STATE_GAME_LAYOUT",
-			"STATE_RESULTS",
-			"OPTIONS"
-		],
+		"items": [],
 		"subfolders": [
 			{
 				"items": [
-					"CHART_EDITOR_LAYOUT",
-					"ALPHA_MENU",
-					"OBJECT_PRELOAD",
-					"EVENT_EDITOR_LAYOUT"
+					"TRIPPY_BG",
+					"OBJECT_PRELOAD"
 				],
 				"subfolders": [],
-				"name": "Debug"
+				"name": "BACKLOG"
+			},
+			{
+				"items": [
+					"LEVEL_SELECT"
+				],
+				"subfolders": [
+					{
+						"items": [
+							"CHART_EDITOR_LAYOUT",
+							"EVENT_EDITOR_LAYOUT"
+						],
+						"subfolders": [],
+						"name": "EDITOR"
+					}
+				],
+				"name": "MENUS"
+			},
+			{
+				"items": [
+					"LOADING",
+					"BOTABOTA_LOGO",
+					"STATE_GAME_LAYOUT",
+					"STATE_RESULTS"
+				],
+				"subfolders": [],
+				"name": "STATES"
 			}
 		]
 	},
 	"eventSheets": {
-		"items": [
-			"OPTIONS"
-		],
+		"items": [],
 		"subfolders": [
 			{
 				"items": [
@@ -805,7 +820,6 @@
 						"items": [
 							"LEVEL_SELECT",
 							"LOADING",
-							"ALPHA_MENU_CODE",
 							"BOTABOTA_LOGO"
 						],
 						"subfolders": [],
@@ -813,6 +827,13 @@
 					}
 				],
 				"name": "STATES"
+			},
+			{
+				"items": [
+					"TRIPPY_BG"
+				],
+				"subfolders": [],
+				"name": "BACKLOG"
 			}
 		]
 	},
