@@ -1,6 +1,6 @@
 {
 	"projectFormatVersion": 1,
-	"savedWithRelease": 50604,
+	"savedWithRelease": 51500,
 	"name": "KNOVE SYNTHESIS",
 	"runtime": "c3",
 	"useWorker": "auto",
@@ -1723,6 +1723,14 @@
 					"file-info": {
 						"purpose": "none"
 					}
+				},
+				{
+					"name": "gato blanky.jpg",
+					"type": "image/jpeg",
+					"sid": 814542296832808,
+					"file-info": {
+						"purpose": "none"
+					}
 				}
 			],
 			"subfolders": [
@@ -2026,6 +2034,7 @@
 		"authorEmail": "",
 		"authorWebsite": "https://knove.straw.page/",
 		"appId": "com.botabota.knove",
+		"androidAppCategory": "game",
 		"saveLLMContextFile": false,
 		"pixelRounding": false,
 		"fov": 0.7853981633974483,
@@ -2068,6 +2077,7 @@
 		"loaderStyle": "progress-logo",
 		"preloadSounds": true,
 		"uidAllocationMode": "increment",
+		"collisionsMode": "2d",
 		"zAxisScale": "regular",
 		"cordovaiOSScheme": "app",
 		"cordovaAndroidScheme": "https",
