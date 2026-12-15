@@ -292,7 +292,9 @@
 	],
 	"uniqueId": "1c89hh35dcq",
 	"objectTypes": {
-		"items": [],
+		"items": [
+			"wavyText"
+		],
 		"subfolders": [
 			{
 				"items": [
@@ -1655,6 +1657,14 @@
 					"name": "KnoveNumbers.ttf",
 					"type": "application/font-sfnt",
 					"sid": 378588606067070,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "amiga4ever pro.ttf",
+					"type": "application/font-sfnt",
+					"sid": 143034720786416,
 					"file-info": {
 						"purpose": "none"
 					}

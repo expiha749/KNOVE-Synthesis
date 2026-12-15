@@ -616,6 +616,91 @@
 				}
 			],
 			"sid": 753548559920746
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "wavyText",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 448955350538199
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "wavyText",
+							"sid": 873490801166917,
+							"parameters": {
+								"text": "\"\""
+							}
+						}
+					],
+					"sid": 144788752826062,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "repeat",
+									"objectClass": "System",
+									"sid": 143022893979315,
+									"parameters": {
+										"count": "len(wavyText.wavyTextString)"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "append-text",
+									"objectClass": "wavyText",
+									"sid": 425599239499308,
+									"parameters": {
+										"text": "\"[offsetY=\" & (sin(time * Self.wavyTextSpd + loopindex * Self.wavyTextMagnitude) * Self.wavyTextHeight) & \"][offsetX=\" & Self.textXoffset & \"]\" & mid(wavyText.wavyTextString, loopindex, 1) & \"[/offsetX][/offsetY]\""
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "wavyText",
+									"sid": 677295387133729,
+									"parameters": {
+										"instance-variable": "textXoffset",
+										"value": "Self.scrollDirection = 1 ?\n(Self.textXoffset < wavyText.Width ? Self.textXoffset + Self.textScrollFactor * Self.scrollDirection : wavyText.Width * -1) : (Self.textXoffset > wavyText.Width * -1 ? Self.textXoffset + Self.textScrollFactor * Self.scrollDirection : wavyText.Width)"
+									}
+								}
+							],
+							"sid": 877045936544459,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "wavyText",
+											"sid": 179198266511690,
+											"parameters": {
+												"instance-variable": "scrollDirection",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 771734161288738
+								}
+							]
+						}
+					]
+				}
+			],
+			"sid": 401674398107198
 		}
 	],
 	"sid": 349020071626366

@@ -1,5 +1,24 @@
 {
 	"name": "OPTIONS",
-	"events": [],
+	"events": [
+		{
+			"eventType": "variable",
+			"name": "a",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 190995730526190
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "GLOBAL"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "LOAD_VARS"
+		}
+	],
 	"sid": 773755635998022
 }

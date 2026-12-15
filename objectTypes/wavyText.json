@@ -1,0 +1,65 @@
+{
+	"name": "wavyText",
+	"plugin-id": "Text",
+	"sid": 903389425651413,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "wavyTextString",
+			"type": "string",
+			"desc": "",
+			"show": true,
+			"sid": 815835180567129
+		},
+		{
+			"name": "wavyTextSpd",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 387828276569715
+		},
+		{
+			"name": "wavyTextMagnitude",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 165589668522607
+		},
+		{
+			"name": "wavyTextHeight",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 406863115566315
+		},
+		{
+			"name": "textScrollFactor",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 689069637596230
+		},
+		{
+			"name": "textXoffset",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 126972190052302
+		},
+		{
+			"name": "scrollDirection",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 989010863430471
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [
+		{
+			"effectId": "skymen_BetterOutline",
+			"name": "BetterOutline"
+		}
+	]
+}
