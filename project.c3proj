@@ -293,7 +293,7 @@
 	"uniqueId": "1c89hh35dcq",
 	"objectTypes": {
 		"items": [
-			"wavyText"
+			"title"
 		],
 		"subfolders": [
 			{
@@ -327,7 +327,8 @@
 						"items": [
 							"mousePointer",
 							"FPScounter",
-							"volumetray"
+							"volumetray",
+							"wavyText"
 						],
 						"subfolders": [
 							{
@@ -434,6 +435,16 @@
 								],
 								"subfolders": [],
 								"name": "options"
+							},
+							{
+								"items": [
+									"boyfriend",
+									"chaoMain",
+									"mainB",
+									"sideBar"
+								],
+								"subfolders": [],
+								"name": "main menu"
 							}
 						],
 						"name": "UI"
@@ -742,7 +753,8 @@
 			{
 				"items": [
 					"LEVEL_SELECT",
-					"OPTIONS"
+					"OPTIONS",
+					"MAIN_MENU"
 				],
 				"subfolders": [
 					{
@@ -825,7 +837,8 @@
 						"items": [
 							"LEVEL_SELECT",
 							"LOADING",
-							"BOTABOTA_LOGO"
+							"BOTABOTA_LOGO",
+							"MAIN_MENU"
 						],
 						"subfolders": [],
 						"name": "MENU"

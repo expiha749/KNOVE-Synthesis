@@ -29,6 +29,8 @@
 	"effectTypes": [],
 	"members": [
 		"setasResults",
-		"light"
+		"light",
+		"sideBar",
+		"chaoMain"
 	]
 }
