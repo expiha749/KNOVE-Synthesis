@@ -25,7 +25,13 @@
 			"sid": 147891165748534
 		}
 	],
-	"behaviorTypes": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Timer",
+			"name": "Timer",
+			"sid": 638252008486684
+		}
+	],
 	"effectTypes": [],
 	"members": [
 		"setasResults",

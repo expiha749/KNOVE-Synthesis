@@ -5,11 +5,36 @@
 			"eventType": "block",
 			"conditions": [
 				{
-					"id": "every-x-seconds",
+					"id": "on-start-of-layout",
 					"objectClass": "System",
-					"sid": 925763210845137,
+					"sid": 707467070917222
+				}
+			],
+			"actions": [
+				{
+					"id": "start-timer",
+					"objectClass": "SCROLLABLE",
+					"sid": 239378753006115,
+					"behaviorType": "Timer",
 					"parameters": {
-						"interval-seconds": "SCROLLABLE.scrollTime"
+						"duration": "SCROLLABLE.scrollTime",
+						"type": "regular",
+						"tag": "\"a\""
+					}
+				}
+			],
+			"sid": 841627943049069
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-timer",
+					"objectClass": "SCROLLABLE",
+					"sid": 445854218151802,
+					"behaviorType": "Timer",
+					"parameters": {
+						"tag": "\"a\""
 					}
 				}
 			],
@@ -65,10 +90,10 @@
 								{
 									"id": "compare-two-values",
 									"objectClass": "System",
-									"sid": 111924935222385,
+									"sid": 499030943174475,
 									"parameters": {
 										"first-value": "light.ImageOffsetX",
-										"comparison": 4,
+										"comparison": 5,
 										"second-value": "SCROLLABLE.ImageWidth"
 									}
 								}
@@ -136,10 +161,10 @@
 								{
 									"id": "compare-two-values",
 									"objectClass": "System",
-									"sid": 606741554111591,
+									"sid": 495955575369331,
 									"parameters": {
 										"first-value": "light.ImageOffsetY",
-										"comparison": 4,
+										"comparison": 5,
 										"second-value": "SCROLLABLE.ImageHeight"
 									}
 								}

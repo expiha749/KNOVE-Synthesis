@@ -292,9 +292,7 @@
 	],
 	"uniqueId": "1c89hh35dcq",
 	"objectTypes": {
-		"items": [
-			"title"
-		],
+		"items": [],
 		"subfolders": [
 			{
 				"items": [
@@ -441,7 +439,9 @@
 									"boyfriend",
 									"chaoMain",
 									"mainB",
-									"sideBar"
+									"sideBar",
+									"boingball_10_80x80_",
+									"title"
 								],
 								"subfolders": [],
 								"name": "main menu"

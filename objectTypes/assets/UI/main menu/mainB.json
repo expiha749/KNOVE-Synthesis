@@ -5,7 +5,13 @@
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
-	"behaviorTypes": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Sin",
+			"name": "Sine",
+			"sid": 850385271560735
+		}
+	],
 	"effectTypes": [],
 	"animations": {
 		"items": [
@@ -15,7 +21,7 @@
 						"width": 1,
 						"height": 26,
 						"originX": 0,
-						"originY": 0,
+						"originY": 0.5,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
