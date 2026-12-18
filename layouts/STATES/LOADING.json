@@ -61,7 +61,7 @@
 				{
 					"type": "infoTextLoad",
 					"properties": {
-						"text": "KNOVE Synthesis Test Build v 1.0.0\nKNOVE Synthesis is a FAN-MADE game based on Friday Night Funkin'. It is not affiliated with The Funkin' Crew Inc. in any way. All playable songs used are placeholders with the intent of testing the game's functionalities, all credit going to its respective owners.\nThe version you are currently playing is a test version, all assets are subject to change!\nFlashing lights and strong colors may be included, proceed with caution.\nIf you did not download this from https://knove.straw.page/ or the official Discord server, delete the file and scan your computer for viruses.",
+						"text": "KNOVE Synthesis Test Build v 2.0.0\nKNOVE Synthesis is a FAN-MADE game based on Friday Night Funkin'. It is not affiliated with The Funkin' Crew Inc. in any way. All playable songs used are placeholders with the intent of testing the game's functionalities, all credit going to its respective owners.\nThe version you are currently playing is a test version, all assets are subject to change!\nFlashing lights and strong colors may be included, proceed with caution.\nIf you did not download this from https://knove.straw.page/ or the official Discord server, delete the file and scan your computer for viruses.",
 						"enable-bbcode": false,
 						"font": "Good Old DOS",
 						"size": 12,

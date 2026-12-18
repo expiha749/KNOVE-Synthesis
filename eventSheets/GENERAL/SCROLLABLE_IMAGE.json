@@ -90,9 +90,9 @@
 								{
 									"id": "compare-two-values",
 									"objectClass": "System",
-									"sid": 499030943174475,
+									"sid": 374471216268476,
 									"parameters": {
-										"first-value": "light.ImageOffsetX",
+										"first-value": "SCROLLABLE.ImageOffsetX",
 										"comparison": 5,
 										"second-value": "SCROLLABLE.ImageWidth"
 									}
@@ -161,9 +161,9 @@
 								{
 									"id": "compare-two-values",
 									"objectClass": "System",
-									"sid": 495955575369331,
+									"sid": 437529545854331,
 									"parameters": {
-										"first-value": "light.ImageOffsetY",
+										"first-value": "SCROLLABLE.ImageOffsetY",
 										"comparison": 5,
 										"second-value": "SCROLLABLE.ImageHeight"
 									}

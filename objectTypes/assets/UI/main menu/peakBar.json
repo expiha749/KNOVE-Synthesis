@@ -1,15 +1,15 @@
 {
-	"name": "KNOVESynthesisLogo",
+	"name": "peakBar",
 	"plugin-id": "Sprite",
-	"sid": 489164781894567,
+	"sid": 365798061416664,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
 	"behaviorTypes": [
 		{
-			"behaviorId": "Sin",
-			"name": "Sine",
-			"sid": 107795391604563
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 991711618052144
 		}
 	],
 	"effectTypes": [],
@@ -18,22 +18,34 @@
 			{
 				"frames": [
 					{
-						"width": 576,
-						"height": 393,
+						"width": 1,
+						"height": 26,
 						"originX": 0.5,
-						"originY": 0.5,
+						"originY": 1,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6116719,
+						"imageSpriteId": 8885899,
+						"collisionPoly": {
+							"points": [
+								0,
+								0,
+								1,
+								0,
+								1,
+								0.38461538461538464,
+								0,
+								0.38461538461538464
+							]
+						},
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 376934596523364,
-				"name": "Default",
+				"sid": 573561155267920,
+				"name": "Animation 1",
 				"isLooping": false,
 				"isPingPong": false,
 				"repeatCount": 1,

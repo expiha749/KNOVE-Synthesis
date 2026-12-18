@@ -12,6 +12,745 @@
 		{
 			"eventType": "include",
 			"includeSheet": "GLOBAL"
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "mainMenuNTitle",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "variable",
+					"name": "isTitle",
+					"type": "boolean",
+					"initialValue": "true",
+					"comment": "",
+					"isStatic": true,
+					"isConstant": false,
+					"sid": 305323656663084
+				},
+				{
+					"eventType": "variable",
+					"name": "changingState",
+					"type": "boolean",
+					"initialValue": "false",
+					"comment": "",
+					"isStatic": true,
+					"isConstant": false,
+					"sid": 538108932439626
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 221888568050603
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Áudio",
+							"sid": 652339605974901,
+							"parameters": {
+								"audio-file": {
+									"path": "knove main menu"
+								},
+								"loop": "looping",
+								"volume": "-100",
+								"stereo-pan": "0",
+								"tag-optional": "\"mainMenu\""
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Áudio",
+							"sid": 237128481977714,
+							"parameters": {
+								"audio-file": {
+									"path": "knove title"
+								},
+								"loop": "looping",
+								"volume": "0",
+								"stereo-pan": "0",
+								"tag-optional": "\"titleTheme\""
+							}
+						},
+						{
+							"id": "add-analyser-effect",
+							"objectClass": "Áudio",
+							"sid": 272408852146632,
+							"parameters": {
+								"tag": "\"mainMenu\"",
+								"fft-size": "128",
+								"smoothing": "0.5"
+							}
+						},
+						{
+							"id": "add-analyser-effect",
+							"objectClass": "Áudio",
+							"sid": 656905628584227,
+							"parameters": {
+								"tag": "\"titleTheme\"",
+								"fft-size": "128",
+								"smoothing": "0.5"
+							}
+						},
+						{
+							"id": "flash",
+							"objectClass": "pressFire",
+							"sid": 131970420077029,
+							"behaviorType": "Flash",
+							"parameters": {
+								"on-time": "0.3",
+								"off-time": "0.3",
+								"duration": "Infinity"
+							}
+						}
+					],
+					"sid": 840113198183434,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "repeat",
+									"objectClass": "System",
+									"sid": 526960684175604,
+									"parameters": {
+										"count": "40"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 659589799172428,
+									"parameters": {
+										"object-to-create": "peakBar",
+										"layer": "\"L_PEAK\"",
+										"x": "peakBar.width + loopindex * 40",
+										"y": "500",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								}
+							],
+							"sid": 963419898993766
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 960998375142472
+						}
+					],
+					"actions": [
+						{
+							"id": "set-height",
+							"objectClass": "peakBar",
+							"sid": 769896298567966,
+							"parameters": {
+								"height": "Áudio.AnalyserFreqBinAt((isTitle ? \"titleTheme\" : \"mainMenu\"), 0, Self.IID) > -200 ? Áudio.AnalyserFreqBinAt((isTitle ? \"titleTheme\" : \"mainMenu\"), 0, Self.IID) ^ 2 / 100 : 0"
+							}
+						}
+					],
+					"sid": 263117221495201
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Teclado",
+							"sid": 683447705986735,
+							"parameters": {
+								"key": 13
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 634918521206057,
+							"parameters": {
+								"variable": "changingState"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "toggle-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 569422190664347,
+							"parameters": {
+								"variable": "isTitle"
+							}
+						}
+					],
+					"sid": 366591574800600,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 376234990449426,
+									"parameters": {
+										"variable": "isTitle"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "title",
+									"sid": 774650339448859,
+									"parameters": {
+										"animation": "\"in\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "tween-value",
+									"objectClass": "GENERALTWEEN",
+									"sid": 107414454129908,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"OVERLAY\"",
+										"start-value": "0",
+										"end-value": "100",
+										"time": "1",
+										"ease": "easeoutcubic",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "set-visible",
+									"objectClass": "pressFire",
+									"sid": 866305515270740,
+									"parameters": {
+										"visibility": "visible"
+									}
+								},
+								{
+									"id": "flash",
+									"objectClass": "pressFire",
+									"sid": 192715337719471,
+									"behaviorType": "Flash",
+									"parameters": {
+										"on-time": "0.3",
+										"off-time": "0.3",
+										"duration": "Infinity"
+									}
+								}
+							],
+							"sid": 843557559662826
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 437618049704083,
+									"parameters": {
+										"variable": "isTitle"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "title",
+									"sid": 572028387065210,
+									"parameters": {
+										"animation": "\"out\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "tween-value",
+									"objectClass": "GENERALTWEEN",
+									"sid": 648541045621860,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"OVERLAY\"",
+										"start-value": "100",
+										"end-value": "0",
+										"time": "1",
+										"ease": "easeoutcubic",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "stop-flashing",
+									"objectClass": "pressFire",
+									"sid": 813653205213859,
+									"behaviorType": "Flash"
+								},
+								{
+									"id": "set-visible",
+									"objectClass": "pressFire",
+									"sid": 317655637365128,
+									"parameters": {
+										"visibility": "invisible"
+									}
+								}
+							],
+							"sid": 617215980216435
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-playing",
+							"objectClass": "GENERALTWEEN",
+							"sid": 288453916295678,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"OVERLAY\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-layer-opacity",
+							"objectClass": "System",
+							"sid": 757327017716823,
+							"parameters": {
+								"layer": "\"L_BLUEOVERLAY\"",
+								"opacity": "GENERALTWEEN.Tween.Value(\"OVERLAY\")"
+							}
+						}
+					],
+					"sid": 825736916934902
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "titleScreen",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 941000058946766,
+									"parameters": {
+										"variable": "isTitle"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 328146683392811,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 572584345030704
+										}
+									],
+									"actions": [
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 402071269038655,
+											"parameters": {
+												"seconds": "dt",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 550675989460484,
+											"parameters": {
+												"variable": "changingState",
+												"value": "true"
+											}
+										},
+										{
+											"id": "fade-volume",
+											"objectClass": "Áudio",
+											"sid": 220025567758307,
+											"parameters": {
+												"tag": "\"titleTheme\"",
+												"db": "0",
+												"duration": "1",
+												"ending": "keep-playing"
+											}
+										},
+										{
+											"id": "fade-volume",
+											"objectClass": "Áudio",
+											"sid": 253653685494644,
+											"parameters": {
+												"tag": "\"mainMenu\"",
+												"db": "-100",
+												"duration": "1",
+												"ending": "keep-playing"
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "chaoMain",
+											"sid": 200279396800336,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetAngle",
+												"end-value": "360",
+												"time": "1",
+												"ease": "easeoutcubic",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "peakBar",
+											"sid": 602634535045235,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetY",
+												"end-value": "500",
+												"time": "1",
+												"ease": "easeoutcubic",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "tween-two-properties",
+											"objectClass": "amigaBall",
+											"sid": 840284391879526,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "size",
+												"end-x": "160",
+												"end-y": "144",
+												"time": "1",
+												"ease": "easeoutcubic",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "tween-two-properties",
+											"objectClass": "amigaBall",
+											"sid": 177782832613468,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "position",
+												"end-x": "144",
+												"end-y": "104",
+												"time": "1",
+												"ease": "easeoutcubic",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "boyfriend",
+											"sid": 969110239918162,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetX",
+												"end-value": "-432",
+												"time": "0.2",
+												"ease": "noease",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "sideBar",
+											"sid": 434729154466331,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetX",
+												"end-value": "1328",
+												"time": "0.2",
+												"ease": "noease",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "wait-for-previous-actions",
+											"objectClass": "System",
+											"sid": 356983915841823
+										},
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 300565410626549,
+											"parameters": {
+												"variable": "changingState",
+												"value": "false"
+											}
+										}
+									],
+									"sid": 216455210349990
+								}
+							]
+						}
+					],
+					"sid": 542805609379175
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "mainMenu",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 570702271242729,
+									"parameters": {
+										"variable": "isTitle"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [],
+							"sid": 305865521031478,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 716039993300999
+										}
+									],
+									"actions": [
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 205286631358574,
+											"parameters": {
+												"seconds": "dt",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 780182663349290,
+											"parameters": {
+												"variable": "changingState",
+												"value": "true"
+											}
+										},
+										{
+											"id": "fade-volume",
+											"objectClass": "Áudio",
+											"sid": 751264492151319,
+											"parameters": {
+												"tag": "\"titleTheme\"",
+												"db": "-100",
+												"duration": "1",
+												"ending": "keep-playing"
+											}
+										},
+										{
+											"id": "fade-volume",
+											"objectClass": "Áudio",
+											"sid": 775074052380659,
+											"parameters": {
+												"tag": "\"mainMenu\"",
+												"db": "0",
+												"duration": "1",
+												"ending": "keep-playing"
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "chaoMain",
+											"sid": 815021713100190,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetAngle",
+												"end-value": "358",
+												"time": "1",
+												"ease": "easeoutcubic",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "peakBar",
+											"sid": 288436093147557,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetY",
+												"end-value": "500 - Self.IID * 1.5",
+												"time": "1",
+												"ease": "easeoutcubic",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "tween-two-properties",
+											"objectClass": "amigaBall",
+											"sid": 613575258248040,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "size",
+												"end-x": "200",
+												"end-y": "184",
+												"time": "1",
+												"ease": "easeoutcubic",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "tween-two-properties",
+											"objectClass": "amigaBall",
+											"sid": 201506567024594,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "position",
+												"end-x": "128",
+												"end-y": "112",
+												"time": "1",
+												"ease": "easeoutcubic",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 458463911256647,
+											"parameters": {
+												"seconds": "0.2",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "boyfriend",
+											"sid": 318656801009413,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetX",
+												"end-value": "368",
+												"time": "0.2",
+												"ease": "noease",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "sideBar",
+											"sid": 596524197386756,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetX",
+												"end-value": "768",
+												"time": "0.2",
+												"ease": "noease",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "wait-for-previous-actions",
+											"objectClass": "System",
+											"sid": 180189627892951
+										},
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 432126500833509,
+											"parameters": {
+												"variable": "changingState",
+												"value": "false"
+											}
+										}
+									],
+									"sid": 194426010143340
+								}
+							]
+						}
+					],
+					"sid": 984425594575866
+				}
+			],
+			"sid": 171720006316141
 		}
 	],
 	"sid": 672530630370680

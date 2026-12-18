@@ -1,0 +1,21 @@
+{
+	"name": "pressFire",
+	"plugin-id": "Text",
+	"sid": 977191599685565,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Flash",
+			"name": "Flash",
+			"sid": 883313901686993
+		},
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 402578053952764
+		}
+	],
+	"effectTypes": []
+}

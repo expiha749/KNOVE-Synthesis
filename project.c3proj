@@ -1,6 +1,6 @@
 {
 	"projectFormatVersion": 1,
-	"savedWithRelease": 51500,
+	"savedWithRelease": 51502,
 	"name": "KNOVE SYNTHESIS",
 	"runtime": "c3",
 	"useWorker": "auto",
@@ -180,6 +180,13 @@
 			"type": "behavior",
 			"id": "Fade",
 			"name": "Fade",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "Flash",
+			"name": "Flash",
 			"author": "Scirra",
 			"bundled": false
 		},
@@ -386,7 +393,6 @@
 							},
 							{
 								"items": [
-									"KNOVESynthesisLogo",
 									"sticker",
 									"botabotalogo",
 									"munchMunch",
@@ -440,8 +446,10 @@
 									"chaoMain",
 									"mainB",
 									"sideBar",
-									"boingball_10_80x80_",
-									"title"
+									"amigaBall",
+									"title",
+									"peakBar",
+									"pressFire"
 								],
 								"subfolders": [],
 								"name": "main menu"
@@ -1568,6 +1576,22 @@
 					"file-info": {
 						"purpose": "none"
 					}
+				},
+				{
+					"name": "knove main menu.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 165593482821328,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "knove title.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 975314637042718,
+					"file-info": {
+						"purpose": "none"
+					}
 				}
 			],
 			"subfolders": [
@@ -2074,7 +2098,7 @@
 	},
 	"properties": {
 		"description": "Friday Night Funkin' Fangame about old technology I think",
-		"version": "1.0.0.0",
+		"version": "2.0.0.0",
 		"autoIncrementVersion": false,
 		"author": "Bota-Bota",
 		"authorEmail": "",

@@ -45,14 +45,6 @@
 					"parameters": {
 						"json": "AJAX.LastData"
 					}
-				},
-				{
-					"id": "set-master-volume",
-					"objectClass": "Áudio",
-					"sid": 935707820725859,
-					"parameters": {
-						"db": "optionsDictionary.get(\"masterVolume\")"
-					}
 				}
 			],
 			"sid": 400629322888029

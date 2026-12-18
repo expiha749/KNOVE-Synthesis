@@ -1,5 +1,5 @@
 {
-	"name": "boingball_10_80x80_",
+	"name": "amigaBall",
 	"plugin-id": "Sprite",
 	"sid": 246850151737528,
 	"isGlobal": false,
@@ -10,6 +10,11 @@
 			"behaviorId": "Sin",
 			"name": "Sine",
 			"sid": 617453908041318
+		},
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 929990013254512
 		}
 	],
 	"effectTypes": [

@@ -10,6 +10,11 @@
 			"behaviorId": "Sin",
 			"name": "Sine",
 			"sid": 970466541735508
+		},
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 351587248074780
 		}
 	],
 	"effectTypes": [],
