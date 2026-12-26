@@ -2,6 +2,10 @@
 	"name": "GLOBAL",
 	"events": [
 		{
+			"eventType": "include",
+			"includeSheet": "STICKER_TRANSITION"
+		},
+		{
 			"eventType": "group",
 			"disabled": false,
 			"title": "FPS counter",
@@ -628,6 +632,39 @@
 					"eventType": "block",
 					"conditions": [
 						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "animatedText",
+							"sid": 626394717352374,
+							"parameters": {
+								"instance-variable": "waveEnabled"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "animatedText",
+							"sid": 988049340476894,
+							"parameters": {
+								"text": "Self.textString"
+							}
+						}
+					],
+					"sid": 408685205020918
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "animatedText",
+							"sid": 698731776225039,
+							"parameters": {
+								"instance-variable": "waveEnabled"
+							}
+						},
+						{
 							"id": "every-tick",
 							"objectClass": "System",
 							"sid": 448955350538199
@@ -636,8 +673,8 @@
 					"actions": [
 						{
 							"id": "set-text",
-							"objectClass": "wavyText",
-							"sid": 873490801166917,
+							"objectClass": "animatedText",
+							"sid": 630245253633345,
 							"parameters": {
 								"text": "\"\""
 							}
@@ -653,49 +690,30 @@
 									"objectClass": "System",
 									"sid": 143022893979315,
 									"parameters": {
-										"count": "len(wavyText.wavyTextString)"
+										"count": "len(animatedText.textString)"
 									}
 								}
 							],
 							"actions": [
 								{
 									"id": "append-text",
-									"objectClass": "wavyText",
+									"objectClass": "animatedText",
 									"sid": 425599239499308,
 									"parameters": {
-										"text": "\"[offsetY=\" & (sin(time * Self.wavyTextSpd + loopindex * Self.wavyTextMagnitude) * Self.wavyTextHeight) & \"][offsetX=\" & Self.textXoffset & \"]\" & mid(wavyText.wavyTextString, loopindex, 1) & \"[/offsetX][/offsetY]\""
+										"text": "\"[offsetY=\" & (sin(time * Self.wavyTextSpd + loopindex * Self.wavyTextMagnitude) * Self.wavyTextHeight) & \"][offsetX=\" & Self.textXoffset & \"]\" & mid(animatedText.textString, loopindex, 1) & \"[/offsetX][/offsetY]\""
 									}
 								},
 								{
 									"id": "set-instvar-value",
-									"objectClass": "wavyText",
+									"objectClass": "animatedText",
 									"sid": 677295387133729,
 									"parameters": {
 										"instance-variable": "textXoffset",
-										"value": "Self.scrollDirection = 1 ?\n(Self.textXoffset < wavyText.Width ? Self.textXoffset + Self.textScrollFactor * Self.scrollDirection : wavyText.Width * -1) : (Self.textXoffset > wavyText.Width * -1 ? Self.textXoffset + Self.textScrollFactor * Self.scrollDirection : wavyText.Width)"
+										"value": "Self.scrollDirection = 1 ?\n(Self.textXoffset < animatedText.Width ? Self.textXoffset + Self.textScrollFactor * Self.scrollDirection : animatedText.Width * -1) : (Self.textXoffset > animatedText.Width * -1 ? Self.textXoffset + Self.textScrollFactor * Self.scrollDirection : animatedText.Width)"
 									}
 								}
 							],
-							"sid": 877045936544459,
-							"children": [
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "compare-instance-variable",
-											"objectClass": "wavyText",
-											"sid": 179198266511690,
-											"parameters": {
-												"instance-variable": "scrollDirection",
-												"comparison": 0,
-												"value": "1"
-											}
-										}
-									],
-									"actions": [],
-									"sid": 771734161288738
-								}
-							]
+							"sid": 877045936544459
 						}
 					]
 				}

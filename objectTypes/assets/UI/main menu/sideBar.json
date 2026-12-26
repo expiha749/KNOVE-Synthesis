@@ -12,10 +12,15 @@
 			"sid": 898992284487785
 		}
 	],
-	"effectTypes": [],
+	"effectTypes": [
+		{
+			"effectId": "pixellate",
+			"name": "Pixellate"
+		}
+	],
 	"image": {
-		"width": 512,
-		"height": 128,
+		"width": 32,
+		"height": 8,
 		"originX": 0.5,
 		"originY": 0.5,
 		"originalSource": "",

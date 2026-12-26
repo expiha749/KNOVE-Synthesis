@@ -333,7 +333,7 @@
 							"mousePointer",
 							"FPScounter",
 							"volumetray",
-							"wavyText"
+							"animatedText"
 						],
 						"subfolders": [
 							{
@@ -449,7 +449,8 @@
 									"amigaBall",
 									"title",
 									"peakBar",
-									"pressFire"
+									"pressFire",
+									"mainMenuSelector"
 								],
 								"subfolders": [],
 								"name": "main menu"
@@ -933,6 +934,22 @@
 							"name": "confirmMenu.webm",
 							"type": "audio/webm; codecs=opus",
 							"sid": 161276969199655,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "backMenu.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 890957715667132,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "scrollMenu.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 632227429972122,
 							"file-info": {
 								"purpose": "none"
 							}

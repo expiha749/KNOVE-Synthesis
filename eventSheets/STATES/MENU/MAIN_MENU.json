@@ -118,9 +118,9 @@
 								{
 									"id": "repeat",
 									"objectClass": "System",
-									"sid": 526960684175604,
+									"sid": 175923323836567,
 									"parameters": {
-										"count": "40"
+										"count": "33"
 									}
 								}
 							],
@@ -168,42 +168,33 @@
 					"eventType": "block",
 					"conditions": [
 						{
-							"id": "on-key-pressed",
-							"objectClass": "Teclado",
-							"sid": 683447705986735,
-							"parameters": {
-								"key": 13
-							}
-						},
-						{
 							"id": "compare-boolean-eventvar",
 							"objectClass": "System",
-							"sid": 634918521206057,
+							"sid": 533482578781150,
 							"parameters": {
 								"variable": "changingState"
 							},
 							"isInverted": true
 						}
 					],
-					"actions": [
-						{
-							"id": "toggle-boolean-eventvar",
-							"objectClass": "System",
-							"sid": 569422190664347,
-							"parameters": {
-								"variable": "isTitle"
-							}
-						}
-					],
-					"sid": 366591574800600,
+					"actions": [],
+					"sid": 561552879619386,
 					"children": [
 						{
 							"eventType": "block",
 							"conditions": [
 								{
+									"id": "on-key-pressed",
+									"objectClass": "Teclado",
+									"sid": 738169341032248,
+									"parameters": {
+										"key": 13
+									}
+								},
+								{
 									"id": "compare-boolean-eventvar",
 									"objectClass": "System",
-									"sid": 376234990449426,
+									"sid": 678795436194173,
 									"parameters": {
 										"variable": "isTitle"
 									}
@@ -211,71 +202,27 @@
 							],
 							"actions": [
 								{
-									"id": "set-animation",
-									"objectClass": "title",
-									"sid": 774650339448859,
-									"parameters": {
-										"animation": "\"in\"",
-										"from": "beginning"
-									}
-								},
-								{
-									"id": "tween-value",
-									"objectClass": "GENERALTWEEN",
-									"sid": 107414454129908,
-									"behaviorType": "Tween",
-									"parameters": {
-										"tags": "\"OVERLAY\"",
-										"start-value": "0",
-										"end-value": "100",
-										"time": "1",
-										"ease": "easeoutcubic",
-										"destroy-on-complete": "no",
-										"loop": "no",
-										"ping-pong": "no",
-										"repeat-count": "1"
-									}
-								},
-								{
-									"id": "set-visible",
-									"objectClass": "pressFire",
-									"sid": 866305515270740,
-									"parameters": {
-										"visibility": "visible"
-									}
-								},
-								{
-									"id": "flash",
-									"objectClass": "pressFire",
-									"sid": 192715337719471,
-									"behaviorType": "Flash",
-									"parameters": {
-										"on-time": "0.3",
-										"off-time": "0.3",
-										"duration": "Infinity"
-									}
-								}
-							],
-							"sid": 843557559662826
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "compare-boolean-eventvar",
+									"id": "set-boolean-eventvar",
 									"objectClass": "System",
-									"sid": 437618049704083,
+									"sid": 868212703915393,
 									"parameters": {
-										"variable": "isTitle"
-									},
-									"isInverted": true
-								}
-							],
-							"actions": [
+										"variable": "changingState",
+										"value": "true"
+									}
+								},
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 937408261804426,
+									"parameters": {
+										"variable": "isTitle",
+										"value": "false"
+									}
+								},
 								{
 									"id": "set-animation",
 									"objectClass": "title",
-									"sid": 572028387065210,
+									"sid": 142869165083570,
 									"parameters": {
 										"animation": "\"out\"",
 										"from": "beginning"
@@ -284,7 +231,7 @@
 								{
 									"id": "tween-value",
 									"objectClass": "GENERALTWEEN",
-									"sid": 648541045621860,
+									"sid": 581253424462872,
 									"behaviorType": "Tween",
 									"parameters": {
 										"tags": "\"OVERLAY\"",
@@ -301,19 +248,107 @@
 								{
 									"id": "stop-flashing",
 									"objectClass": "pressFire",
-									"sid": 813653205213859,
+									"sid": 667905314370539,
 									"behaviorType": "Flash"
 								},
 								{
 									"id": "set-visible",
 									"objectClass": "pressFire",
-									"sid": 317655637365128,
+									"sid": 323371661693562,
 									"parameters": {
 										"visibility": "invisible"
 									}
 								}
 							],
-							"sid": 617215980216435
+							"sid": 344850713050627
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-key-pressed",
+									"objectClass": "Teclado",
+									"sid": 183810945007765,
+									"parameters": {
+										"key": 27
+									}
+								},
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 709740781243595,
+									"parameters": {
+										"variable": "isTitle"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 487390673482506,
+									"parameters": {
+										"variable": "changingState",
+										"value": "true"
+									}
+								},
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 183302026262068,
+									"parameters": {
+										"variable": "isTitle",
+										"value": "true"
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "title",
+									"sid": 619226265699898,
+									"parameters": {
+										"animation": "\"in\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "tween-value",
+									"objectClass": "GENERALTWEEN",
+									"sid": 441581915599285,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"OVERLAY\"",
+										"start-value": "0",
+										"end-value": "100",
+										"time": "1",
+										"ease": "easeoutcubic",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "set-visible",
+									"objectClass": "pressFire",
+									"sid": 727027892830667,
+									"parameters": {
+										"visibility": "visible"
+									}
+								},
+								{
+									"id": "flash",
+									"objectClass": "pressFire",
+									"sid": 354862386095538,
+									"behaviorType": "Flash",
+									"parameters": {
+										"on-time": "0.3",
+										"off-time": "0.3",
+										"duration": "Infinity"
+									}
+								}
+							],
+							"sid": 320815187383207
 						}
 					]
 				},
@@ -382,15 +417,6 @@
 											"parameters": {
 												"seconds": "dt",
 												"use-timescale": true
-											}
-										},
-										{
-											"id": "set-boolean-eventvar",
-											"objectClass": "System",
-											"sid": 550675989460484,
-											"parameters": {
-												"variable": "changingState",
-												"value": "true"
 											}
 										},
 										{
@@ -549,6 +575,16 @@
 					"isActiveOnStart": true,
 					"children": [
 						{
+							"eventType": "variable",
+							"name": "hovering",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": true,
+							"isConstant": false,
+							"sid": 760730817429264
+						},
+						{
 							"eventType": "block",
 							"conditions": [
 								{
@@ -581,15 +617,6 @@
 											"parameters": {
 												"seconds": "dt",
 												"use-timescale": true
-											}
-										},
-										{
-											"id": "set-boolean-eventvar",
-											"objectClass": "System",
-											"sid": 780182663349290,
-											"parameters": {
-												"variable": "changingState",
-												"value": "true"
 											}
 										},
 										{
@@ -743,6 +770,300 @@
 										}
 									],
 									"sid": 194426010143340
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-key-pressed",
+											"objectClass": "Teclado",
+											"sid": 208579006459543,
+											"parameters": {
+												"key": 38
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 207973348634550,
+											"parameters": {
+												"variable": "hovering",
+												"value": "hovering <= 0 ? 5 : hovering - 1"
+											}
+										},
+										{
+											"id": "signal",
+											"objectClass": "System",
+											"sid": 816112460831097,
+											"parameters": {
+												"tag": "\"changedSelectionMainMenu\""
+											}
+										}
+									],
+									"sid": 151533026172749
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-key-pressed",
+											"objectClass": "Teclado",
+											"sid": 196759181577611,
+											"parameters": {
+												"key": 40
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 798366515773704,
+											"parameters": {
+												"variable": "hovering",
+												"value": "hovering >= 5 ? 0 : hovering + 1"
+											}
+										},
+										{
+											"id": "signal",
+											"objectClass": "System",
+											"sid": 627200469310991,
+											"parameters": {
+												"tag": "\"changedSelectionMainMenu\""
+											}
+										}
+									],
+									"sid": 753962796220484
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "animatedText",
+											"sid": 734543482448620,
+											"parameters": {
+												"instance-variable": "mainMenuID",
+												"comparison": 0,
+												"value": "hovering"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "animatedText",
+											"sid": 846333907404885,
+											"parameters": {
+												"instance-variable": "waveEnabled",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-font-color",
+											"objectClass": "animatedText",
+											"sid": 921881506782591,
+											"parameters": {
+												"color": "rgbEx(100, 100, 100)"
+											}
+										}
+									],
+									"sid": 894492946044685,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "on-signal",
+													"objectClass": "System",
+													"sid": 341996016382785,
+													"parameters": {
+														"tag": "\"changedSelectionMainMenu\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-y",
+													"objectClass": "mainMenuSelector",
+													"sid": 400083683546073,
+													"parameters": {
+														"y": "animatedText.Y"
+													}
+												},
+												{
+													"id": "set-x",
+													"objectClass": "mainMenuSelector",
+													"sid": 373853880078324,
+													"parameters": {
+														"x": "1304 + hovering * 22"
+													}
+												},
+												{
+													"id": "set-width",
+													"objectClass": "mainMenuSelector",
+													"sid": 112041091411014,
+													"parameters": {
+														"width": "0"
+													}
+												},
+												{
+													"id": "tween-one-property",
+													"objectClass": "mainMenuSelector",
+													"sid": 420420303424194,
+													"behaviorType": "Tween",
+													"parameters": {
+														"tags": "\"\"",
+														"property": "offsetWidth",
+														"end-value": "624",
+														"time": "0.2",
+														"ease": "easeoutback",
+														"destroy-on-complete": "no",
+														"loop": "no",
+														"ping-pong": "no",
+														"repeat-count": "1"
+													}
+												},
+												{
+													"id": "stop",
+													"objectClass": "Áudio",
+													"sid": 972752428801059,
+													"parameters": {
+														"tag": "\"scrollMenu\""
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Áudio",
+													"sid": 295784679771298,
+													"parameters": {
+														"audio-file": {
+															"path": "sounds/scrollMenu"
+														},
+														"loop": "not-looping",
+														"volume": "0",
+														"stereo-pan": "0",
+														"tag-optional": "\"scrollMenu\""
+													}
+												}
+											],
+											"sid": 502706633809858
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "on-key-pressed",
+													"objectClass": "Teclado",
+													"sid": 470402477105676,
+													"parameters": {
+														"key": 13
+													}
+												},
+												{
+													"id": "compare-boolean-eventvar",
+													"objectClass": "System",
+													"sid": 683031178516001,
+													"parameters": {
+														"variable": "changingState"
+													},
+													"isInverted": true
+												},
+												{
+													"id": "compare-boolean-eventvar",
+													"objectClass": "System",
+													"sid": 780091676339894,
+													"parameters": {
+														"variable": "canChangeLayout"
+													}
+												}
+											],
+											"actions": [
+												{
+													"callFunction": "stickerTransition",
+													"sid": 712187172202871
+												},
+												{
+													"id": "fade-volume",
+													"objectClass": "Áudio",
+													"sid": 809745749962860,
+													"parameters": {
+														"tag": "\"mainMenu\"",
+														"db": "-100",
+														"duration": "0.2",
+														"ending": "stop"
+													}
+												},
+												{
+													"id": "fade-volume",
+													"objectClass": "Áudio",
+													"sid": 192726762652897,
+													"parameters": {
+														"tag": "\"titleTheme\"",
+														"db": "-100",
+														"duration": "0.2",
+														"ending": "stop"
+													}
+												},
+												{
+													"id": "wait",
+													"objectClass": "System",
+													"sid": 339054561636817,
+													"parameters": {
+														"seconds": "1.0",
+														"use-timescale": true
+													}
+												},
+												{
+													"id": "go-to-layout-by-name",
+													"objectClass": "System",
+													"sid": 572174392147328,
+													"parameters": {
+														"layout": "animatedText.mainMenuLayout"
+													}
+												}
+											],
+											"sid": 557518479699571
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "animatedText",
+											"sid": 636124393059122,
+											"parameters": {
+												"instance-variable": "mainMenuID",
+												"comparison": 0,
+												"value": "hovering"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "animatedText",
+											"sid": 164387141430579,
+											"parameters": {
+												"instance-variable": "waveEnabled",
+												"value": "false"
+											}
+										},
+										{
+											"id": "set-font-color",
+											"objectClass": "animatedText",
+											"sid": 221372896928027,
+											"parameters": {
+												"color": "rgbEx255(0, 30, 255)"
+											}
+										}
+									],
+									"sid": 190179734467769
 								}
 							]
 						}

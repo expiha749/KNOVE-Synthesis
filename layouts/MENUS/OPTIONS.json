@@ -7,7 +7,7 @@
 			"subLayers": [],
 			"instances": [
 				{
-					"type": "wavyText",
+					"type": "animatedText",
 					"properties": {
 						"text": "Text",
 						"enable-bbcode": true,
@@ -35,32 +35,18 @@
 					"sid": 218535526370549,
 					"tags": "",
 					"instanceVariables": {
-						"wavyTextString": "KNOVE Synthesis",
+						"textString": "KNOVE Synthesis",
 						"wavyTextSpd": 300,
 						"wavyTextMagnitude": 30,
 						"wavyTextHeight": 6,
 						"textScrollFactor": 0.5,
 						"textXoffset": 0,
-						"scrollDirection": 1
+						"scrollDirection": 1,
+						"waveEnabled": false,
+						"mainMenuID": 0,
+						"mainMenuLayout": "TRIPPY_BG"
 					},
 					"behaviors": {},
-					"effects": {
-						"BetterOutline": {
-							"isEnabled": true,
-							"parameters": {
-								"color": [
-									0,
-									0,
-									0,
-									1
-								],
-								"width": 1,
-								"precision-step": 1,
-								"samples": 16,
-								"opacity": 1
-							}
-						}
-					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,

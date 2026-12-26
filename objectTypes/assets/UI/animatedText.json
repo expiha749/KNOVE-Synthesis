@@ -1,12 +1,12 @@
 {
-	"name": "wavyText",
+	"name": "animatedText",
 	"plugin-id": "Text",
 	"sid": 903389425651413,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [
 		{
-			"name": "wavyTextString",
+			"name": "textString",
 			"type": "string",
 			"desc": "",
 			"show": true,
@@ -53,13 +53,29 @@
 			"desc": "",
 			"show": true,
 			"sid": 989010863430471
+		},
+		{
+			"name": "waveEnabled",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 270602405465728
+		},
+		{
+			"name": "mainMenuID",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 141614135393797
+		},
+		{
+			"name": "mainMenuLayout",
+			"type": "string",
+			"desc": "",
+			"show": true,
+			"sid": 258174600908554
 		}
 	],
 	"behaviorTypes": [],
-	"effectTypes": [
-		{
-			"effectId": "skymen_BetterOutline",
-			"name": "BetterOutline"
-		}
-	]
+	"effectTypes": []
 }

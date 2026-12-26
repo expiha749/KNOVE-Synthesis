@@ -204,24 +204,57 @@
 					}
 				},
 				{
-					"callFunction": "stickerTransition",
-					"sid": 519203752957530
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 441930623460916,
+					"parameters": {
+						"object-to-create": "FADE",
+						"layer": "\"L_TRANSITION\"",
+						"x": "0",
+						"y": "0",
+						"create-hierarchy": false,
+						"template-name": "\"\""
+					}
+				},
+				{
+					"id": "set-fade-in-time",
+					"objectClass": "FADE",
+					"sid": 708702281466025,
+					"behaviorType": "Esmaecer",
+					"parameters": {
+						"fade-in-time": "0.5"
+					}
+				},
+				{
+					"id": "set-fade-out-time",
+					"objectClass": "FADE",
+					"sid": 204676453431141,
+					"behaviorType": "Esmaecer",
+					"parameters": {
+						"fade-out-time": "0"
+					}
+				},
+				{
+					"id": "start-fade",
+					"objectClass": "FADE",
+					"sid": 257488923942739,
+					"behaviorType": "Esmaecer"
 				},
 				{
 					"id": "wait",
 					"objectClass": "System",
-					"sid": 512371893274921,
+					"sid": 772056934668777,
 					"parameters": {
-						"seconds": "1",
+						"seconds": "2",
 						"use-timescale": true
 					}
 				},
 				{
 					"id": "go-to-layout",
 					"objectClass": "System",
-					"sid": 148115333084410,
+					"sid": 894653242593768,
 					"parameters": {
-						"layout": "LEVEL_SELECT"
+						"layout": "MAIN_MENU"
 					}
 				}
 			],
@@ -249,10 +282,6 @@
 			],
 			"actions": [
 				{
-					"callFunction": "stickerTransition",
-					"sid": 786392632926231
-				},
-				{
 					"id": "fade-volume",
 					"objectClass": "Áudio",
 					"sid": 930529734830279,
@@ -264,20 +293,57 @@
 					}
 				},
 				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 540574492605726,
+					"parameters": {
+						"object-to-create": "FADE",
+						"layer": "\"L_TRANSITION\"",
+						"x": "0",
+						"y": "0",
+						"create-hierarchy": false,
+						"template-name": "\"\""
+					}
+				},
+				{
+					"id": "set-fade-in-time",
+					"objectClass": "FADE",
+					"sid": 533760213397070,
+					"behaviorType": "Esmaecer",
+					"parameters": {
+						"fade-in-time": "0.5"
+					}
+				},
+				{
+					"id": "set-fade-out-time",
+					"objectClass": "FADE",
+					"sid": 386649054044340,
+					"behaviorType": "Esmaecer",
+					"parameters": {
+						"fade-out-time": "0"
+					}
+				},
+				{
+					"id": "start-fade",
+					"objectClass": "FADE",
+					"sid": 655382922559028,
+					"behaviorType": "Esmaecer"
+				},
+				{
 					"id": "wait",
 					"objectClass": "System",
-					"sid": 668356297044524,
+					"sid": 534085550477000,
 					"parameters": {
-						"seconds": "1",
+						"seconds": "2",
 						"use-timescale": true
 					}
 				},
 				{
 					"id": "go-to-layout",
 					"objectClass": "System",
-					"sid": 585916842670998,
+					"sid": 273829001208342,
 					"parameters": {
-						"layout": "LEVEL_SELECT"
+						"layout": "MAIN_MENU"
 					}
 				}
 			],
